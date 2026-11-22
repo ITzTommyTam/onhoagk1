@@ -147,6 +147,7 @@
       cursor: pointer;
       transition: all 0.18s ease;
       white-space: nowrap;
+      touch-action: manipulation;
     }
     .btn:hover:not(:disabled) {
       border-color: var(--primary);
@@ -452,6 +453,7 @@
       align-items: flex-start;
       gap: 12px;
       transition: all 0.16s ease;
+      touch-action: manipulation;
     }
     .option-btn:hover:not(:disabled) {
       border-color: var(--primary);
@@ -545,6 +547,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
+      touch-action: manipulation;
     }
     .tf-choice:hover { border-color: var(--primary); color: var(--primary); }
     .tf-choice.chosen-true, .tf-choice.chosen-false { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -769,17 +772,21 @@
 
     @media (max-width: 980px) {
       .workspace { grid-template-columns: 1fr; }
-      .sidebar { position: static; order: -1; }
-      .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 170px; }
+      .sidebar { position: static; order: 2; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 200px; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
+      .topbar { position: static; }
+      .container { padding: 14px 12px 48px; }
+      .hero-panel { padding: 14px; margin-bottom: 14px; }
       .options-grid { grid-template-columns: 1fr; }
-      .question-card { padding: 18px; }
+      .question-card { padding: 18px 16px; }
       .tf-row-main { flex-direction: column; align-items: flex-start; }
       .tf-actions { width: 100%; }
       .tf-choice { flex: 1; text-align: center; }
       .nav-grid { grid-template-columns: repeat(6, 1fr); }
+      .kbd-hint { display: none; }
     }
   </style>
 </head>
@@ -1337,18 +1344,18 @@ const SHORT_DATA = [
 // ======================== APP STATE ========================
 const STORAGE_KEY = "chemmaster12_v2";
 const state = {
-  mode: "mcq",          // mcq | tf | short
-  topic: "all",         // all | aa | pep
-  status: "all",        // all | unanswered | wrong | flagged
+  mode: "mcq",
+  topic: "all",
+  status: "all",
   examMode: false,
   examSubmitted: { mcq: false, tf: false, short: false },
-  viewMode: "single",   // single | list
+  viewMode: "single",
   currentIndex: 0,
   order: { mcq: [], tf: [], short: [] },
   answers: { mcq: {}, tf: {}, short: {} },
-  mistakes: { mcq: {}, tf: {}, short: {} },     // Sổ câu sai bền vững
-  retryQueue: { mcq: null, tf: null, short: null }, // Mảng ID đang ôn lại (hoặc null)
-  retryFailedThisRound: {},                     // Đánh dấu câu vẫn sai trong lượt ôn hiện tại
+  mistakes: { mcq: {}, tf: {}, short: {} },
+  retryQueue: { mcq: null, tf: null, short: null },
+  retryFailedThisRound: {},
   flagged: {},
   theme: "light"
 };
@@ -1429,7 +1436,6 @@ function evalQuestion(q, mode = state.mode) {
   return { done: true, correct: ok, score: ok ? 0.5 : 0, max: 0.5 };
 }
 
-// Tập hợp các câu cần ôn lại (trong Sổ câu sai hoặc đang làm sai ở chủ đề hiện tại)
 function getMistakeIds(mode = state.mode, topic = state.topic) {
   const showResults = !state.examMode || state.examSubmitted[mode];
   const ids = [];
@@ -1464,6 +1470,19 @@ function getFilteredList() {
   });
 }
 
+// Cuộn thông minh: KHÔNG bao giờ vuốt lên đầu trang, chỉ căn nhẹ về đúng mép thẻ câu hỏi nếu bị khuất
+function alignQuizCardIfHidden(force = false) {
+  const el = document.getElementById("quizArea");
+  if (!el) return;
+  const topbar = document.querySelector(".topbar");
+  const isSticky = topbar && getComputedStyle(topbar).position === "sticky";
+  const offset = (isSticky ? topbar.offsetHeight : 0) + 12;
+  const top = el.getBoundingClientRect().top;
+  if (force || top < offset) {
+    window.scrollTo({ top: Math.max(0, window.scrollY + top - offset), behavior: "smooth" });
+  }
+}
+
 // ======================== RETRY WRONG MODE ========================
 function startRetryWrong(customIds = null) {
   const mode = state.mode;
@@ -1472,7 +1491,6 @@ function startRetryWrong(customIds = null) {
     alert("Tuyệt vời! Bạn hiện không có câu sai nào để ôn lại.");
     return;
   }
-  // Xóa đáp án cũ của đúng những câu này để làm lại mới hoàn toàn
   ids.forEach(id => {
     delete state.answers[mode][id];
     state.mistakes[mode][id] = true;
@@ -1485,7 +1503,7 @@ function startRetryWrong(customIds = null) {
   state.currentIndex = 0;
   saveState();
   renderAll();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  alignQuizCardIfHidden(true);
 }
 
 function exitRetryMode() {
@@ -1633,6 +1651,7 @@ function renderSidebar(list) {
       state.currentIndex = idx;
       if (state.viewMode === "single") {
         renderAll();
+        alignQuizCardIfHidden(true);
       } else {
         const el = document.getElementById(`card_${q.id}`);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1776,7 +1795,7 @@ function buildQuestionCard(q, idx, total, showNavFooter) {
 
   const footerHtml = showNavFooter ? `
     <div class="q-footer">
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:8px;width:100%;justify-content:space-between;">
         <button class="btn" onclick="stepQuestion(-1)" ${idx === 0 ? "disabled" : ""}>← Câu trước</button>
         <button class="btn btn-primary" onclick="stepQuestion(1)" ${idx >= total - 1 ? "disabled" : ""}>Câu tiếp →</button>
       </div>
@@ -1821,7 +1840,6 @@ window.selectMcq = function(id, optIdx) {
       state.mistakes.mcq[id] = true;
       state.retryFailedThisRound[id] = true;
     } else if (state.retryQueue.mcq && wasUnanswered && !state.retryFailedThisRound[id]) {
-      // Đúng ngay lần đầu trong chế độ Ôn lại câu sai -> gỡ khỏi Sổ lỗi
       delete state.mistakes.mcq[id];
     }
   }
@@ -1885,7 +1903,8 @@ window.stepQuestion = function(delta) {
   if (next >= 0 && next < list.length) {
     state.currentIndex = next;
     renderAll();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Chỉ căn nhẹ về đầu thẻ câu hỏi nếu câu hỏi đang bị khuất lên trên, KHÔNG vuốt về đầu trang
+    alignQuizCardIfHidden(false);
   }
 };
 
@@ -1983,15 +2002,12 @@ document.getElementById("btnReset").addEventListener("click", () => {
 document.getElementById("btnSubmitExam").addEventListener("click", () => {
   state.examSubmitted[state.mode] = true;
   const ds = getDataset().filter(q => state.topic === "all" || q.topic === state.topic);
-  let correct = 0, score = 0, max = 0, wrongCount = 0;
+  let correct = 0, score = 0, max = 0;
   ds.forEach(q => {
     const ev = evalQuestion(q);
     if (ev.correct) correct++;
-    else {
-      if (ev.done || ev.any) {
-        state.mistakes[state.mode][q.id] = true;
-        wrongCount++;
-      }
+    else if (ev.done || ev.any) {
+      state.mistakes[state.mode][q.id] = true;
     }
     score += ev.score;
     max += ev.max;
