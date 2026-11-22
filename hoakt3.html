@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemMaster 12 — Ôn tập Amino Acid & Peptide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text: #0f172a;
+      --text-muted: #526077;
+      --border: #dfe6f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.14);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --svg-stroke: #1e293b;
+      --svg-accent: #2563eb;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111a2e;
+      --bg-subtle: #19253f;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #233250;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --svg-stroke: #e2e8f0;
+      --svg-accent: #60a5fa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { opacity: 0.92; color: #fff; border-color: var(--success); }
+    .btn-warning {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+    }
+    .btn-warning:hover:not(:disabled) { opacity: 0.93; color: #fff; border-color: transparent; }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+    .btn-danger-soft:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+    .btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-icon { padding: 9px 11px; }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Retry Banner */
+    .retry-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.12));
+      border: 1.5px solid var(--warning);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .retry-banner.active { display: flex; }
+    .retry-banner-info { display: flex; align-items: center; gap: 12px; }
+    .retry-banner-info h3 { font-size: 15px; font-weight: 800; color: var(--warning); }
+    .retry-banner-info p { font-size: 13px; color: var(--text-muted); }
+
+    /* Hero Stats & Mode Tabs */
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(13, 148, 136, 0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-elevated);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .mode-tab .pill {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .mode-tab.active .pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .stat-value.success { color: var(--success); }
+    .stat-value.primary { color: var(--primary); }
+    .stat-value.danger { color: var(--danger); }
+
+    /* Control Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      transition: border-color 0.2s ease;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-num { background: var(--primary-soft); color: var(--primary); }
+    .badge-aa { background: var(--accent-soft); color: var(--accent); }
+    .badge-pep { background: var(--purple-soft); color: var(--purple); }
+    .badge-score { background: var(--success-soft); color: var(--success); }
+    .badge-mistake { background: var(--danger-soft); color: var(--danger); }
+
+    .card-actions { display: flex; gap: 6px; align-items: center; }
+
+    .bookmark-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .bookmark-btn:hover { border-color: var(--warning); color: var(--warning); }
+    .bookmark-btn.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .q-text sub, .option-text sub, .tf-text sub, .exp-box sub { font-size: 0.74em; vertical-align: sub; }
+    .q-text sup, .option-text sup, .tf-text sup, .exp-box sup { font-size: 0.74em; vertical-align: super; }
+
+    .chem-figure {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 0 0 18px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .chem-figure svg { max-width: 100%; height: auto; }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .options-grid.single-col { grid-template-columns: 1fr; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .option-text { padding-top: 2px; line-height: 1.5; }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-key { background: var(--primary); color: #fff; }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .option-btn.correct .option-key { background: var(--success); color: #fff; }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .option-btn.wrong .option-key { background: var(--danger); color: #fff; }
+
+    /* True/False Rows */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tf-row {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .tf-row.row-correct { border-color: var(--success); background: var(--success-soft); }
+    .tf-row.row-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .tf-row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tf-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      flex: 1;
+    }
+    .tf-letter {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+    .tf-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-choice {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tf-choice:hover { border-color: var(--primary); color: var(--primary); }
+    .tf-choice.chosen-true, .tf-choice.chosen-false { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tf-choice.ans-right { background: var(--success); border-color: var(--success); color: #fff; }
+    .tf-choice.ans-wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .tf-sub-exp {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Short Answer */
+    .short-input-wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .short-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+    .short-input:focus { border-color: var(--primary); background: var(--bg-elevated); }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .exp-box.is-correct { border-left-color: var(--success); }
+    .exp-box.is-wrong { border-left-color: var(--danger); }
+    .exp-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Nav Footer inside Focus View */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title { font-size: 15px; font-weight: 800; }
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .nav-grid::-webkit-scrollbar { width: 5px; }
+    .nav-grid::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    .nav-item {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.14s ease;
+    }
+    .nav-item:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-item.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-item.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-item.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .nav-item.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .nav-item.partial { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .nav-item.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+    .empty-state h3 { color: var(--text); margin-bottom: 8px; }
+
+    /* Modal Result */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .modal-score {
+      font-size: 46px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0 6px;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    .modal-stat {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+    .modal-stat b { font-size: 18px; display: block; }
+    .modal-stat span { font-size: 12px; color: var(--text-muted); }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: -1; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 170px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 18px; }
+      .tf-row-main { flex-direction: column; align-items: flex-start; }
+      .tf-actions { width: 100%; }
+      .tf-choice { flex: 1; text-align: center; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">H12</div>
+        <div class="brand-text">
+          <h1>ChemMaster 12</h1>
+          <span>Ôn tập Trắc nghiệm & Đúng/Sai · Amino Acid & Peptide</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="btnExamMode" title="Chuyển chế độ Ôn tập / Thi thử">🎯 Chế độ: Ôn tập</button>
+        <button class="btn" id="btnViewMode" title="Chuyển hiển thị từng câu / toàn bộ">📄 Từng câu</button>
+        <button class="btn" id="btnShuffle" title="Trộn thứ tự câu hỏi">🔀 Trộn đề</button>
+        <button class="btn btn-icon" id="btnTheme" title="Đổi giao diện Sáng / Tối">🌙</button>
+        <button class="btn btn-danger-soft" id="btnReset" title="Làm mới kết quả phần đang chọn">↺ Làm lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel">
+      <div class="hero-top">
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="mcq">
+            📝 Trắc nghiệm <span class="pill" id="countMcq">117</span>
+          </button>
+          <button class="mode-tab" data-mode="tf">
+            ✅ Đúng / Sai <span class="pill" id="countTf">13</span>
+          </button>
+          <button class="mode-tab" data-mode="short">
+            ✏️ Trả lời ngắn <span class="pill" id="countShort">11</span>
+          </button>
+        </div>
+        <div class="filter-group" id="topicFilters">
+          <button class="chip active" data-topic="all">Tất cả chuyên đề</button>
+          <button class="chip" data-topic="aa">🧪 Amino Acid</button>
+          <button class="chip" data-topic="pep">🧬 Peptide</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Tiến độ hoàn thành</div>
+          <div class="stat-value primary" id="statDone">0 / 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Trả lời đúng</div>
+          <div class="stat-value success" id="statCorrect">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Điểm số ước tính</div>
+          <div class="stat-value" id="statScore">0,00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sổ câu sai cần ôn</div>
+          <div class="stat-value danger" id="statMistakes">0</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="retry-banner" id="retryBanner">
+      <div class="retry-banner-info">
+        <span style="font-size:24px;">🔥</span>
+        <div>
+          <h3 id="retryBannerTitle">Đang ôn lại các câu làm sai</h3>
+          <p id="retryBannerSub">Trả lời đúng ngay lần đầu để gỡ câu hỏi khỏi Sổ câu sai.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-warning" id="btnRetryRemaining" style="display:none;">🔁 Ôn tiếp câu vẫn sai</button>
+        <button class="btn" id="btnExitRetry">← Quay về toàn bộ đề</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="filter-group" id="statusFilters">
+        <button class="chip active" data-status="all">Tất cả</button>
+        <button class="chip" data-status="unanswered">Chưa làm</button>
+        <button class="chip" data-status="wrong">Đang sai / Sổ lỗi</button>
+        <button class="chip" data-status="flagged">⭐ Đánh dấu</button>
+      </div>
+      <div class="filter-group">
+        <button class="btn btn-warning" id="btnRetryWrong" style="display:none;">🔁 Ôn lại câu sai (0)</button>
+        <button class="btn btn-success" id="btnSubmitExam" style="display:none;">✔️ Nộp bài & Chấm điểm</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section id="quizArea"></section>
+
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Bảng câu hỏi</span>
+          <span id="sidebarPercent" style="font-size:13px;font-weight:700;color:var(--primary);">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="nav-grid" id="navGrid"></div>
+        <button class="btn btn-warning" id="btnSidebarRetry" style="width:100%;display:none;">🔁 Ôn lại câu sai</button>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--success)"></i>Đúng</span>
+          <span><i class="dot" style="background:var(--danger)"></i>Sai</span>
+          <span><i class="dot" style="background:var(--warning)"></i>Một phần / Đánh dấu</span>
+          <span><i class="dot" style="background:var(--primary)"></i>Đã chọn</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal">
+      <div style="font-size:38px;">🎉</div>
+      <h2 style="font-size:20px;font-weight:800;">Kết quả bài làm</h2>
+      <div class="modal-score" id="modalScore">0,00</div>
+      <p id="modalSubtitle" style="font-size:13.5px;color:var(--text-muted);"></p>
+      <div class="modal-grid">
+        <div class="modal-stat"><b id="mTotal">0</b><span>Tổng số</span></div>
+        <div class="modal-stat"><b id="mCorrect" style="color:var(--success)">0</b><span>Đúng</span></div>
+        <div class="modal-stat"><b id="mWrong" style="color:var(--danger)">0</b><span>Sai / Chưa làm</span></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-warning" id="btnModalRetry" style="display:none;">🔁 Ôn lại các câu sai</button>
+        <button class="btn btn-primary" id="btnCloseModal">Xem chi tiết đáp án</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ======================== INLINE SVG DIAGRAMS ========================
+const SVGS = {
+  lysine: `<svg width="310" height="105" viewBox="0 0 310 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 44 L80 64 L112 44 L144 64 L176 44 L208 64 L240 44 L264 60"/>
+      <path d="M237 44 L237 18 M243 44 L243 18"/>
+      <path d="M208 64 L208 86"/>
+    </g>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">
+      <text x="16" y="48">H₂N</text>
+      <text x="235" y="14">O</text>
+      <text x="268" y="66">OH</text>
+      <text x="196" y="100">NH₂</text>
+    </g>
+  </svg>`,
+
+  zwitterion: `<svg width="210" height="82" viewBox="0 0 210 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M74 34 L105 64 L136 34" stroke="var(--svg-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700">
+      <text x="32" y="28">H₃N⁺</text>
+      <text x="132" y="28">COO⁻</text>
+    </g>
+  </svg>`,
+
+  anion: `<svg width="210" height="82" viewBox="0 0 210 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M74 34 L105 64 L136 34" stroke="var(--svg-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700">
+      <text x="38" y="28">H₂N</text>
+      <text x="132" y="28">COO⁻</text>
+    </g>
+  </svg>`,
+
+  leucine: `<svg width="290" height="115" viewBox="0 0 290 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 80 L84 60 L116 80 L148 60 L180 80 L212 60 L238 76"/>
+      <path d="M84 60 L84 30"/>
+      <path d="M180 80 L180 102"/>
+      <path d="M209 60 L209 30 M215 60 L215 30"/>
+    </g>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">
+      <text x="18" y="85">H₃C</text>
+      <text x="72" y="24">CH₃</text>
+      <text x="168" y="113">NH₂</text>
+      <text x="207" y="24">O</text>
+      <text x="242" y="82">OH</text>
+    </g>
+  </svg>`,
+
+  alaGly: `<svg width="310" height="115" viewBox="0 0 310 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 64 L82 44 L116 64 L148 44"/>
+      <path d="M174 44 L204 64 L238 44 L264 60"/>
+      <path d="M82 44 L82 18"/>
+      <path d="M113 64 L113 92 M119 64 L119 92"/>
+      <path d="M235 44 L235 18 M241 44 L241 18"/>
+    </g>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">
+      <text x="14" y="69">H₂N</text>
+      <text x="68" y="14">CH₃</text>
+      <text x="110" y="106">O</text>
+      <text x="150" y="48">NH</text>
+      <text x="233" y="14">O</text>
+      <text x="268" y="65">OH</text>
+    </g>
+  </svg>`,
+
+  pepBond: `<svg width="380" height="130" viewBox="0 0 380 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 68 L84 68 L122 68 L162 68 L206 68 L246 68 L286 68 L322 68"/>
+      <path d="M84 68 L84 96"/>
+      <path d="M119 68 L119 42 M125 68 L125 42"/>
+      <path d="M162 68 L162 96"/>
+      <path d="M206 68 L206 42"/>
+      <path d="M243 68 L243 96 M249 68 L249 96"/>
+      <path d="M286 68 L286 42"/>
+    </g>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">
+      <text x="12" y="73">H₂N</text>
+      <text x="79" y="112">R'</text>
+      <text x="117" y="36">O</text>
+      <text x="156" y="62">N</text>
+      <text x="156" y="112">H</text>
+      <text x="200" y="36">R</text>
+      <text x="241" y="112">O</text>
+      <text x="278" y="36">NH–</text>
+    </g>
+    <g stroke="var(--svg-accent)" stroke-width="1.6" stroke-dasharray="3 2">
+      <line x1="103" y1="22" x2="103" y2="62"/>
+      <line x1="142" y1="22" x2="142" y2="62"/>
+      <line x1="184" y1="84" x2="168" y2="84"/>
+      <line x1="226" y1="116" x2="226" y2="74"/>
+    </g>
+    <g fill="var(--svg-accent)" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800">
+      <text x="94" y="16">(1)</text>
+      <text x="134" y="16">(2)</text>
+      <text x="187" y="89">(3)</text>
+      <text x="218" y="128">(4)</text>
+    </g>
+  </svg>`,
+
+  valGlySerAla: `<svg width="450" height="122" viewBox="0 0 450 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--svg-stroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 66 L76 48 L108 66 L138 48"/>
+      <path d="M164 48 L192 66 L224 48 L254 66"/>
+      <path d="M280 66 L308 48 L340 66 L370 48"/>
+      <path d="M396 48 L416 64"/>
+      <path d="M76 48 L76 24 L56 12 M76 24 L96 12"/>
+      <path d="M105 66 L105 92 M111 66 L111 92"/>
+      <path d="M221 48 L221 22 M227 48 L227 22"/>
+      <path d="M308 48 L308 24 L328 14"/>
+      <path d="M337 66 L337 92 M343 66 L343 92"/>
+      <path d="M416 64 L416 90"/>
+    </g>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">
+      <text x="12" y="70">H₂N</text>
+      <text x="103" y="106">O</text>
+      <text x="141" y="52">NH</text>
+      <text x="219" y="18">O</text>
+      <text x="256" y="70">NH</text>
+      <text x="331" y="18">OH</text>
+      <text x="335" y="106">O</text>
+      <text x="372" y="52">NH</text>
+      <text x="411" y="104">CH₃</text>
+      <text x="418" y="64" font-size="11">COOH</text>
+    </g>
+  </svg>`,
+
+  glyAlaAla: `<svg width="390" height="106" viewBox="0 0 390 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 56 L78 38 L110 56 L140 38"/>
+      <path d="M168 38 L198 56 L230 38 L260 56"/>
+      <path d="M288 56 L318 38 L340 52"/>
+      <path d="M107 56 L107 82 M113 56 L113 82"/>
+      <path d="M198 56 L198 82"/>
+      <path d="M227 38 L227 14 M233 38 L233 14"/>
+      <path d="M318 38 L318 14"/>
+    </g>
+    <g fill="var(--svg-stroke)" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700">
+      <text x="12" y="61">H₂N</text>
+      <text x="105" y="96">O</text>
+      <text x="143" y="42">NH</text>
+      <text x="184" y="96">CH₃</text>
+      <text x="225" y="12">O</text>
+      <text x="263" y="60">NH</text>
+      <text x="305" y="12">CH₃</text>
+      <text x="342" y="56">COOH</text>
+    </g>
+  </svg>`
+};
+
+// ======================== DATA: TRẮC NGHIỆM (117 CÂU) ========================
+const MCQ_DATA = [
+  { id:"aa1", topic:"aa", label:"AA - Câu 1", q:"Loại dinh dưỡng nào sau đây <b>không</b> được cơ thể dự trữ để sử dụng?", opts:["Tinh bột.","Chất béo.","Amino acid.","Acid béo."], ans:2, exp:"Cơ thể dự trữ năng lượng dưới dạng glycogen và chất béo/acid béo, không dự trữ riêng lẻ amino acid tự do." },
+  { id:"aa2", topic:"aa", label:"AA - Câu 2", q:"Chất nào sau đây là amino acid?", opts:["HOCH<sub>2</sub>COOH.","CH<sub>3</sub>COOH.","CH<sub>3</sub>NH<sub>2</sub>.","H<sub>2</sub>NCH<sub>2</sub>COOH."], ans:3, exp:"H<sub>2</sub>NCH<sub>2</sub>COOH (glycine) chứa đồng thời nhóm amino (–NH<sub>2</sub>) và nhóm carboxyl (–COOH)." },
+  { id:"aa3", topic:"aa", label:"AA - Câu 3", q:"Chất nào dưới đây <b>không</b> phải là amino acid?", opts:["Lysine.","Glycine.","Aniline.","Glutamic acid."], ans:2, exp:"Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) là amine thơm, không chứa nhóm –COOH." },
+  { id:"aa4", topic:"aa", label:"AA - Câu 4", q:"Có khoảng bao nhiêu amino acid tiêu chuẩn cấu thành nên phần lớn protein trong cơ thể người?", opts:["9.","20.","18.","10."], ans:1, exp:"Có khoảng 20 α-amino acid tiêu chuẩn tham gia cấu tạo nên phần lớn protein trong cơ thể người." },
+  { id:"aa5", topic:"aa", label:"AA - Câu 5", q:"Amino acid thiết yếu là các amino acid", opts:["có thể được tổng hợp bởi cơ thể con người.","phải được lấy thông qua chế độ ăn uống.","không cần thiết cho sức khoẻ con người.","chỉ được tìm thấy trong thực phẩm có nguồn gốc thực vật."], ans:1, exp:"Amino acid thiết yếu là những amino acid cơ thể không tự tổng hợp được mà phải hấp thu từ thức ăn." },
+  { id:"aa6", topic:"aa", label:"AA - Câu 6", q:"Công thức cấu tạo của glycine là", opts:["H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COOH.","H<sub>2</sub>NCH<sub>2</sub>COOH.","CH<sub>3</sub>CH(NH<sub>2</sub>)COOH.","CH<sub>2</sub>OHCHOHCH<sub>2</sub>OH."], ans:1, exp:"Glycine là α-amino acid đơn giản nhất: H<sub>2</sub>N–CH<sub>2</sub>–COOH." },
+  { id:"aa7", topic:"aa", label:"AA - Câu 7", q:"Tên gọi nào sau đây <b>không</b> phù hợp với hợp chất CH<sub>3</sub>–CH(NH<sub>2</sub>)–COOH?", opts:["2-aminopropanoic acid.","α-aminopropionic acid.","2-aminopropionic acid.","alanine."], ans:2, exp:"Không ghép số chỉ vị trí (2-) với tên thông thường của acid (propionic acid). Đúng phải là 2-aminopropanoic acid hoặc α-aminopropionic acid." },
+  { id:"aa8", topic:"aa", label:"AA - Câu 8", q:"Leucine là α-amino acid có khả năng điều hòa sự tổng hợp protein của cơ thể, leucine có công thức cấu tạo: HOOCCH(NH<sub>2</sub>)CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>. Tên theo danh pháp thay thế (IUPAC) của leucine là", opts:["2-aminoisohexanoic acid.","2-amino-4-methylpentanoic acid.","4-amino-2-methylpentanoic acid.","2-amino-isohexanoic acid."], ans:1, exp:"Mạch chính dài nhất chứa –COOH gồm 5 carbon (pentanoic acid), đánh số 1 từ nhóm –COOH → nhóm –NH<sub>2</sub> ở C2, nhánh –CH<sub>3</sub> ở C4." },
+  { id:"aa9", topic:"aa", label:"AA - Câu 9", q:"Glutamic acid (Glu) có công thức cấu tạo: HOOC–[CH<sub>2</sub>]<sub>2</sub>–CH(NH<sub>2</sub>)–COOH. Tên bán hệ thống của Glu là", opts:["2-aminopentane-1,5-dioic acid.","α-aminopentanoic acid.","α-aminopentane-1,5-dioic acid.","α-aminoglutaric acid."], ans:3, exp:"Tên bán hệ thống dùng chữ cái Hi Lạp (α, β...) + tên thường của carboxylic acid (glutaric acid) → α-aminoglutaric acid." },
+  { id:"aa10", topic:"aa", label:"AA - Câu 10", q:"Amino acid (X) có công thức cấu tạo sau. Tên gọi đúng của (X) là", svg:"lysine", opts:["α, α-diaminohexanoic acid.","2,6-diaminohexanoic acid.","α,ω-diaminohexanoic acid.","2,5-diaminopentanoic acid."], ans:1, exp:"Mạch chính 6 carbon (hexanoic acid), hai nhóm –NH<sub>2</sub> ở vị trí C2 và C6 → 2,6-diaminohexanoic acid (Lysine)." },
+  { id:"aa11", topic:"aa", label:"AA - Câu 11", q:"Tên gọi nào sau đây <b>không</b> phù hợp với hợp chất H<sub>2</sub>N[CH<sub>2</sub>]<sub>4</sub>CH(NH<sub>2</sub>)COOH?", opts:["1,5-diaminohexanoic acid.","2,6-diaminohexanoic acid.","α,ε-diaminocaproic acid.","Lysine."], ans:0, exp:"Đánh số C1 tại nhóm –COOH nên hai nhóm amino ở vị trí số 2 và số 6 (không phải 1,5)." },
+  { id:"aa12", topic:"aa", label:"AA - Câu 12", q:"Glycine tồn tại chính ở dạng", opts:["phân tử trung hoà.","ion lưỡng cực.","cation.","anion."], ans:1, exp:"Ở trạng thái rắn và trong dung dịch trung tính, amino acid tồn tại chủ yếu ở dạng ion lưỡng cực (<sup>+</sup>H<sub>3</sub>NCH<sub>2</sub>COO<sup>–</sup>)." },
+  { id:"aa13", topic:"aa", label:"AA - Câu 13", q:"Ở điều kiện thường, trạng thái tồn tại của amino acid là", opts:["thể lỏng.","thể khí.","thể rắn.","thể rắn và lỏng."], ans:2, exp:"Các amino acid là chất rắn kết tinh ở điều kiện thường." },
+  { id:"aa14", topic:"aa", label:"AA - Câu 14", q:"Các amino acid tồn tại ở trạng thái ion lưỡng cực, do đó chúng", opts:["có nhiệt độ nóng chảy cao và tan tốt trong nước.","có nhiệt độ nóng chảy cao và ít tan trong nước.","dễ nóng chảy và tan tốt trong nước.","dễ nóng chảy và ít tan trong nước."], ans:0, exp:"Do lực hút tĩnh điện giữa các ion lưỡng cực lớn nên amino acid có nhiệt độ nóng chảy cao và tan tốt trong dung môi phân cực như nước." },
+  { id:"aa15", topic:"aa", label:"AA - Câu 15", q:"Tính chất vật lí nào sau đây <b>không</b> phải là của amino acid?", opts:["Nhiệt độ nóng chảy cao.","Tan tốt trong nước.","Là chất rắn ở nhiệt độ phòng.","Có độc tính rất cao."], ans:3, exp:"Các amino acid thiên nhiên là đơn vị cấu tạo protein thiết yếu cho sự sống, không có độc tính cao." },
+  { id:"aa16", topic:"aa", label:"AA - Câu 16", q:"Cho các chất: glycine, nước (H<sub>2</sub>O), palmitic acid, tristearin và các giá trị nhiệt độ nóng chảy 64°C, 72°C, 262°C, 0°C. Glycine nhận giá trị nhiệt độ nóng chảy là bao nhiêu?", opts:["72°C.","64°C.","262°C.","0°C."], ans:2, exp:"Glycine tồn tại dạng ion lưỡng cực nên có nhiệt độ nóng chảy cao nhất trong dãy (262°C)." },
+  { id:"aa17", topic:"aa", label:"AA - Câu 17", q:"Tính chất nào sau đây là tính chất hoá học đặc trưng của amino acid?", opts:["Tính oxi hoá mạnh.","Tính khử mạnh.","Tính lưỡng tính.","Tính acid mạnh."], ans:2, exp:"Amino acid có cả nhóm –NH<sub>2</sub> (tính base) và nhóm –COOH (tính acid) nên có tính lưỡng tính." },
+  { id:"aa18", topic:"aa", label:"AA - Câu 18", q:"Tính lưỡng tính của amino acid thể hiện qua phản ứng với", opts:["acid mạnh, base mạnh.","acid, kim loại kiềm.","alcohol trong môi trường acid mạnh.","Cu(OH)<sub>2</sub>, loại phản ứng màu biuret."], ans:0, exp:"Tính lưỡng tính được chứng minh bằng phản ứng với cả dung dịch acid mạnh (như HCl) và base mạnh (như NaOH)." },
+  { id:"aa19", topic:"aa", label:"AA - Câu 19", q:"Phản ứng nào sau đây <b>không</b> phải là tính chất hoá học của amino acid?", opts:["Phản ứng với acid.","Phản ứng với kiềm.","Phản ứng thủy phân.","Phản ứng trùng ngưng."], ans:2, exp:"Amino acid là đơn vị nhỏ nhất tạo peptide/protein nên không bị thủy phân." },
+  { id:"aa20", topic:"aa", label:"AA - Câu 20", q:"Quá trình di chuyển của các amino acid trong điện trường được gọi là", opts:["sự điện di.","sự điện li.","sự điện phân.","sự điện giải."], ans:0, exp:"Sự di chuyển của các ion amino acid về các điện cực dưới tác dụng của điện trường gọi là tính điện di." },
+  { id:"aa21", topic:"aa", label:"AA - Câu 21", q:"Amino acid là những hợp chất hữu cơ chứa các nhóm chức", opts:["carboxyl và hydroxyl.","hydroxyl và amino.","carboxyl và amino.","carbonyl và amino."], ans:2, exp:"Amino acid chứa đồng thời nhóm chức carboxyl (–COOH) và nhóm chức amino (–NH<sub>2</sub>)." },
+  { id:"aa22", topic:"aa", label:"AA - Câu 22", q:"Hợp chất nào dưới đây thuộc loại amino acid?", opts:["CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.","HCOONH<sub>4</sub>.","C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>.","H<sub>2</sub>NCH<sub>2</sub>COOH."], ans:3, exp:"H<sub>2</sub>NCH<sub>2</sub>COOH (glycine) là amino acid." },
+  { id:"aa23", topic:"aa", label:"AA - Câu 23", q:"Amino acid nào sau đây có hai nhóm amino và một nhóm carboxyl?", opts:["Lysine.","Valine.","Glutamic acid.","Alanine."], ans:0, exp:"Lysine: H<sub>2</sub>N–[CH<sub>2</sub>]<sub>4</sub>–CH(NH<sub>2</sub>)–COOH (2 nhóm –NH<sub>2</sub>, 1 nhóm –COOH)." },
+  { id:"aa24", topic:"aa", label:"AA - Câu 24", q:"Amino acid nào sau đây có một nhóm amino và hai nhóm carboxyl?", opts:["Lysine.","Valine.","Glutamic acid.","Alanine."], ans:2, exp:"Glutamic acid: HOOC–[CH<sub>2</sub>]<sub>2</sub>–CH(NH<sub>2</sub>)–COOH (1 nhóm –NH<sub>2</sub>, 2 nhóm –COOH)." },
+  { id:"aa25", topic:"aa", label:"AA - Câu 25", q:"Amino acid X có phân tử khối bằng 89. Tên gọi của X là", opts:["glycine.","lysine.","alanine.","valine."], ans:2, exp:"Alanine (C<sub>3</sub>H<sub>7</sub>NO<sub>2</sub>) có M = 89." },
+  { id:"aa26", topic:"aa", label:"AA - Câu 26", q:"Amino acid X có phân tử khối bằng 75. Tên gọi của X là", opts:["alanine.","lysine.","valine.","glycine."], ans:3, exp:"Glycine (C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>) có M = 75." },
+  { id:"aa27", topic:"aa", label:"AA - Câu 27", q:"Amino acid X có phân tử khối bằng 117. Tên gọi của X là", opts:["alanine.","lysine.","valine.","glycine."], ans:2, exp:"Valine (C<sub>5</sub>H<sub>11</sub>NO<sub>2</sub>) có M = 117." },
+  { id:"aa28", topic:"aa", label:"AA - Câu 28", q:"Amino acid X có phân tử khối bằng 147. Tên gọi của X là", opts:["glutamic acid.","lysine.","alanine.","valine."], ans:0, exp:"Glutamic acid (C<sub>5</sub>H<sub>9</sub>NO<sub>4</sub>) có M = 147." },
+  { id:"aa29", topic:"aa", label:"AA - Câu 29", q:"Amino acid X có phân tử khối bằng 146. Tên gọi của X là", opts:["glutamic acid.","lysine.","alanine.","valine."], ans:1, exp:"Lysine (C<sub>6</sub>H<sub>14</sub>N<sub>2</sub>O<sub>2</sub>) có M = 146." },
+  { id:"aa30", topic:"aa", label:"AA - Câu 30", q:"Amino acid nào sau đây có phân tử khối bé nhất?", opts:["Glutamic acid.","Valine.","Glycine.","Alanine."], ans:2, exp:"Glycine (M = 75) là amino acid đơn giản nhất và có phân tử khối nhỏ nhất." },
+  { id:"aa31", topic:"aa", label:"AA - Câu 31", q:"Alanine có công thức cấu tạo thu gọn là", opts:["H<sub>2</sub>NCH<sub>2</sub>COOH.","CH<sub>3</sub>CH(NH<sub>2</sub>)COOH.","H<sub>2</sub>NCH<sub>2</sub>CH(NH<sub>2</sub>)COOH.","H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COOH."], ans:1, exp:"Alanine là 2-aminopropanoic acid: CH<sub>3</sub>CH(NH<sub>2</sub>)COOH." },
+  { id:"aa32", topic:"aa", label:"AA - Câu 32", q:"Valine có công thức phân tử là", opts:["C<sub>3</sub>H<sub>7</sub>NO<sub>2</sub>.","C<sub>4</sub>H<sub>9</sub>NO<sub>2</sub>.","C<sub>5</sub>H<sub>11</sub>NO<sub>2</sub>.","C<sub>6</sub>H<sub>13</sub>NO<sub>2</sub>."], ans:2, exp:"Valine là (CH<sub>3</sub>)<sub>2</sub>CH–CH(NH<sub>2</sub>)–COOH → C<sub>5</sub>H<sub>11</sub>NO<sub>2</sub>." },
+  { id:"aa33", topic:"aa", label:"AA - Câu 33", q:"Glycine có công thức phân tử là", opts:["C<sub>3</sub>H<sub>7</sub>NO<sub>2</sub>.","C<sub>4</sub>H<sub>9</sub>NO<sub>2</sub>.","C<sub>2</sub>H<sub>7</sub>NO<sub>2</sub>.","C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>."], ans:3, exp:"Glycine (H<sub>2</sub>NCH<sub>2</sub>COOH) có công thức phân tử C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>." },
+  { id:"aa34", topic:"aa", label:"AA - Câu 34", q:"Hợp chất hữu cơ X có công thức: H<sub>2</sub>N–CH<sub>2</sub>–COOH. X có tên gọi là", opts:["Glycine.","Lysine.","Valine.","Alanine."], ans:0, exp:"H<sub>2</sub>N–CH<sub>2</sub>–COOH là glycine." },
+  { id:"aa35", topic:"aa", label:"AA - Câu 35", q:"Phần trăm khối lượng nitrogen trong phân tử alanine bằng", opts:["15,05%.","15,73%.","12,96%.","18,67%."], ans:1, exp:"Alanine (C<sub>3</sub>H<sub>7</sub>NO<sub>2</sub>, M = 89): %m<sub>N</sub> = (14 / 89) × 100% ≈ 15,73%." },
+  { id:"aa36", topic:"aa", label:"AA - Câu 36", q:"Số nguyên tử hydrogen có trong một phân tử lysine là", opts:["10.","14.","12.","8."], ans:1, exp:"Lysine có CTPT C<sub>6</sub>H<sub>14</sub>N<sub>2</sub>O<sub>2</sub> → có 14 nguyên tử H." },
+  { id:"aa37", topic:"aa", label:"AA - Câu 37", q:"Tổng số nguyên tử hydrogen trong một phân tử glutamic acid là", opts:["10.","8.","7.","9."], ans:3, exp:"Glutamic acid có CTPT C<sub>5</sub>H<sub>9</sub>NO<sub>4</sub> → có 9 nguyên tử H." },
+  { id:"aa38", topic:"aa", label:"AA - Câu 38", q:"Chất nào sau đây chứa 2 nguyên tử N trong phân tử?", opts:["Lysine.","Methylammonium chloride.","Valine.","Glutamic acid."], ans:0, exp:"Lysine (C<sub>6</sub>H<sub>14</sub>N<sub>2</sub>O<sub>2</sub>) có 2 nhóm –NH<sub>2</sub> nên có 2 nguyên tử N." },
+  { id:"aa39", topic:"aa", label:"AA - Câu 39", q:"H<sub>2</sub>NCH<sub>2</sub>COOH có tên bán hệ thống là", opts:["2-aminoethanoic acid.","α-aminopropionic acid.","aminoacetic acid.","glycine."], ans:2, exp:"Tên bán hệ thống của H<sub>2</sub>NCH<sub>2</sub>COOH là aminoacetic acid (2-aminoethanoic acid là tên thay thế; glycine là tên thường)." },
+  { id:"aa40", topic:"aa", label:"AA - Câu 40", q:"CH<sub>3</sub>CH(NH<sub>2</sub>)COOH có tên bán hệ thống là", opts:["2-aminoethanoic acid.","α-aminopropionic acid.","aminoacetic acid.","alanine."], ans:1, exp:"Tên bán hệ thống của alanine là α-aminopropionic acid." },
+  { id:"aa41", topic:"aa", label:"AA - Câu 41", q:"H<sub>2</sub>N–(CH<sub>2</sub>)<sub>5</sub>–COOH có tên bán hệ thống là", opts:["6-aminohexanoic acid.","5-aminopentanoic acid.","ε-aminocaproic acid.","ω-aminoenantoic acid."], ans:2, exp:"Mạch 6C (caproic acid), nhóm –NH<sub>2</sub> ở vị trí C6 (vị trí ε) → ε-aminocaproic acid." },
+  { id:"aa42", topic:"aa", label:"AA - Câu 42", q:"X là một α-amino acid có công thức phân tử C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N. Công thức cấu tạo của X là", opts:["H<sub>2</sub>NCH(CH<sub>3</sub>)COOH.","H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COOH.","H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub>.","CH<sub>2</sub>=CH–COONH<sub>4</sub>."], ans:0, exp:"α-amino acid có nhóm –NH<sub>2</sub> gắn vào carbon số 2 (ngay cạnh –COOH) → H<sub>2</sub>NCH(CH<sub>3</sub>)COOH." },
+  { id:"aa43", topic:"aa", label:"AA - Câu 43", q:"Amino acid no chứa 1 nhóm amino và 1 nhóm carboxyl, mạch hở có công thức tổng quát là", opts:["C<sub>n</sub>H<sub>2n+2</sub>O<sub>2</sub>N<sub>2</sub>.","C<sub>n</sub>H<sub>2n+1</sub>O<sub>2</sub>N.","C<sub>n+1</sub>H<sub>2n+1</sub>O<sub>2</sub>N<sub>2</sub>.","C<sub>n</sub>H<sub>2n+3</sub>O<sub>2</sub>N<sub>2</sub>."], ans:1, exp:"Công thức tổng quát: H<sub>2</sub>N–C<sub>m</sub>H<sub>2m</sub>–COOH hay C<sub>n</sub>H<sub>2n+1</sub>O<sub>2</sub>N (n ≥ 2)." },
+  { id:"aa44", topic:"aa", label:"AA - Câu 44", q:"Trong dung dịch H<sub>2</sub>N–CH<sub>2</sub>–COOH tồn tại chủ yếu ở dạng", opts:["Anion.","Cation.","Phân tử trung hòa.","Ion lưỡng cực."], ans:3, exp:"Trong dung dịch trung tính, glycine tồn tại chủ yếu ở dạng ion lưỡng cực <sup>+</sup>H<sub>3</sub>NCH<sub>2</sub>COO<sup>–</sup>." },
+  { id:"aa45", topic:"aa", label:"AA - Câu 45", q:"Chất nào sau đây ở trạng thái rắn ở điều kiện thường?", opts:["Glycine.","Triolein.","Ethyl aminoacetate.","Aniline."], ans:0, exp:"Glycine là chất rắn kết tinh; triolein, ethyl aminoacetate và aniline đều là chất lỏng ở điều kiện thường." },
+  { id:"aa46", topic:"aa", label:"AA - Câu 46", q:"Trạng thái và tính tan của các amino acid là", opts:["Chất lỏng dễ tan trong nước.","Chất rắn dễ tan trong nước.","Chất rắn không tan trong nước.","Chất lỏng không tan trong nước."], ans:1, exp:"Amino acid ở điều kiện thường là chất rắn kết tinh, thường dễ tan trong nước." },
+  { id:"aa47", topic:"aa", label:"AA - Câu 47", q:"Chất nào có nhiệt độ nóng chảy cao nhất trong các chất sau đây?", opts:["CH<sub>2</sub>(NH<sub>2</sub>)COOH.","CH<sub>3</sub>CH<sub>2</sub>OH.","CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>.","CH<sub>3</sub>COOCH<sub>3</sub>."], ans:0, exp:"CH<sub>2</sub>(NH<sub>2</sub>)COOH (glycine) có cấu tạo ion lưỡng cực nên nhiệt độ nóng chảy cao vượt trội." },
+  { id:"aa48", topic:"aa", label:"AA - Câu 48", q:"Chất rắn kết tinh, nhiệt độ nóng chảy cao, dễ tan, là tính chất của chất nào sau đây?", opts:["C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>.","C<sub>2</sub>H<sub>5</sub>OH.","CH<sub>3</sub>COOH.","H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COOH."], ans:3, exp:"H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COOH là một amino acid nên có tính chất vật lí đặc trưng: rắn kết tinh, t<sub>nc</sub> cao, dễ tan." },
+  { id:"aa49", topic:"aa", label:"AA - Câu 49", q:"Để chứng minh tính lưỡng tính của (X) NH<sub>2</sub>–CH<sub>2</sub>–COOH, ta cho X tác dụng với", opts:["Na<sub>2</sub>CO<sub>3</sub>, HCl.","HCl, NaOH.","HNO<sub>3</sub>, CH<sub>3</sub>COOH.","NaOH, NH<sub>3</sub>."], ans:1, exp:"Phản ứng với HCl chứng minh tính base và phản ứng với NaOH chứng minh tính acid → lưỡng tính." },
+  { id:"aa50", topic:"aa", label:"AA - Câu 50", q:"Chất nào sau đây vừa có phản ứng với H<sub>2</sub>NCH(CH<sub>3</sub>)COOH, vừa có phản ứng với C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>?", opts:["CH<sub>3</sub>OH.","NaOH.","HCl.","NaCl."], ans:2, exp:"Cả alanine và ethylamine đều có nhóm –NH<sub>2</sub> mang tính base nên đều phản ứng với dung dịch HCl." },
+  { id:"aa51", topic:"aa", label:"AA - Câu 51", q:"Chất nào sau đây vừa phản ứng được với NaOH vừa phản ứng được với HCl?", opts:["C<sub>2</sub>H<sub>5</sub>OH.","C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>.","NH<sub>2</sub>–CH<sub>2</sub>–COOH.","CH<sub>3</sub>COOH."], ans:2, exp:"NH<sub>2</sub>–CH<sub>2</sub>–COOH (glycine) là chất lưỡng tính nên phản ứng được với cả NaOH và HCl." },
+  { id:"aa52", topic:"aa", label:"AA - Câu 52", q:"Số nhóm amino (–NH<sub>2</sub>) trong phân tử lysine là", opts:["3.","4.","2.","1."], ans:2, exp:"Lysine có công thức H<sub>2</sub>N[CH<sub>2</sub>]<sub>4</sub>CH(NH<sub>2</sub>)COOH → có 2 nhóm –NH<sub>2</sub>." },
+  { id:"aa53", topic:"aa", label:"AA - Câu 53", q:"Số nhóm carboxyl (–COOH) trong phân tử glutamic acid là", opts:["3.","4.","2.","1."], ans:2, exp:"Glutamic acid có công thức HOOC[CH<sub>2</sub>]<sub>2</sub>CH(NH<sub>2</sub>)COOH → có 2 nhóm –COOH." },
+  { id:"aa54", topic:"aa", label:"AA - Câu 54", q:"Dãy chỉ gồm các amino acid có số nhóm amino (–NH<sub>2</sub>) bằng số nhóm carboxyl (–COOH) là", opts:["Gly, Val, Ala.","Gly, Ala, Glu.","Gly, Ala, Lys.","Val, Lys, Ala."], ans:0, exp:"Gly, Val, Ala đều có 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH (Glu có 2 –COOH, Lys có 2 –NH<sub>2</sub>)." },
+  { id:"aa55", topic:"aa", label:"AA - Câu 55", q:"Cho các phản ứng sau:<br>H<sub>2</sub>NCH<sub>2</sub>COOH + HCl → Cl<sup>–</sup>H<sub>3</sub>N<sup>+</sup>CH<sub>2</sub>COOH<br>H<sub>2</sub>NCH<sub>2</sub>COOH + NaOH → H<sub>2</sub>NCH<sub>2</sub>COONa + H<sub>2</sub>O<br>Hai phản ứng trên chứng tỏ rằng aminoacetic acid", opts:["có tính oxi hóa và tính khử.","chỉ có tính base.","chỉ có tính acid.","có tính chất lưỡng tính."], ans:3, exp:"Phản ứng được với cả acid mạnh (HCl) và base mạnh (NaOH) chứng tỏ glycine có tính lưỡng tính." },
+  { id:"aa56", topic:"aa", label:"AA - Câu 56", q:"Để phân biệt 3 dung dịch: glycine, acetic acid, ethylamine ta cần dùng thuốc thử là", opts:["Dung dịch HCl.","Dung dịch NaOH.","Sodium.","Quỳ tím."], ans:3, exp:"Quỳ tím: glycine không đổi màu, acetic acid hóa đỏ, ethylamine hóa xanh." },
+  { id:"aa57", topic:"aa", label:"AA - Câu 57", q:"Phát biểu nào sau đây là <b>không</b> đúng?", opts:["Amino acid là hợp chất hữu cơ tạp chức, chứa đồng thời nhóm –NH<sub>2</sub> và –COOH.","H<sub>2</sub>NCOOH là một amino acid đơn giản nhất.","Amino acid ngoài dạng phân tử H<sub>2</sub>NRCOOH còn có dạng ion lưỡng cực là <sup>+</sup>H<sub>3</sub>NRCOO<sup>–</sup> khi tan trong nước.","Amino acid là một chất lưỡng tính và có khả năng tham gia phản ứng trùng ngưng."], ans:1, exp:"Amino acid đơn giản nhất là glycine (H<sub>2</sub>NCH<sub>2</sub>COOH). H<sub>2</sub>NCOOH là carbamic acid (không bền, không phải amino acid)." },
+  { id:"aa58a", topic:"aa", label:"AA - Câu 58a", q:"Dung dịch nào sau đây <b>không</b> làm đổi màu quỳ tím?", opts:["Lysine.","Glycine.","Glutamic acid.","Methylamine."], ans:1, exp:"Glycine có 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH nên môi trường gần trung tính, không làm đổi màu quỳ tím." },
+  { id:"aa58b", topic:"aa", label:"AA - Câu 58b", q:"Dung dịch nào sau đây làm quỳ tím hóa hồng?", opts:["C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> (aniline).","H<sub>2</sub>NCH<sub>2</sub>COOH.","CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub>.","HOOCCH<sub>2</sub>CH<sub>2</sub>CH(NH<sub>2</sub>)COOH."], ans:3, exp:"Glutamic acid (HOOCCH<sub>2</sub>CH<sub>2</sub>CH(NH<sub>2</sub>)COOH) có 2 nhóm –COOH > 1 nhóm –NH<sub>2</sub> nên làm quỳ tím hóa hồng/đỏ." },
+  { id:"aa59", topic:"aa", label:"AA - Câu 59", q:"Dung dịch chất nào sau đây làm quỳ tím chuyển thành màu xanh?", opts:["Lysine.","Glycine.","Glutamic acid.","Valine."], ans:0, exp:"Lysine có 2 nhóm –NH<sub>2</sub> > 1 nhóm –COOH nên có tính kiềm, làm quỳ tím chuyển màu xanh." },
+  { id:"aa60", topic:"aa", label:"AA - Câu 60", q:"Chất nào sau đây có tính chất lưỡng tính?", opts:["NH<sub>2</sub>CH<sub>2</sub>COOH.","CH<sub>3</sub>NH<sub>2</sub>.","CH<sub>3</sub>COOH.","C<sub>6</sub>H<sub>5</sub>OH."], ans:0, exp:"NH<sub>2</sub>CH<sub>2</sub>COOH là amino acid nên có tính lưỡng tính." },
+  { id:"aa61", topic:"aa", label:"AA - Câu 61", q:"Aminoacetic acid tác dụng được với dung dịch nào sau đây?", opts:["NaNO<sub>3</sub>.","NaCl.","H<sub>2</sub>SO<sub>4</sub>.","Na<sub>2</sub>SO<sub>4</sub>."], ans:2, exp:"Aminoacetic acid có nhóm –NH<sub>2</sub> nên tác dụng với dung dịch acid H<sub>2</sub>SO<sub>4</sub>." },
+  { id:"aa62", topic:"aa", label:"AA - Câu 62", q:"Dung dịch chứa chất tan nào sau đây <b>không</b> phản ứng được với glycine?", opts:["H<sub>2</sub>SO<sub>4</sub>.","KOH.","HCl.","NaCl."], ans:3, exp:"Glycine phản ứng với acid (H<sub>2</sub>SO<sub>4</sub>, HCl) và base (KOH), không phản ứng với muối trung hòa NaCl." },
+  { id:"aa67", topic:"aa", label:"AA - Câu 67", q:"Cho alanine tác dụng với dung dịch NaOH, thu được muối X có công thức cấu tạo là", opts:["CH<sub>3</sub>CH<sub>2</sub>COONa.","H<sub>2</sub>NCH<sub>2</sub>COONa.","H<sub>2</sub>NCH(CH<sub>3</sub>)COONa.","CH<sub>3</sub>COONa."], ans:2, exp:"H<sub>2</sub>NCH(CH<sub>3</sub>)COOH + NaOH → H<sub>2</sub>NCH(CH<sub>3</sub>)COONa + H<sub>2</sub>O." },
+  { id:"aa63", topic:"aa", label:"AA - Câu 63", q:"Cho glycine tác dụng với ethyl alcohol có mặt HCl khan xúc tác, đun nóng nhẹ thu được ester có công thức cấu tạo là", opts:["H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub>.","H<sub>2</sub>NCH<sub>2</sub>COOC<sub>2</sub>H<sub>5</sub>.","H<sub>2</sub>NCH(CH<sub>3</sub>)COOCH<sub>3</sub>.","H<sub>2</sub>NCH(CH<sub>3</sub>)COOC<sub>2</sub>H<sub>5</sub>."], ans:1, exp:"Phản ứng ester hóa nhóm –COOH của glycine với C<sub>2</sub>H<sub>5</sub>OH tạo ester ethyl aminoacetate: H<sub>2</sub>NCH<sub>2</sub>COOC<sub>2</sub>H<sub>5</sub>." },
+  { id:"aa64", topic:"aa", label:"AA - Câu 64", q:"Cho dung dịch chứa amino acid tồn tại ở dạng ion lưỡng cực như hình dưới. Đặt dung dịch này trong một điện trường. Khi đó,", svg:"zwitterion", opts:["chất này sẽ di chuyển về phía cực âm của điện trường.","chất này sẽ di chuyển về phía cực dương của điện trường.","chất này không di chuyển dưới tác dụng của điện trường.","chất này chuyển hoàn toàn về dạng H<sub>2</sub>NCH(CH<sub>3</sub>)COOH."], ans:2, exp:"Ion lưỡng cực trung hòa về điện (tổng điện tích bằng 0) nên hầu như không di chuyển trong điện trường." },
+  { id:"aa65", topic:"aa", label:"AA - Câu 65", q:"Cho dung dịch chứa glycine tồn tại ở dạng anion như hình dưới. Đặt dung dịch này trong một điện trường. Khi đó,", svg:"anion", opts:["chất này sẽ di chuyển về phía cực âm của điện trường.","chất này sẽ di chuyển về phía cực dương của điện trường.","chất này không di chuyển dưới tác dụng của điện trường.","chất này chuyển hoàn toàn về dạng H<sub>2</sub>NCH<sub>2</sub>COOH."], ans:1, exp:"Anion H<sub>2</sub>NCH<sub>2</sub>COO<sup>–</sup> mang điện tích âm nên di chuyển về phía điện cực dương." },
+
+  { id:"pep1", topic:"pep", label:"PEP - Câu 1", q:"Liên kết peptide có cấu tạo là", opts:["–CO–NH<sub>2</sub>.","–CO–NH–.","–COOH.","–CO–."], ans:1, exp:"Liên kết peptide là nhóm –CO–NH– giữa hai đơn vị α-amino acid." },
+  { id:"pep2", topic:"pep", label:"PEP - Câu 2", q:"Phát biểu nào sau đây <b>đúng</b> về phản ứng màu biuret?", opts:["Các amino acid có thể cho phản ứng màu biuret với Cu(OH)<sub>2</sub>.","Dung dịch của các polypeptide hoà tan Cu(OH)<sub>2</sub> cho dung dịch có màu tím.","Các peptide (trừ dipeptide) cho phản ứng màu biuret với Cu(OH)<sub>2</sub>, HNO<sub>3</sub>.","Phản ứng màu biuret dùng để nhận biết sự có mặt của tinh bột và protein."], ans:1, exp:"Polypeptide có nhiều liên kết peptide nên hòa tan Cu(OH)<sub>2</sub> (môi trường kiềm) tạo dung dịch màu tím. Đáp án C sai vì phản ứng thực hiện trong môi trường kiềm, không dùng HNO<sub>3</sub>." },
+  { id:"pep3", topic:"pep", label:"PEP - Câu 3", q:"Tính chất hoá học nào sau đây <b>không</b> đặc trưng với loại hợp chất peptide?", opts:["Phản ứng với dung dịch acid.","Phản ứng màu biuret.","Phản ứng ester hoá.","Phản ứng với dung dịch base."], ans:2, exp:"Tính chất hóa học đặc trưng của peptide là phản ứng thủy phân (trong môi trường acid, base, enzyme) và phản ứng màu biuret." },
+  { id:"pep4", topic:"pep", label:"PEP - Câu 4", q:"Cho peptide X có công thức cấu tạo sau. Khi thuỷ phân hoàn toàn X trong môi trường NaOH thu được sản phẩm hữu cơ có công thức là", svg:"alaGly", opts:["H<sub>2</sub>NCH(CH<sub>3</sub>)COOH và H<sub>2</sub>NCH<sub>2</sub>COOH.","H<sub>2</sub>NCH(CH<sub>3</sub>)COONa và H<sub>2</sub>NCH<sub>2</sub>COONa.","H<sub>2</sub>NCH(CH<sub>3</sub>)COONa và H<sub>2</sub>NCH<sub>2</sub>COOH.","H<sub>2</sub>NCH(CH<sub>3</sub>)COOH và H<sub>2</sub>NCH<sub>2</sub>COONa."], ans:1, exp:"X là Ala–Gly. Khi thủy phân hoàn toàn trong NaOH thu được muối sodium: H<sub>2</sub>NCH(CH<sub>3</sub>)COONa và H<sub>2</sub>NCH<sub>2</sub>COONa." },
+  { id:"pep5", topic:"pep", label:"PEP - Câu 5", q:"Cho các peptide sau: Gly–Val–Ala–Gly (1); Ala–Gly (2); Val–Gly–Ala (3); Gly–Val–Ala (4). Các peptide có phản ứng tạo màu biuret với Cu(OH)<sub>2</sub> trong môi trường kiềm là", opts:["(1), (2).","(2), (3) và (4).","(1), (3) và (4).","(3) và (4)."], ans:2, exp:"Phản ứng màu biuret xảy ra với peptide từ tripeptide trở lên (≥ 2 liên kết peptide), trừ dipeptide (2)." },
+  { id:"pep6", topic:"pep", label:"PEP - Câu 6", q:"Loại liên kết được hình thành giữa các α-amino acid trong peptide được gọi là", opts:["Liên kết ion.","Liên kết hydrogen.","Liên kết peptide.","Liên kết cộng hoá trị."], ans:2, exp:"Các đơn vị α-amino acid liên kết với nhau qua liên kết peptide (–CO–NH–)." },
+  { id:"pep7", topic:"pep", label:"PEP - Câu 7", q:"Peptide là các hợp chất hữu cơ được tạo thành từ các", opts:["Đơn vị glucose.","Acid béo.","Đơn vị α-amino acid.","Đơn vị hydrocarbon."], ans:2, exp:"Peptide được cấu tạo từ các đơn vị α-amino acid liên kết với nhau qua liên kết peptide." },
+  { id:"pep8", topic:"pep", label:"PEP - Câu 8", q:"Chất nào dưới đây là một dipeptide?", opts:["Gly–Ala.","Gly–Ala–Val.","Gly–Gly–Ala–Val.","Val."], ans:0, exp:"Dipeptide gồm 2 gốc α-amino acid liên kết với nhau → Gly–Ala." },
+  { id:"pep9", topic:"pep", label:"PEP - Câu 9", q:"Phản ứng nào sau đây được sử dụng để nhận biết peptide?", opts:["Phản ứng màu với iodine.","Phản ứng màu biuret.","Phản ứng với thuốc thử Tollens.","Phản ứng với thuốc thử Fehling."], ans:1, exp:"Phản ứng màu biuret (tạo phức màu tím với Cu(OH)<sub>2</sub>/OH<sup>–</sup>) dùng để nhận biết peptide (từ tripeptide trở lên) và protein." },
+  { id:"pep10", topic:"pep", label:"PEP - Câu 10", q:"Trong cấu trúc phân tử của chất cho ở hình sau đây, liên kết peptide là", svg:"pepBond", opts:["liên kết (1).","liên kết (3).","liên kết (2).","liên kết (4)."], ans:2, exp:"Liên kết (2) là liên kết C–N giữa nhóm carbonyl (–CO–) của α-amino acid này với nhóm –NH– của α-amino acid kế tiếp." },
+  { id:"pep11", topic:"pep", label:"PEP - Câu 11", q:"Các hợp chất amine, amino acid, peptide và protein có nhóm chức chung nào sau đây?", opts:["Carboxyl.","Amide.","Ammonium.","Amine hoặc amino."], ans:3, exp:"Các hợp chất này đều có chứa nguyên tử N ở dạng nhóm amine hoặc amino." },
+  { id:"pep12", topic:"pep", label:"PEP - Câu 12", q:"Số liên kết peptide trong phân tử Gly–Ala–Phe–Gly là", opts:["3.","4.","2.","1."], ans:0, exp:"Tetrapeptide gồm 4 gốc α-amino acid nên có 4 – 1 = 3 liên kết peptide." },
+  { id:"pep13", topic:"pep", label:"PEP - Câu 13", q:"Số liên kết peptide trong một phân tử pentapeptide là", opts:["3.","4.","2.","5."], ans:1, exp:"Pentapeptide gồm 5 gốc α-amino acid nên có 5 – 1 = 4 liên kết peptide." },
+  { id:"pep14", topic:"pep", label:"PEP - Câu 14", q:"Peptide chứa nhiều đơn vị α-amino acid (từ 11 – 50 gốc) được gọi là", opts:["oligopeptide.","dipeptide.","nonapeptide.","polypeptide."], ans:3, exp:"Oligopeptide có từ 2 đến 10 gốc; polypeptide có từ 11 đến 50 gốc α-amino acid." },
+  { id:"pep15", topic:"pep", label:"PEP - Câu 15", q:"Tripeptide là hợp chất", opts:["có liên kết peptide, phân tử có ba gốc amino acid khác nhau.","mà mỗi phân tử có ba liên kết peptide.","có liên kết peptide, phân tử có ba gốc amino acid giống nhau.","có hai liên kết peptide, phân tử có ba gốc amino acid."], ans:3, exp:"Tripeptide gồm 3 gốc α-amino acid (có thể giống hoặc khác nhau) và có 2 liên kết peptide." },
+  { id:"pep16", topic:"pep", label:"PEP - Câu 16", q:"Số nguyên tử oxygen có trong phân tử Gly–Val là", opts:["4.","3.","2.","6."], ans:1, exp:"Gly (2 O) + Val (2 O) – 1 H<sub>2</sub>O (1 O) = 3 nguyên tử oxygen." },
+  { id:"pep17", topic:"pep", label:"PEP - Câu 17", q:"Số nguyên tử nitrogen có trong phân tử Lys–Gly–Ala là", opts:["4.","3.","2.","5."], ans:0, exp:"Lys có 2 N, Gly có 1 N, Ala có 1 N → Tổng cộng 2 + 1 + 1 = 4 nguyên tử nitrogen." },
+  { id:"pep18", topic:"pep", label:"PEP - Câu 18", q:"Trong cấu tạo của peptide, amino acid đầu N có chứa nhóm", opts:["–NH<sub>2</sub>.","–CO–.","–CO–NH<sub>2</sub>.","–COOH."], ans:0, exp:"Đầu N là amino acid còn nhóm –NH<sub>2</sub> tự do; đầu C còn nhóm –COOH tự do." },
+  { id:"pep19", topic:"pep", label:"PEP - Câu 19", q:"Cho peptide Z có công thức cấu tạo sau. Trong peptide Z, amino acid đầu N là", svg:"valGlySerAla", opts:["Glu.","Ala.","Gly.","Val."], ans:3, exp:"Đầu N ở phía bên trái có mạch nhánh isopropyl –CH(CH<sub>3</sub>)<sub>2</sub> → đó là Valine (Val)." },
+  { id:"pep20", topic:"pep", label:"PEP - Câu 20", q:"Thủy phân hoàn toàn peptide có xúc tác enzyme tạo thành các", opts:["amine.","carboxylic acid.","alcohol.","amino acid."], ans:3, exp:"Thủy phân hoàn toàn peptide trong môi trường trung tính (xúc tác enzyme) thu được các α-amino acid tự do." },
+  { id:"pep21", topic:"pep", label:"PEP - Câu 21", q:"Peptide Ala–Gly phản ứng được với dung dịch chất nào sau đây?", opts:["HCl.","NaCl.","KNO<sub>3</sub>.","Na<sub>2</sub>SO<sub>4</sub>."], ans:0, exp:"Peptide bị thủy phân trong dung dịch acid (HCl) tạo muối ammonium của các amino acid." },
+  { id:"pep22", topic:"pep", label:"PEP - Câu 22", q:"Thủy phân hoàn toàn một tripeptide (xúc tác enzyme) thu được tối đa bao nhiêu α-amino acid?", opts:["1.","2.","3.","4."], ans:2, exp:"Tripeptide cấu tạo từ 3 đơn vị α-amino acid nên thu được tối đa 3 loại α-amino acid khác nhau." },
+  { id:"pep23", topic:"pep", label:"PEP - Câu 23", q:"Cho peptide X có công thức cấu tạo sau: H<sub>2</sub>N–CH<sub>2</sub>–CO–NH–CH<sub>2</sub>–COOH. Khi thuỷ phân hoàn toàn X trong dung dịch HCl dư, thu được sản phẩm hữu cơ có công thức là", opts:["H<sub>2</sub>NCH(CH<sub>3</sub>)COOH.","ClH<sub>3</sub>NCH(CH<sub>3</sub>)COOH.","H<sub>2</sub>NCH<sub>2</sub>COOH.","ClH<sub>3</sub>NCH<sub>2</sub>COOH."], ans:3, exp:"Gly–Gly thủy phân hoàn toàn trong HCl dư thu được muối ClH<sub>3</sub>NCH<sub>2</sub>COOH." },
+  { id:"pep24", topic:"pep", label:"PEP - Câu 24", q:"Các peptide có từ hai liên kết peptide trở lên phản ứng với thuốc thử biuret tạo dung dịch có màu nào đặc trưng?", opts:["Màu vàng.","Màu xanh.","Màu đỏ.","Màu tím."], ans:3, exp:"Phản ứng màu biuret tạo phức chất màu tím đặc trưng." },
+  { id:"pep25", topic:"pep", label:"PEP - Câu 25", q:"Trong phản ứng màu biuret, peptide tạo ra sản phẩm màu tím là do", opts:["sự kết tủa của ion đồng.","sự tạo thành liên kết hydrogen.","sự hình thành phức chất giữa ion đồng và nhóm peptide liên kết.","sự phản ứng của ion đồng với nhóm –NH<sub>2</sub>."], ans:2, exp:"Ion Cu<sup>2+</sup> tạo phức chất phối trí màu tím với các nhóm liên kết peptide (–CO–NH–) trong môi trường kiềm." },
+  { id:"pep26", topic:"pep", label:"PEP - Câu 26", q:"Cho peptide X có công thức cấu tạo sau. Thủy phân hoàn toàn peptide X thu được bao nhiêu α-amino acid khác nhau?", svg:"glyAlaAla", opts:["1.","3.","2.","4."], ans:2, exp:"Peptide X có cấu tạo là Gly–Ala–Ala → thủy phân hoàn toàn thu được 2 α-amino acid khác nhau là Gly và Ala." },
+  { id:"pep27", topic:"pep", label:"PEP - Câu 27", q:"Phát biểu nào sau đây <b>không</b> đúng?", opts:["Trong phân tử peptide có chứa hai liên kết –CO–NH– được gọi là dipeptide.","Thủy phân hoàn toàn peptide thu được các α-amino acid.","Trong phân tử peptide mạch hở, số liên kết peptide luôn nhỏ hơn số gốc α-amino acid.","Trong phân tử peptide mạch hở chứa n gốc α-amino acid, số liên kết peptide bằng (n – 1)."], ans:0, exp:"Chứa 2 liên kết –CO–NH– là tripeptide (3 gốc); dipeptide chỉ có 1 liên kết peptide." },
+  { id:"pep28", topic:"pep", label:"PEP - Câu 28", q:"Phát biểu nào sau đây <b>không</b> đúng?", opts:["Số nguyên tử oxygen trong phân tử Gly–Gly–Ala là 4.","Các peptide có nhiệt độ nóng chảy cao và dễ tan trong nước.","Liên kết của nhóm CO với nhóm NH giữa hai đơn vị α-amino acid gọi là liên kết peptide.","Tất cả các peptide đều có phản ứng màu biuret."], ans:3, exp:"Dipeptide chỉ có 1 liên kết peptide nên không có phản ứng màu biuret." },
+  { id:"pep29", topic:"pep", label:"PEP - Câu 29", q:"Để phân biệt hai peptide Ala–Ala và Ala–Ala–Ala ta có thể dùng hoá chất nào sau đây?", opts:["Dung dịch NaOH.","Dung dịch H<sub>2</sub>SO<sub>4</sub>.","Cu(OH)<sub>2</sub>/OH<sup>–</sup>.","Quỳ tím."], ans:2, exp:"Ala–Ala–Ala (tripeptide) cho phức màu tím với Cu(OH)<sub>2</sub>/OH<sup>–</sup>, còn Ala–Ala (dipeptide) thì không." },
+  { id:"pep30", topic:"pep", label:"PEP - Câu 30", q:"Hợp chất nào sau đây thuộc loại dipeptide?", opts:["H<sub>2</sub>N–CH<sub>2</sub>CONH–CH<sub>2</sub>CONH–CH<sub>2</sub>COOH.","H<sub>2</sub>N–CH<sub>2</sub>CONH–CH(CH<sub>3</sub>)–COOH.","H<sub>2</sub>N–CH<sub>2</sub>CH<sub>2</sub>CONH–CH<sub>2</sub>CH<sub>2</sub>COOH.","H<sub>2</sub>N–CH<sub>2</sub>CH<sub>2</sub>CONH–CH<sub>2</sub>COOH."], ans:1, exp:"B là Gly–Ala (gồm 2 gốc α-amino acid). A là tripeptide; C và D chứa gốc β-amino acid." },
+  { id:"pep31", topic:"pep", label:"PEP - Câu 31", q:"Tripeptide là hợp chất mà phân tử có", opts:["hai liên kết peptide, ba gốc α-amino acid.","hai liên kết peptide, ba gốc β-amino acid.","ba liên kết peptide, hai gốc α-amino acid.","ba liên kết peptide, ba gốc α-amino acid."], ans:0, exp:"Tripeptide gồm 3 gốc α-amino acid và 2 liên kết peptide." },
+  { id:"pep32", topic:"pep", label:"PEP - Câu 32", q:"Số nguyên tử carbon trong phân tử Gly–Ala là", opts:["7.","5.","4.","6."], ans:1, exp:"Gly (2 C) + Ala (3 C) = 5 nguyên tử carbon." },
+  { id:"pep33", topic:"pep", label:"PEP - Câu 33", q:"Cho hexapeptide X: Gly–Ala–Gly–Val–Ala–Gly. Số liên kết peptide có trong X là", opts:["3.","4.","5.","6."], ans:2, exp:"Hexapeptide gồm 6 gốc α-amino acid → có 6 – 1 = 5 liên kết peptide." },
+  { id:"pep34", topic:"pep", label:"PEP - Câu 34", q:"Số liên kết peptide trong phân tử peptide Gly–Ala–Gly là", opts:["4.","3.","1.","2."], ans:3, exp:"Tripeptide có 3 – 1 = 2 liên kết peptide." },
+  { id:"pep35", topic:"pep", label:"PEP - Câu 35", q:"Số liên kết peptide trong phân tử peptide Gly–Ala–Val–Gly là", opts:["2.","4.","3.","1."], ans:2, exp:"Tetrapeptide có 4 – 1 = 3 liên kết peptide." },
+  { id:"pep36", topic:"pep", label:"PEP - Câu 36", q:"Chất nào sau đây thuộc loại tripeptide?", opts:["Glucose.","Saccharose.","Gly–Ala.","Gly–Ala–Gly."], ans:3, exp:"Gly–Ala–Gly gồm 3 gốc α-amino acid là một tripeptide." },
+  { id:"pep37", topic:"pep", label:"PEP - Câu 37", q:"Trong phân tử Gly–Ala, amino acid đầu C chứa nhóm", opts:["NO<sub>2</sub>.","NH<sub>2</sub>.","COOH.","CHO."], ans:2, exp:"Amino acid đầu C chứa nhóm carboxyl (–COOH) tự do." },
+  { id:"pep38", topic:"pep", label:"PEP - Câu 38", q:"Trong phân tử tetrapeptide Gly–Glu–Ala–Val, amino acid đầu N là", opts:["Valine.","Alanine.","Glutamic acid.","Glycine."], ans:3, exp:"Theo quy ước, tên peptide viết từ đầu N (trái) sang đầu C (phải) → đầu N là Glycine." },
+  { id:"pep39", topic:"pep", label:"PEP - Câu 39", q:"Peptide ứng với cấu tạo: H<sub>2</sub>NCH<sub>2</sub>–CO–NH–CH(CH<sub>3</sub>)–CO–NH–CH<sub>2</sub>COOH có tên là", opts:["Glu–Ala–Gly.","Gly–Ala–Gly.","Ala–Gly–Ala.","Ala–Ala–Gly."], ans:1, exp:"Đọc từ đầu N (trái) sang đầu C (phải): Gly – Ala – Gly." },
+  { id:"pep40", topic:"pep", label:"PEP - Câu 40", q:"Tên gọi của peptide ứng với cấu tạo: HOOC–CH<sub>2</sub>–NH–CO–CH(CH<sub>3</sub>)–NH<sub>2</sub> là", opts:["Val–Ala.","Ala–Val.","Ala–Gly.","Gly–Ala."], ans:2, exp:"Nhóm –NH<sub>2</sub> (đầu N) nằm bên phải (gốc Ala), nhóm –COOH (đầu C) nằm bên trái (gốc Gly) → đọc từ đầu N sang đầu C là Ala–Gly." },
+  { id:"pep41", topic:"pep", label:"PEP - Câu 41", q:"Từ glycine (Gly) và alanine (Ala) có thể tạo ra tối đa bao nhiêu dipeptide?", opts:["1 chất.","2 chất.","3 chất.","4 chất."], ans:3, exp:"Gồm 4 dipeptide: Gly–Gly, Ala–Ala, Gly–Ala và Ala–Gly." },
+  { id:"pep42", topic:"pep", label:"PEP - Câu 42", q:"Số đồng phân dipeptide tạo thành từ 1 phân tử glycine và 1 phân tử alanine là", opts:["1.","2.","3.","4."], ans:1, exp:"Có 2 đồng phân chứa cả Gly và Ala: Gly–Ala và Ala–Gly." },
+  { id:"pep43", topic:"pep", label:"PEP - Câu 43", q:"Số đồng phân tripeptide tạo thành từ 1 phân tử glycine và 2 phân tử alanine là", opts:["2.","5.","3.","4."], ans:2, exp:"Có 3 đồng phân: Gly–Ala–Ala, Ala–Gly–Ala và Ala–Ala–Gly." },
+  { id:"pep44", topic:"pep", label:"PEP - Câu 44", q:"Peptide nào sau đây <b>không</b> có phản ứng màu biuret?", opts:["Ala–Ala–Gly–Gly.","Gly–Ala–Gly.","Ala–Gly–Gly.","Ala–Gly."], ans:3, exp:"Ala–Gly là dipeptide nên không có phản ứng màu biuret." },
+  { id:"pep45", topic:"pep", label:"PEP - Câu 45", q:"Thuốc thử được dùng để phân biệt Gly–Ala–Gly với Gly–Ala là", opts:["Dung dịch NaOH.","Cu(OH)<sub>2</sub>/OH<sup>–</sup>.","Dung dịch NaCl.","Quỳ tím."], ans:1, exp:"Gly–Ala–Gly hòa tan Cu(OH)<sub>2</sub>/OH<sup>–</sup> tạo màu tím; Gly–Ala không phản ứng." },
+  { id:"pep46", topic:"pep", label:"PEP - Câu 46", q:"Peptide bị thủy phân hoàn toàn nhờ xúc tác thích hợp tạo thành các đơn vị", opts:["α-amino acid.","alcohol.","amine.","aldehyde."], ans:0, exp:"Sản phẩm thủy phân hoàn toàn peptide là các α-amino acid." },
+  { id:"pep47", topic:"pep", label:"PEP - Câu 47", q:"Cho tripeptide (X) có công thức: Gly–Gly–Gly. Phân tử khối của X là", opts:["225.","207.","189.","252."], ans:2, exp:"M = 3 × 75 – 2 × 18 = 225 – 36 = 189." },
+  { id:"pep48", topic:"pep", label:"PEP - Câu 48", q:"Phát biểu nào sau đây <b>đúng</b>?", opts:["Trong phân tử pentapeptide mạch hở có 5 liên kết peptide.","Tất cả các peptide đều có khả năng tham gia phản ứng thủy phân.","Tripeptide không có phản ứng màu biuret.","Khi thủy phân không hoàn toàn peptide chỉ thu được hỗn hợp các amino acid."], ans:1, exp:"Mọi peptide (kể cả dipeptide) đều có liên kết –CO–NH– nên đều tham gia phản ứng thủy phân." },
+  { id:"pep49", topic:"pep", label:"PEP - Câu 49", q:"Cho các chất sau: ethyl acetate, aniline, saccharose và Gly–Ala. Số chất trong dãy có phản ứng thủy phân trong môi trường kiềm là", opts:["1.","2.","4.","3."], ans:1, exp:"Gồm 2 chất: ethyl acetate và Gly–Ala. (Saccharose chỉ thủy phân trong môi trường acid; aniline không bị thủy phân)." },
+  { id:"pep50", topic:"pep", label:"PEP - Câu 50", q:"Cho các chất sau: methylamine, glycine, lysine và Ala–Gly–Ala. Số chất tác dụng được với dung dịch HCl là", opts:["1.","2.","4.","3."], ans:2, exp:"Cả 4 chất đều tác dụng với dung dịch HCl (amine, amino acid phản ứng trực tiếp; peptide thủy phân tạo muối)." },
+  { id:"pep51", topic:"pep", label:"PEP - Câu 51", q:"Cho các chất: aniline, phenylammonium chloride, alanine, Glu–Ala. Số chất phản ứng được với NaOH trong dung dịch là", opts:["4.","3.","1.","2."], ans:1, exp:"Gồm 3 chất: phenylammonium chloride (C<sub>6</sub>H<sub>5</sub>NH<sub>3</sub>Cl), alanine và Glu–Ala. (Aniline không phản ứng với NaOH)." }
+];
+
+// ======================== DATA: ĐÚNG / SAI (13 CÂU · 52 Ý) ========================
+const TF_DATA = [
+  {
+    id:"tf_aa1", topic:"aa", label:"AA - Đúng/Sai Câu 1",
+    q:"Cho các phát biểu sau về amino acid:",
+    items:[
+      { l:"a", t:"Amino acid là hợp chất hữu cơ tạp chức, chứa đồng thời nhóm amino (–NH<sub>2</sub>) và nhóm carboxyl (–COOH).", ans:true, exp:"Đúng theo định nghĩa của amino acid." },
+      { l:"b", t:"Các amino acid thiên nhiên hầu hết là α-amino acid (công thức chung có dạng H<sub>2</sub>N–CH(R)–COOH).", ans:true, exp:"Đúng, các amino acid cấu tạo protein trong tự nhiên hầu hết là α-amino acid." },
+      { l:"c", t:"Tất cả các amino acid tiêu chuẩn trong cơ thể người đều có thể tự tổng hợp.", ans:false, exp:"Sai. Các amino acid thiết yếu cơ thể không tự tổng hợp được mà phải cung cấp qua thức ăn." },
+      { l:"d", t:"Amino acid tiêu chuẩn không bao gồm amino acid thiết yếu.", ans:false, exp:"Sai. Trong 20 amino acid tiêu chuẩn có bao gồm các amino acid thiết yếu." }
+    ]
+  },
+  {
+    id:"tf_aa2", topic:"aa", label:"AA - Đúng/Sai Câu 2",
+    q:"Cho các phát biểu sau về amino acid:",
+    items:[
+      { l:"a", t:"Amino acid tồn tại chủ yếu ở dạng ion lưỡng cực trong môi trường nước.", ans:true, exp:"Đúng. Nhóm –COOH nhường H<sup>+</sup> cho nhóm –NH<sub>2</sub> tạo ion lưỡng cực." },
+      { l:"b", t:"Amino acid có nhiệt độ nóng chảy thấp và khó bay hơi.", ans:false, exp:"Sai. Amino acid có nhiệt độ nóng chảy cao (thường nóng chảy kèm phân hủy)." },
+      { l:"c", t:"Amino acid có khả năng tan trong nước do tồn tại ở dạng ion lưỡng cực.", ans:true, exp:"Đúng. Ion lưỡng cực tương tác tốt với phân tử nước phân cực." },
+      { l:"d", t:"Amino acid thường có tính chất điện di khi đặt trong điện trường.", ans:true, exp:"Đúng. Tùy pH môi trường mà amino acid tồn tại ở dạng cation, anion hay ion lưỡng cực nên di chuyển khác nhau trong điện trường." }
+    ]
+  },
+  {
+    id:"tf_aa3", topic:"aa", label:"AA - Đúng/Sai Câu 3",
+    q:"Cho các phát biểu sau về amino acid:",
+    items:[
+      { l:"a", t:"Amino acid có tính lưỡng tính, vừa có thể phản ứng với acid mạnh, vừa có thể phản ứng với base mạnh.", ans:true, exp:"Đúng." },
+      { l:"b", t:"Ở pH thấp, amino acid tồn tại chủ yếu dưới dạng anion.", ans:false, exp:"Sai. Ở pH thấp (môi trường acid), amino acid nhận proton tạo chủ yếu dạng cation." },
+      { l:"c", t:"Amino acid có thể di chuyển trong điện trường tuỳ thuộc vào pH của môi trường.", ans:true, exp:"Đúng." },
+      { l:"d", t:"Ở pH = 3, glycine nhận proton, trở thành cation và có khả năng di chuyển về phía cực âm.", ans:true, exp:"Đúng. Vì pH = 3 < pI(Gly ≈ 6) nên glycine tồn tại chủ yếu ở dạng cation <sup>+</sup>H<sub>3</sub>NCH<sub>2</sub>COOH, di chuyển về cực âm." }
+    ]
+  },
+  {
+    id:"tf_aa4", topic:"aa", label:"AA - Đúng/Sai Câu 4",
+    q:"Cho các phát biểu:",
+    items:[
+      { l:"a", t:"Amino acid có khả năng hòa tan trong nước vì chúng tồn tại ở dạng ion lưỡng cực.", ans:true, exp:"Đúng." },
+      { l:"b", t:"Trong dung dịch nước, amino acid chỉ tồn tại dưới dạng ion lưỡng cực.", ans:false, exp:"Sai. Tồn tại cân bằng giữa dạng phân tử, ion lưỡng cực và các dạng ion (cation/anion tùy pH), không phải chỉ tồn tại duy nhất một dạng." },
+      { l:"c", t:"Amino acid có thể tham gia vào quá trình ổn định pH của máu, thông qua quá trình nhường hoặc nhận proton (H<sup>+</sup>) để giúp duy trì pH ổn định.", ans:true, exp:"Đúng. Amino acid đóng vai trò như hệ đệm nhờ tính lưỡng tính." },
+      { l:"d", t:"Phản ứng ester hóa của amino acid xảy ra với sự có mặt của chất xúc tác sulfuric acid loãng, ở nhiệt độ 80 – 90°C, phản ứng thường diễn ra nhanh.", ans:false, exp:"Sai. Cần xúc tác acid mạnh khan/đặc (khí HCl khan hoặc H<sub>2</sub>SO<sub>4</sub> đặc), và phản ứng ester hóa diễn ra chậm, thuận nghịch." }
+    ]
+  },
+  {
+    id:"tf_aa5", topic:"aa", label:"AA - Đúng/Sai Câu 5",
+    q:"Leucine là một α-amino acid có khả năng điều hoà sự tổng hợp protein của cơ (công thức cấu tạo như hình dưới):",
+    svg:"leucine",
+    items:[
+      { l:"a", t:"Leucine là hợp chất hữu cơ tạp chức.", ans:true, exp:"Đúng, chứa đồng thời nhóm –NH<sub>2</sub> và –COOH." },
+      { l:"b", t:"Tên theo danh pháp thay thế của leucine là 4-amino-2-methylpentanoic acid.", ans:false, exp:"Sai. Đánh số 1 từ nhóm –COOH nên tên đúng là 2-amino-4-methylpentanoic acid." },
+      { l:"c", t:"Phần trăm khối lượng của nguyên tố nitrogen trong phân tử leucine là 10,69%.", ans:true, exp:"Đúng. Leucine là C<sub>6</sub>H<sub>13</sub>NO<sub>2</sub> (M = 131) → %N = 14 / 131 × 100% ≈ 10,69%." },
+      { l:"d", t:"Đặt leucine ở pH = 6,0 vào một điện trường, leucine dịch chuyển về phía điện cực dương.", ans:false, exp:"Sai. Điểm đẳng điện pI của leucine ≈ 6,0 nên ở pH = 6,0 leucine tồn tại chủ yếu ở dạng ion lưỡng cực, hầu như không dịch chuyển." }
+    ]
+  },
+  {
+    id:"tf_aa6", topic:"aa", label:"AA - Đúng/Sai Câu 6",
+    q:"Cho các phát biểu sau về amino acid:",
+    items:[
+      { l:"a", t:"Trong dung dịch, các amino acid tồn tại theo cân bằng: H<sub>2</sub>N–R–COOH ⇌ H<sub>3</sub>N<sup>+</sup>–R–COO<sup>–</sup>.", ans:true, exp:"Đúng." },
+      { l:"b", t:"Ở điều kiện thường, các amino acid là chất lỏng.", ans:false, exp:"Sai. Amino acid là chất rắn kết tinh ở điều kiện thường." },
+      { l:"c", t:"Các amino acid thường tan kém trong nước.", ans:false, exp:"Sai. Các amino acid thường dễ tan trong nước." },
+      { l:"d", t:"Các amino acid có nhiệt độ nóng chảy cao hơn các chất hữu cơ có khối lượng mol phân tử tương đương.", ans:true, exp:"Đúng, do cấu tạo ion lưỡng cực có lực hút tĩnh điện mạnh." }
+    ]
+  },
+  {
+    id:"tf_aa7", topic:"aa", label:"AA - Đúng/Sai Câu 7",
+    q:"Glycine là α-amino acid đơn giản nhất.",
+    items:[
+      { l:"a", t:"Glycine còn có tên gọi khác là 2-aminoethanoic acid.", ans:true, exp:"Đúng (tên thay thế IUPAC)." },
+      { l:"b", t:"Dung dịch glycine không làm đổi màu quỳ tím.", ans:true, exp:"Đúng (1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH)." },
+      { l:"c", t:"Glycine tác dụng với acid mạnh tạo muối ammonium.", ans:true, exp:"Đúng: H<sub>2</sub>NCH<sub>2</sub>COOH + HCl → Cl<sup>–</sup>H<sub>3</sub>N<sup>+</sup>CH<sub>2</sub>COOH." },
+      { l:"d", t:"Ở trạng thái tinh khiết, glycine tồn tại ở dạng muối H<sub>2</sub>NCH<sub>2</sub>COO<sup>–</sup>.", ans:false, exp:"Sai. Ở trạng thái tinh khiết (rắn), glycine tồn tại chủ yếu ở dạng ion lưỡng cực <sup>+</sup>H<sub>3</sub>NCH<sub>2</sub>COO<sup>–</sup>." }
+    ]
+  },
+  {
+    id:"tf_aa8", topic:"aa", label:"AA - Đúng/Sai Câu 8",
+    q:"Glycine có khả năng di chuyển khác nhau trong điện trường tùy thuộc vào pH môi trường.",
+    items:[
+      { l:"a", t:"Trong môi trường acid mạnh (pH khoảng 1 – 2), glycine tồn tại chủ yếu ở dạng cation, bị di chuyển về phía cực dương dưới tác dụng của điện trường.", ans:false, exp:"Sai. Cation mang điện tích dương nên bị hút về phía cực âm." },
+      { l:"b", t:"Ở pH khoảng 6, glycine tồn tại chủ yếu ở dạng ion lưỡng cực, không bị di chuyển trong điện trường.", ans:true, exp:"Đúng." },
+      { l:"c", t:"Ở pH lớn hơn 10, glycine tồn tại chủ yếu ở dạng anion, bị di chuyển về phía cực âm dưới tác dụng của điện trường.", ans:false, exp:"Sai. Anion mang điện tích âm nên bị hút về phía cực dương." },
+      { l:"d", t:"Tính chất này của glycine được gọi là tính chất lưỡng tính.", ans:false, exp:"Sai. Tính chất di chuyển trong điện trường phụ thuộc pH gọi là tính chất điện di." }
+    ]
+  },
+  {
+    id:"tf_pep1", topic:"pep", label:"PEP - Đúng/Sai Câu 1",
+    q:"Peptide là những hợp chất hữu cơ được cấu tạo từ các đơn vị α-amino acid liên kết với nhau qua liên kết peptide.",
+    items:[
+      { l:"a", t:"Liên kết của nhóm –CO–NH<sub>2</sub> được gọi là liên kết peptide.", ans:false, exp:"Sai. Liên kết peptide là nhóm –CO–NH– giữa hai đơn vị α-amino acid." },
+      { l:"b", t:"Các peptide chứa 4 đơn vị α-amino acid được gọi là tetrapeptide.", ans:true, exp:"Đúng." },
+      { l:"c", t:"Hợp chất H<sub>2</sub>N–CH<sub>2</sub>–CO–NH–CH<sub>2</sub>–CH<sub>2</sub>–COOH là một dipeptide.", ans:false, exp:"Sai. Gốc thứ hai là β-amino acid (nhóm –NH– ở C số 3), không phải α-amino acid." },
+      { l:"d", t:"Trong một phân tử peptide, số liên kết peptide luôn bằng số α-amino acid cấu thành nên peptide.", ans:false, exp:"Sai. Trong peptide mạch hở gồm n gốc, số liên kết peptide bằng n – 1." }
+    ]
+  },
+  {
+    id:"tf_pep2", topic:"pep", label:"PEP - Đúng/Sai Câu 2",
+    q:"Các phát biểu về cấu tạo của peptide:",
+    items:[
+      { l:"a", t:"Peptide được cấu thành từ các đơn vị α- và β-amino acid.", ans:false, exp:"Sai. Peptide chỉ được cấu thành từ các đơn vị α-amino acid." },
+      { l:"b", t:"Tetrapeptide thường chứa bốn liên kết peptide trong phân tử.", ans:false, exp:"Sai. Tetrapeptide mạch hở chứa 3 liên kết peptide." },
+      { l:"c", t:"Trong phân tử Gly–Ala–Val thì Gly là amino acid đầu N.", ans:true, exp:"Đúng." },
+      { l:"d", t:"Có thể điều chế được 4 dipeptide khác nhau từ Gly và Val.", ans:true, exp:"Đúng: Gly–Gly, Val–Val, Gly–Val và Val–Gly." }
+    ]
+  },
+  {
+    id:"tf_pep3", topic:"pep", label:"PEP - Đúng/Sai Câu 3",
+    q:"Peptide bị thủy phân bởi acid, base hoặc enzyme.",
+    items:[
+      { l:"a", t:"Quá trình thủy phân không hoàn toàn peptide không thể tạo thành các peptide nhỏ hơn.", ans:false, exp:"Sai. Thủy phân không hoàn toàn tạo thành các peptide ngắn hơn và có thể kèm amino acid." },
+      { l:"b", t:"Quá trình thủy phân hoàn toàn peptide có thể tạo thành các peptide nhỏ hơn.", ans:false, exp:"Sai. Thủy phân hoàn toàn phá vỡ toàn bộ liên kết peptide, chỉ tạo ra các α-amino acid (hoặc muối tương ứng)." },
+      { l:"c", t:"Thủy phân hoàn toàn peptide Gly–Gly trong dung dịch NaOH dư thu được glycine.", ans:false, exp:"Sai. Trong môi trường kiềm dư thu được muối H<sub>2</sub>NCH<sub>2</sub>COONa." },
+      { l:"d", t:"Thủy phân hoàn toàn peptide Gly–Gly trong dung dịch HCl dư thu được muối hữu cơ có công thức phân tử là C<sub>2</sub>H<sub>5</sub>O<sub>2</sub>NCl.", ans:false, exp:"Sai. Muối thu được là ClH<sub>3</sub>NCH<sub>2</sub>COOH, có công thức phân tử C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>NCl." }
+    ]
+  },
+  {
+    id:"tf_pep4", topic:"pep", label:"PEP - Đúng/Sai Câu 4",
+    q:"Các phát biểu về tính chất của peptide:",
+    items:[
+      { l:"a", t:"Tất cả các peptide đều có thể tạo phức chất màu tím với Cu(OH)<sub>2</sub>/NaOH.", ans:false, exp:"Sai. Dipeptide không có phản ứng màu biuret." },
+      { l:"b", t:"Dung dịch của dipeptide Ala–Gly không làm đổi màu quỳ tím.", ans:true, exp:"Đúng (chứa 1 nhóm –NH<sub>2</sub> đầu N và 1 nhóm –COOH đầu C)." },
+      { l:"c", t:"Từ 2 α-amino acid khác nhau có thể tạo ra tối đa 4 dipeptide.", ans:true, exp:"Đúng (A–A, B–B, A–B, B–A)." },
+      { l:"d", t:"Khi thủy phân hoàn toàn polypeptide thu được hỗn hợp các α-amino acid.", ans:true, exp:"Đúng." }
+    ]
+  },
+  {
+    id:"tf_pep5", topic:"pep", label:"PEP - Đúng/Sai Câu 5",
+    q:"Các phát biểu về tính chất của peptide:",
+    items:[
+      { l:"a", t:"Thủy phân hoàn toàn Gly–Ala–Val thì thu được Gly, Ala và Val.", ans:true, exp:"Đúng." },
+      { l:"b", t:"Thuỷ phân không hoàn toàn Gly–Ala–Val có thể thu được Gly–Ala và Ala–Val.", ans:true, exp:"Đúng." },
+      { l:"c", t:"Gly–Ala–Val phản ứng với Cu(OH)<sub>2</sub> trong môi trường kiềm tạo thành dung dịch màu tím.", ans:true, exp:"Đúng (tripeptide có phản ứng màu biuret)." },
+      { l:"d", t:"Gly–Gly phản ứng hoàn toàn với dung dịch NaOH thu được H<sub>2</sub>NCH<sub>2</sub>COONa.", ans:true, exp:"Đúng: Gly–Gly + 2NaOH → 2H<sub>2</sub>NCH<sub>2</sub>COONa + H<sub>2</sub>O." }
+    ]
+  }
+];
+
+// ======================== DATA: TRẢ LỜI NGẮN (11 CÂU) ========================
+const SHORT_DATA = [
+  { id:"sh_aa1", topic:"aa", label:"AA - Trả lời ngắn 1", q:"Cho 3,75g amino acid X (phân tử có 1 nhóm –COOH) tác dụng hết với dung dịch NaOH thu được 4,85g muối. Trong một phân tử X có bao nhiêu nguyên tử H?", ans:"5", exp:"Δm = 4,85 – 3,75 = 1,1g → n<sub>X</sub> = 1,1 / 22 = 0,05 mol → M<sub>X</sub> = 3,75 / 0,05 = 75 (Glycine: C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>) → có <b>5</b> nguyên tử H." },
+  { id:"sh_aa2", topic:"aa", label:"AA - Trả lời ngắn 2", q:"Cho 0,1 mol amino acid X (chứa 1 nhóm –COOH trong phân tử) tác dụng vừa đủ với dung dịch KOH thu được 11,3 gam muối. Số nguyên tử hydrogen có trong X là bao nhiêu?", ans:"5", exp:"M<sub>muối</sub> = 11,3 / 0,1 = 113 → M<sub>X</sub> = 113 – 38 = 75 (Glycine: C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>) → có <b>5</b> nguyên tử H." },
+  { id:"sh_aa3", topic:"aa", label:"AA - Trả lời ngắn 3", q:"Cho 15 gam glycine phản ứng hết với dung dịch HCl, sau phản ứng, khối lượng muối thu được là bao nhiêu gam?", ans:"22.3", exp:"n<sub>Gly</sub> = 15 / 75 = 0,2 mol → m<sub>muối</sub> = 0,2 × (75 + 36,5) = <b>22,3</b> gam." },
+  { id:"sh_aa4", topic:"aa", label:"AA - Trả lời ngắn 4", q:"Cho dãy các dung dịch: acetic acid, phenylammonium chloride, sodium acetate, methylamine, glycine, phenol. Số dung dịch trong dãy tác dụng được với dung dịch NaOH là bao nhiêu?", ans:"4", exp:"Gồm <b>4</b> chất: acetic acid, phenylammonium chloride, glycine và phenol." },
+  { id:"sh_aa5", topic:"aa", label:"AA - Trả lời ngắn 5", q:"Cho các dung dịch: C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> (aniline), CH<sub>3</sub>NH<sub>2</sub>, NaOH, C<sub>2</sub>H<sub>5</sub>OH và H<sub>2</sub>NCH<sub>2</sub>COOH. Trong số các dung dịch trên, có bao nhiêu dung dịch có thể làm đổi màu chỉ thị phenolphthalein?", ans:"2", exp:"Gồm <b>2</b> dung dịch có tính kiềm mạnh/trung bình làm hồng phenolphthalein: CH<sub>3</sub>NH<sub>2</sub> và NaOH." },
+  { id:"sh_aa6", topic:"aa", label:"AA - Trả lời ngắn 6", q:"Cho dãy các chất: C<sub>6</sub>H<sub>5</sub>OH (phenol), C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> (aniline), H<sub>2</sub>NCH(CH<sub>3</sub>)COOH, CH<sub>3</sub>CH<sub>2</sub>COOH, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub>. Có bao nhiêu chất trong dãy tác dụng được với dung dịch HCl?", ans:"3", exp:"Gồm <b>3</b> chất có nhóm –NH<sub>2</sub>: aniline, alanine và propylamine." },
+  { id:"sh_aa7", topic:"aa", label:"AA - Trả lời ngắn 7", q:"Cho các chất: aniline, saccharose, glycine, glutamic acid và ethyl acetate. Có bao nhiêu chất tác dụng được với NaOH trong dung dịch?", ans:"3", exp:"Gồm <b>3</b> chất: glycine, glutamic acid và ethyl acetate." },
+  { id:"sh_pep1", topic:"pep", label:"PEP - Trả lời ngắn 1", q:"Cho m gam Gly–Ala tác dụng hết với dung dịch NaOH dư, đun nóng. Số mol NaOH đã phản ứng là 0,2 mol. Tính giá trị của m.", ans:"14.6", exp:"Gly–Ala + 2NaOH → muối + H<sub>2</sub>O ⇒ n<sub>Gly–Ala</sub> = 0,2 / 2 = 0,1 mol. M<sub>Gly–Ala</sub> = 75 + 89 – 18 = 146 ⇒ m = 0,1 × 146 = <b>14,6</b> gam." },
+  { id:"sh_pep2", topic:"pep", label:"PEP - Trả lời ngắn 2", q:"Thủy phân hết 14,6 gam Gly–Ala trong dung dịch HCl dư thu được m gam muối. Tính m.", ans:"23.7", exp:"n<sub>Gly–Ala</sub> = 14,6 / 146 = 0,1 mol. Bảo toàn khối lượng: m = 14,6 + 0,1×18 + 0,2×36,5 = <b>23,7</b> gam." },
+  { id:"sh_pep3", topic:"pep", label:"PEP - Trả lời ngắn 3", q:"Thủy phân hoàn toàn 0,3 mol Gly–Ala–Glu cần vừa đủ 400 mL dung dịch KOH xM. Tính x.", ans:"3", exp:"Gly (1) + Ala (1) + Glu (2) cần 4 mol KOH cho 1 mol peptide ⇒ n<sub>KOH</sub> = 0,3 × 4 = 1,2 mol ⇒ x = 1,2 / 0,4 = <b>3</b> M." },
+  { id:"sh_pep4", topic:"pep", label:"PEP - Trả lời ngắn 4", q:"Khi thủy phân hoàn toàn một tetrapeptide X mạch hở chỉ thu được amino acid chứa 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH. Cho m gam X tác dụng vừa đủ với 0,3 mol NaOH thu được 34,95 gam muối. Tính giá trị của m.", ans:"24.3", exp:"Tetrapeptide + 4NaOH → muối + H<sub>2</sub>O ⇒ n<sub>X</sub> = n<sub>H2O</sub> = 0,3 / 4 = 0,075 mol. Bảo toàn khối lượng: m + 0,3×40 = 34,95 + 0,075×18 ⇒ m = <b>24,3</b> gam." }
+];
+
+// ======================== APP STATE ========================
+const STORAGE_KEY = "chemmaster12_v2";
+const state = {
+  mode: "mcq",          // mcq | tf | short
+  topic: "all",         // all | aa | pep
+  status: "all",        // all | unanswered | wrong | flagged
+  examMode: false,
+  examSubmitted: { mcq: false, tf: false, short: false },
+  viewMode: "single",   // single | list
+  currentIndex: 0,
+  order: { mcq: [], tf: [], short: [] },
+  answers: { mcq: {}, tf: {}, short: {} },
+  mistakes: { mcq: {}, tf: {}, short: {} },     // Sổ câu sai bền vững
+  retryQueue: { mcq: null, tf: null, short: null }, // Mảng ID đang ôn lại (hoặc null)
+  retryFailedThisRound: {},                     // Đánh dấu câu vẫn sai trong lượt ôn hiện tại
+  flagged: {},
+  theme: "light"
+};
+
+function initOrder() {
+  state.order.mcq = MCQ_DATA.map(q => q.id);
+  state.order.tf = TF_DATA.map(q => q.id);
+  state.order.short = SHORT_DATA.map(q => q.id);
+}
+
+function loadState() {
+  initOrder();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("chemmaster12_v1");
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved.answers) state.answers = { mcq: saved.answers.mcq || {}, tf: saved.answers.tf || {}, short: saved.answers.short || {} };
+    if (saved.mistakes) state.mistakes = { mcq: saved.mistakes.mcq || {}, tf: saved.mistakes.tf || {}, short: saved.mistakes.short || {} };
+    if (saved.flagged) state.flagged = saved.flagged;
+    if (saved.theme) state.theme = saved.theme;
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      mistakes: state.mistakes,
+      flagged: state.flagged,
+      theme: state.theme
+    }));
+  } catch (e) {}
+}
+
+function getRawMap(mode = state.mode) {
+  const arr = mode === "mcq" ? MCQ_DATA : mode === "tf" ? TF_DATA : SHORT_DATA;
+  return new Map(arr.map(q => [q.id, q]));
+}
+
+function getDataset(mode = state.mode) {
+  const map = getRawMap(mode);
+  return state.order[mode].map(id => map.get(id)).filter(Boolean);
+}
+
+function normalizeNum(str) {
+  return String(str || "").trim().replace(",", ".").replace(/\s+/g, "");
+}
+
+function evalQuestion(q, mode = state.mode) {
+  if (mode === "mcq") {
+    const a = state.answers.mcq[q.id];
+    if (a === undefined) return { done: false, correct: false, score: 0, max: 0.25 };
+    const ok = a === q.ans;
+    return { done: true, correct: ok, score: ok ? 0.25 : 0, max: 0.25 };
+  }
+  if (mode === "tf") {
+    const obj = state.answers.tf[q.id] || {};
+    const keys = Object.keys(obj);
+    if (keys.length === 0) return { done: false, any: false, correct: false, partial: false, rightCount: 0, score: 0, max: 1 };
+    let right = 0;
+    q.items.forEach((it, idx) => { if (obj[idx] === it.ans) right++; });
+    const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+    return {
+      done: keys.length === q.items.length,
+      any: keys.length > 0,
+      correct: keys.length === q.items.length && right === q.items.length,
+      partial: keys.length > 0 && right > 0 && right < q.items.length,
+      rightCount: right,
+      score: scoreMap[right] || 0,
+      max: 1
+    };
+  }
+  const val = state.answers.short[q.id];
+  if (!val || !val.submitted) return { done: false, correct: false, score: 0, max: 0.5 };
+  const ok = normalizeNum(val.value) === normalizeNum(q.ans);
+  return { done: true, correct: ok, score: ok ? 0.5 : 0, max: 0.5 };
+}
+
+// Tập hợp các câu cần ôn lại (trong Sổ câu sai hoặc đang làm sai ở chủ đề hiện tại)
+function getMistakeIds(mode = state.mode, topic = state.topic) {
+  const showResults = !state.examMode || state.examSubmitted[mode];
+  const ids = [];
+  getDataset(mode).forEach(q => {
+    if (topic !== "all" && q.topic !== topic) return;
+    const ev = evalQuestion(q, mode);
+    const isCurrentlyWrong = showResults && (mode === "tf" ? (ev.any && !ev.correct) : (ev.done && !ev.correct));
+    if (state.mistakes[mode][q.id] || isCurrentlyWrong) {
+      ids.push(q.id);
+    }
+  });
+  return ids;
+}
+
+function getFilteredList() {
+  const showResults = !state.examMode || state.examSubmitted[state.mode];
+  const queue = state.retryQueue[state.mode];
+  if (queue) {
+    const map = getRawMap(state.mode);
+    return queue.map(id => map.get(id)).filter(Boolean);
+  }
+  return getDataset().filter(q => {
+    if (state.topic !== "all" && q.topic !== state.topic) return false;
+    const ev = evalQuestion(q);
+    if (state.status === "unanswered") return !ev.done;
+    if (state.status === "wrong") {
+      const isWrongNow = showResults && (state.mode === "tf" ? (ev.any && !ev.correct) : (ev.done && !ev.correct));
+      return isWrongNow || !!state.mistakes[state.mode][q.id];
+    }
+    if (state.status === "flagged") return !!state.flagged[q.id];
+    return true;
+  });
+}
+
+// ======================== RETRY WRONG MODE ========================
+function startRetryWrong(customIds = null) {
+  const mode = state.mode;
+  const ids = customIds || getMistakeIds(mode, state.topic);
+  if (!ids.length) {
+    alert("Tuyệt vời! Bạn hiện không có câu sai nào để ôn lại.");
+    return;
+  }
+  // Xóa đáp án cũ của đúng những câu này để làm lại mới hoàn toàn
+  ids.forEach(id => {
+    delete state.answers[mode][id];
+    state.mistakes[mode][id] = true;
+    delete state.retryFailedThisRound[id];
+  });
+  state.retryQueue[mode] = [...ids];
+  state.examMode = false;
+  state.examSubmitted[mode] = false;
+  state.status = "all";
+  state.currentIndex = 0;
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function exitRetryMode() {
+  state.retryQueue[state.mode] = null;
+  state.retryFailedThisRound = {};
+  state.currentIndex = 0;
+  renderAll();
+}
+
+window.retrySingleQuestion = function(id) {
+  const mode = state.mode;
+  delete state.answers[mode][id];
+  delete state.retryFailedThisRound[id];
+  saveState();
+  renderAll();
+};
+
+// ======================== RENDERING ========================
+function renderAll() {
+  updateTopControls();
+  updateStats();
+  const list = getFilteredList();
+  if (state.currentIndex >= list.length) state.currentIndex = Math.max(0, list.length - 1);
+  renderRetryBanner(list);
+  renderSidebar(list);
+  renderQuizArea(list);
+}
+
+function renderRetryBanner(list) {
+  const banner = document.getElementById("retryBanner");
+  const queue = state.retryQueue[state.mode];
+  if (!queue) {
+    banner.classList.remove("active");
+    return;
+  }
+  banner.classList.add("active");
+  let fixed = 0, stillMistake = 0;
+  list.forEach(q => {
+    if (!state.mistakes[state.mode][q.id]) fixed++;
+    else if (evalQuestion(q).done) stillMistake++;
+  });
+  document.getElementById("retryBannerTitle").textContent =
+    `Đang ôn lại ${list.length} câu làm sai · Đã khắc phục ${fixed} / ${list.length}`;
+  document.getElementById("retryBannerSub").textContent =
+    fixed === list.length
+      ? "Xuất sắc! Bạn đã sửa đúng toàn bộ các câu sai trong lượt này."
+      : "Trả lời đúng ngay lần chọn đầu tiên để tự động gỡ khỏi Sổ câu sai.";
+
+  const remainIds = queue.filter(id => state.mistakes[state.mode][id]);
+  const btnRem = document.getElementById("btnRetryRemaining");
+  if (stillMistake > 0 && remainIds.length > 0) {
+    btnRem.style.display = "inline-flex";
+    btnRem.textContent = `🔁 Ôn tiếp ${remainIds.length} câu vẫn sai`;
+  } else {
+    btnRem.style.display = "none";
+  }
+}
+
+function updateTopControls() {
+  const inRetry = !!state.retryQueue[state.mode];
+  const mistakeCount = getMistakeIds().length;
+
+  document.getElementById("btnExamMode").textContent = state.examMode ? "📝 Chế độ: Thi thử" : "🎯 Chế độ: Ôn tập";
+  document.getElementById("btnExamMode").classList.toggle("active", state.examMode);
+  document.getElementById("btnViewMode").textContent = state.viewMode === "single" ? "📄 Từng câu" : "📚 Danh sách";
+  document.getElementById("btnSubmitExam").style.display = (state.examMode && !state.examSubmitted[state.mode]) ? "inline-flex" : "none";
+
+  const showRetryBtn = !inRetry && mistakeCount > 0 && (!state.examMode || state.examSubmitted[state.mode]);
+  const btnRetry = document.getElementById("btnRetryWrong");
+  const btnSideRetry = document.getElementById("btnSidebarRetry");
+  btnRetry.style.display = showRetryBtn ? "inline-flex" : "none";
+  btnRetry.textContent = `🔁 Ôn lại câu sai (${mistakeCount})`;
+  btnSideRetry.style.display = showRetryBtn ? "inline-flex" : "none";
+  btnSideRetry.textContent = `🔁 Ôn lại ${mistakeCount} câu sai`;
+
+  document.getElementById("statusFilters").style.opacity = inRetry ? "0.45" : "1";
+  document.getElementById("statusFilters").style.pointerEvents = inRetry ? "none" : "auto";
+
+  document.querySelectorAll("#modeTabs .mode-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === state.mode);
+  });
+  document.querySelectorAll("#topicFilters .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.topic === state.topic);
+  });
+  document.querySelectorAll("#statusFilters .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.status === state.status);
+  });
+}
+
+function updateStats() {
+  const queue = state.retryQueue[state.mode];
+  const ds = queue
+    ? getFilteredList()
+    : getDataset().filter(q => state.topic === "all" || q.topic === state.topic);
+
+  const showResults = !state.examMode || state.examSubmitted[state.mode];
+  let done = 0, correct = 0, totalScore = 0, maxScore = 0;
+
+  ds.forEach(q => {
+    const ev = evalQuestion(q);
+    if (ev.done) done++;
+    if (ev.correct) correct++;
+    totalScore += ev.score;
+    maxScore += ev.max;
+  });
+
+  const mistakeCount = getMistakeIds().length;
+  const pct = ds.length ? Math.round((done / ds.length) * 100) : 0;
+  document.getElementById("statDone").textContent = `${done} / ${ds.length}`;
+  document.getElementById("statCorrect").textContent = showResults ? `${correct}` : "—";
+  document.getElementById("statScore").textContent = showResults
+    ? `${totalScore.toFixed(2).replace(".", ",")} / ${maxScore.toFixed(2).replace(".", ",")}`
+    : "Đang thi";
+  document.getElementById("statMistakes").textContent = mistakeCount;
+  document.getElementById("sidebarPercent").textContent = `${pct}%`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function renderSidebar(list) {
+  const grid = document.getElementById("navGrid");
+  const showResults = !state.examMode || state.examSubmitted[state.mode];
+  grid.innerHTML = "";
+  list.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "nav-item";
+    btn.textContent = idx + 1;
+    btn.title = q.label;
+    if (state.viewMode === "single" && idx === state.currentIndex) btn.classList.add("current");
+    if (state.flagged[q.id]) btn.classList.add("flagged");
+
+    const ev = evalQuestion(q);
+    if (showResults) {
+      if (state.mode === "tf") {
+        if (ev.correct) btn.classList.add("correct");
+        else if (ev.partial) btn.classList.add("partial");
+        else if (ev.any) btn.classList.add("wrong");
+      } else if (ev.done) {
+        btn.classList.add(ev.correct ? "correct" : "wrong");
+      }
+    } else {
+      if (ev.done || ev.any) btn.classList.add("answered");
+    }
+
+    btn.onclick = () => {
+      state.currentIndex = idx;
+      if (state.viewMode === "single") {
+        renderAll();
+      } else {
+        const el = document.getElementById(`card_${q.id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderQuizArea(list) {
+  const area = document.getElementById("quizArea");
+  if (!list.length) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <h3>Không có câu hỏi nào phù hợp bộ lọc</h3>
+        <p>Thử chuyển bộ lọc trạng thái về "Tất cả" để tiếp tục ôn tập nhé!</p>
+      </div>`;
+    return;
+  }
+
+  if (state.viewMode === "single") {
+    const q = list[state.currentIndex];
+    area.innerHTML = buildQuestionCard(q, state.currentIndex, list.length, true);
+  } else {
+    area.innerHTML = list.map((q, idx) => buildQuestionCard(q, idx, list.length, false)).join("");
+  }
+}
+
+function buildQuestionCard(q, idx, total, showNavFooter) {
+  const showResults = !state.examMode || state.examSubmitted[state.mode];
+  const flagged = !!state.flagged[q.id];
+  const inMistakes = !!state.mistakes[state.mode][q.id];
+  const topicBadge = q.topic === "aa"
+    ? `<span class="badge badge-aa">🧪 Amino Acid</span>`
+    : `<span class="badge badge-pep">🧬 Peptide</span>`;
+  const figHtml = q.svg ? `<div class="chem-figure">${SVGS[q.svg]}</div>` : "";
+  const ev = evalQuestion(q);
+
+  let scoreBadge = "";
+  if (state.mode === "tf" && showResults && ev.any) {
+    scoreBadge = `<span class="badge badge-score">${ev.rightCount}/4 ý · +${ev.score.toFixed(2).replace(".", ",")}đ</span>`;
+  }
+  const mistakeBadge = inMistakes ? `<span class="badge badge-mistake">📌 Trong sổ lỗi</span>` : "";
+
+  let bodyHtml = "";
+  let expHtml = "";
+
+  if (state.mode === "mcq") {
+    const chosen = state.answers.mcq[q.id];
+    const hasAnswered = chosen !== undefined;
+    const longOpts = q.opts.some(o => o.replace(/<[^>]+>/g, "").length > 42);
+    const letters = ["A", "B", "C", "D"];
+    bodyHtml = `<div class="options-grid ${longOpts ? "single-col" : ""}">` +
+      q.opts.map((opt, i) => {
+        let cls = "option-btn";
+        if (showResults && hasAnswered) {
+          if (i === q.ans) cls += " correct";
+          else if (i === chosen) cls += " wrong";
+        } else if (i === chosen) {
+          cls += " selected";
+        }
+        return `<button class="${cls}" onclick="selectMcq('${q.id}', ${i})">
+          <span class="option-key">${letters[i]}</span>
+          <span class="option-text">${opt}</span>
+        </button>`;
+      }).join("") + `</div>`;
+
+    if (showResults && hasAnswered) {
+      const ok = chosen === q.ans;
+      const retryOneBtn = !ok ? `<button class="btn" style="padding:5px 10px;font-size:12px;" onclick="retrySingleQuestion('${q.id}')">↺ Làm lại câu này</button>` : "";
+      expHtml = `<div class="exp-box ${ok ? "is-correct" : "is-wrong"}">
+        <div class="exp-title">
+          <span>${ok ? "✅ Chính xác!" : `❌ Chưa chính xác — Đáp án đúng: ${letters[q.ans]}`}</span>
+          ${retryOneBtn}
+        </div>
+        <div>${q.exp}</div>
+      </div>`;
+    }
+  } else if (state.mode === "tf") {
+    const ansObj = state.answers.tf[q.id] || {};
+    bodyHtml = `<div class="tf-list">` + q.items.map((it, i) => {
+      const chosen = ansObj[i];
+      const hasChosen = chosen !== undefined;
+      let rowCls = "tf-row";
+      let tCls = "tf-choice", fCls = "tf-choice";
+
+      if (showResults && (hasChosen || state.examSubmitted.tf)) {
+        const ok = chosen === it.ans;
+        if (hasChosen) rowCls += ok ? " row-correct" : " row-wrong";
+        if (it.ans === true) tCls += " ans-right";
+        else if (chosen === true) tCls += " ans-wrong";
+        if (it.ans === false) fCls += " ans-right";
+        else if (chosen === false) fCls += " ans-wrong";
+      } else {
+        if (chosen === true) tCls += " chosen-true";
+        if (chosen === false) fCls += " chosen-false";
+      }
+
+      const subExp = (showResults && (hasChosen || state.examSubmitted.tf))
+        ? `<div class="tf-sub-exp"><b>${it.ans ? "Đúng" : "Sai"}:</b> ${it.exp}</div>`
+        : "";
+
+      return `<div class="${rowCls}">
+        <div class="tf-row-main">
+          <div class="tf-text"><span class="tf-letter">${it.l}</span>${it.t}</div>
+          <div class="tf-actions">
+            <button class="${tCls}" onclick="selectTf('${q.id}', ${i}, true)">Đúng</button>
+            <button class="${fCls}" onclick="selectTf('${q.id}', ${i}, false)">Sai</button>
+          </div>
+        </div>
+        ${subExp}
+      </div>`;
+    }).join("") + `</div>`;
+
+    if (showResults && ev.any && !ev.correct) {
+      expHtml = `<div style="margin-top:14px;display:flex;justify-content:flex-end;">
+        <button class="btn" style="padding:6px 12px;font-size:12.5px;" onclick="retrySingleQuestion('${q.id}')">↺ Làm lại câu này</button>
+      </div>`;
+    }
+  } else {
+    const valObj = state.answers.short[q.id] || { value: "", submitted: false };
+    bodyHtml = `<div class="short-input-wrap">
+      <input class="short-input" id="input_${q.id}" type="text" placeholder="Nhập đáp số (VD: 14,6 hoặc 5)..."
+        value="${valObj.value || ""}"
+        onkeydown="if(event.key==='Enter') submitShort('${q.id}')" />
+      <button class="btn btn-primary" onclick="submitShort('${q.id}')">${state.examMode && !state.examSubmitted.short ? "Lưu đáp án" : "Kiểm tra"}</button>
+    </div>`;
+
+    if (showResults && valObj.submitted) {
+      const ok = normalizeNum(valObj.value) === normalizeNum(q.ans);
+      const retryOneBtn = !ok ? `<button class="btn" style="padding:5px 10px;font-size:12px;" onclick="retrySingleQuestion('${q.id}')">↺ Làm lại câu này</button>` : "";
+      expHtml = `<div class="exp-box ${ok ? "is-correct" : "is-wrong"}">
+        <div class="exp-title">
+          <span>${ok ? "✅ Chính xác!" : `❌ Chưa đúng — Đáp án: ${q.ans.replace(".", ",")}`}</span>
+          ${retryOneBtn}
+        </div>
+        <div>${q.exp}</div>
+      </div>`;
+    }
+  }
+
+  const footerHtml = showNavFooter ? `
+    <div class="q-footer">
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="stepQuestion(-1)" ${idx === 0 ? "disabled" : ""}>← Câu trước</button>
+        <button class="btn btn-primary" onclick="stepQuestion(1)" ${idx >= total - 1 ? "disabled" : ""}>Câu tiếp →</button>
+      </div>
+      <div class="kbd-hint">
+        ${state.mode === "mcq" ? "Phím tắt: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> · " : ""}
+        <kbd>←</kbd> <kbd>→</kbd> chuyển câu
+      </div>
+    </div>` : "";
+
+  return `<article class="question-card" id="card_${q.id}">
+    <div class="q-header">
+      <div class="q-badges">
+        <span class="badge badge-num">Câu ${idx + 1} / ${total}</span>
+        ${topicBadge}
+        <span class="badge" style="background:var(--bg-subtle);color:var(--text-muted);">${q.label}</span>
+        ${scoreBadge}
+        ${mistakeBadge}
+      </div>
+      <div class="card-actions">
+        <button class="bookmark-btn ${flagged ? "flagged" : ""}" onclick="toggleFlag('${q.id}')">
+          ${flagged ? "★ Đã đánh dấu" : "☆ Đánh dấu"}
+        </button>
+      </div>
+    </div>
+    <div class="q-text">${q.q}</div>
+    ${figHtml}
+    ${bodyHtml}
+    ${expHtml}
+    ${footerHtml}
+  </article>`;
+}
+
+// ======================== INTERACTIONS ========================
+window.selectMcq = function(id, optIdx) {
+  if (state.examMode && state.examSubmitted.mcq) return;
+  const q = getRawMap("mcq").get(id);
+  const wasUnanswered = state.answers.mcq[id] === undefined;
+  state.answers.mcq[id] = optIdx;
+
+  if (!state.examMode && q) {
+    if (optIdx !== q.ans) {
+      state.mistakes.mcq[id] = true;
+      state.retryFailedThisRound[id] = true;
+    } else if (state.retryQueue.mcq && wasUnanswered && !state.retryFailedThisRound[id]) {
+      // Đúng ngay lần đầu trong chế độ Ôn lại câu sai -> gỡ khỏi Sổ lỗi
+      delete state.mistakes.mcq[id];
+    }
+  }
+  saveState();
+  renderAll();
+};
+
+window.selectTf = function(id, subIdx, val) {
+  if (state.examMode && state.examSubmitted.tf) return;
+  const q = getRawMap("tf").get(id);
+  if (!state.answers.tf[id]) state.answers.tf[id] = {};
+  state.answers.tf[id][subIdx] = val;
+
+  if (!state.examMode && q) {
+    if (val !== q.items[subIdx].ans) {
+      state.mistakes.tf[id] = true;
+      state.retryFailedThisRound[id] = true;
+    } else if (state.retryQueue.tf && !state.retryFailedThisRound[id]) {
+      const ev = evalQuestion(q, "tf");
+      if (ev.done && ev.correct) {
+        delete state.mistakes.tf[id];
+      }
+    }
+  }
+  saveState();
+  renderAll();
+};
+
+window.submitShort = function(id) {
+  const input = document.getElementById(`input_${id}`);
+  if (!input) return;
+  const v = input.value.trim();
+  if (!v) return;
+  const q = getRawMap("short").get(id);
+  const wasUnanswered = !(state.answers.short[id] && state.answers.short[id].submitted);
+  state.answers.short[id] = { value: v, submitted: true };
+
+  if (!state.examMode && q) {
+    const ok = normalizeNum(v) === normalizeNum(q.ans);
+    if (!ok) {
+      state.mistakes.short[id] = true;
+      state.retryFailedThisRound[id] = true;
+    } else if (state.retryQueue.short && wasUnanswered && !state.retryFailedThisRound[id]) {
+      delete state.mistakes.short[id];
+    }
+  }
+  saveState();
+  renderAll();
+};
+
+window.toggleFlag = function(id) {
+  if (state.flagged[id]) delete state.flagged[id];
+  else state.flagged[id] = true;
+  saveState();
+  renderAll();
+};
+
+window.stepQuestion = function(delta) {
+  const list = getFilteredList();
+  const next = state.currentIndex + delta;
+  if (next >= 0 && next < list.length) {
+    state.currentIndex = next;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+};
+
+// Mode tabs
+document.querySelectorAll("#modeTabs .mode-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.mode = btn.dataset.mode;
+    state.currentIndex = 0;
+    renderAll();
+  });
+});
+
+// Topic chips
+document.querySelectorAll("#topicFilters .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.topic = btn.dataset.topic;
+    state.retryQueue[state.mode] = null;
+    state.currentIndex = 0;
+    renderAll();
+  });
+});
+
+// Status chips
+document.querySelectorAll("#statusFilters .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.status = btn.dataset.status;
+    state.currentIndex = 0;
+    renderAll();
+  });
+});
+
+// Retry buttons
+document.getElementById("btnRetryWrong").addEventListener("click", () => startRetryWrong());
+document.getElementById("btnSidebarRetry").addEventListener("click", () => startRetryWrong());
+document.getElementById("btnRetryRemaining").addEventListener("click", () => {
+  const q = state.retryQueue[state.mode] || [];
+  const rem = q.filter(id => state.mistakes[state.mode][id]);
+  startRetryWrong(rem);
+});
+document.getElementById("btnExitRetry").addEventListener("click", exitRetryMode);
+document.getElementById("btnModalRetry").addEventListener("click", () => {
+  document.getElementById("resultModal").classList.remove("open");
+  startRetryWrong();
+});
+
+// Exam mode toggle
+document.getElementById("btnExamMode").addEventListener("click", () => {
+  state.retryQueue[state.mode] = null;
+  state.examMode = !state.examMode;
+  if (state.examMode) state.examSubmitted[state.mode] = false;
+  renderAll();
+});
+
+// View mode toggle
+document.getElementById("btnViewMode").addEventListener("click", () => {
+  state.viewMode = state.viewMode === "single" ? "list" : "single";
+  renderAll();
+});
+
+// Shuffle
+document.getElementById("btnShuffle").addEventListener("click", () => {
+  const target = state.retryQueue[state.mode] ? [...state.retryQueue[state.mode]] : [...state.order[state.mode]];
+  for (let i = target.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [target[i], target[j]] = [target[j], target[i]];
+  }
+  if (state.retryQueue[state.mode]) state.retryQueue[state.mode] = target;
+  else state.order[state.mode] = target;
+  state.currentIndex = 0;
+  renderAll();
+});
+
+// Theme toggle
+document.getElementById("btnTheme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  saveState();
+});
+
+// Reset current mode
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (!confirm("Bạn có chắc muốn xóa hết đáp án và sổ câu sai của phần hiện tại để làm lại từ đầu?")) return;
+  state.answers[state.mode] = {};
+  state.mistakes[state.mode] = {};
+  state.retryQueue[state.mode] = null;
+  state.retryFailedThisRound = {};
+  state.examSubmitted[state.mode] = false;
+  state.currentIndex = 0;
+  saveState();
+  renderAll();
+});
+
+// Submit Exam
+document.getElementById("btnSubmitExam").addEventListener("click", () => {
+  state.examSubmitted[state.mode] = true;
+  const ds = getDataset().filter(q => state.topic === "all" || q.topic === state.topic);
+  let correct = 0, score = 0, max = 0, wrongCount = 0;
+  ds.forEach(q => {
+    const ev = evalQuestion(q);
+    if (ev.correct) correct++;
+    else {
+      if (ev.done || ev.any) {
+        state.mistakes[state.mode][q.id] = true;
+        wrongCount++;
+      }
+    }
+    score += ev.score;
+    max += ev.max;
+  });
+  saveState();
+  renderAll();
+
+  const totalMistakes = getMistakeIds().length;
+  document.getElementById("modalScore").textContent = `${score.toFixed(2).replace(".", ",")} / ${max.toFixed(2).replace(".", ",")}`;
+  document.getElementById("modalSubtitle").textContent = `Bạn đã hoàn thành phần ${state.mode === "mcq" ? "Trắc nghiệm" : state.mode === "tf" ? "Đúng / Sai" : "Trả lời ngắn"}.`;
+  document.getElementById("mTotal").textContent = ds.length;
+  document.getElementById("mCorrect").textContent = correct;
+  document.getElementById("mWrong").textContent = ds.length - correct;
+  const modalRetry = document.getElementById("btnModalRetry");
+  modalRetry.style.display = totalMistakes > 0 ? "inline-flex" : "none";
+  modalRetry.textContent = `🔁 Ôn lại ${totalMistakes} câu sai`;
+  document.getElementById("resultModal").classList.add("open");
+});
+
+document.getElementById("btnCloseModal").addEventListener("click", () => {
+  document.getElementById("resultModal").classList.remove("open");
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (state.viewMode !== "single") return;
+  const list = getFilteredList();
+  if (!list.length) return;
+  const q = list[state.currentIndex];
+  if (e.key === "ArrowRight") stepQuestion(1);
+  else if (e.key === "ArrowLeft") stepQuestion(-1);
+  else if (state.mode === "mcq") {
+    const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+    const k = e.key.toLowerCase();
+    if (k in map) selectMcq(q.id, map[k]);
+  }
+});
+
+// Init
+document.getElementById("countMcq").textContent = MCQ_DATA.length;
+document.getElementById("countTf").textContent = TF_DATA.length;
+document.getElementById("countShort").textContent = SHORT_DATA.length;
+loadState();
+renderAll();
+</script>
+</body>
+</html>
