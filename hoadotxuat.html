@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hetcuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040d1d;
+      --bg-mid: #0a1f3d;
+      --bg-light: #10325c;
+      --glass-bg: rgba(13, 33, 62, 0.72);
+      --glass-bg-strong: rgba(10, 26, 50, 0.88);
+      --glass-hover: rgba(30, 68, 114, 0.55);
+      --ice-border: rgba(165, 224, 255, 0.24);
+      --ice-border-bright: rgba(186, 230, 253, 0.55);
+      --text-snow: #f0f9ff;
+      --text-frost: #bae6fd;
+      --text-muted: #94b8d7;
+      --accent-cyan: #38bdf8;
+      --accent-ice: #7dd3fc;
+      --accent-aurora: #818cf8;
+      --correct: #10b981;
+      --correct-bg: rgba(16, 185, 129, 0.16);
+      --correct-border: rgba(52, 211, 153, 0.75);
+      --wrong: #f43f5e;
+      --wrong-bg: rgba(244, 63, 94, 0.16);
+      --wrong-border: rgba(251, 113, 133, 0.75);
+      --warn: #fbbf24;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-frost: 0 12px 40px rgba(2, 10, 28, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-snow);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.16) 0%, transparent 50%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 48%, var(--bg-light) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating Sparkle Particles */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 16px;
+      animation: sparkleFly 0.85s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(0.7) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(180deg); opacity: 0; }
+    }
+
+    /* Main Wrapper */
+    .app-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 70px;
+    }
+
+    /* Frosted Glass Panel */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-frost);
+    }
+
+    /* Header */
+    .hero-header {
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-ice), #fff, var(--accent-aurora), transparent);
+      opacity: 0.75;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(129, 140, 248, 0.35));
+      border: 1px solid var(--ice-border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .brand-text h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.92rem;
+      color: var(--text-frost);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .ice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--ice-border);
+      background: rgba(15, 41, 77, 0.78);
+      color: var(--text-snow);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .ice-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--ice-border-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .ice-btn:active {
+      transform: translateY(0);
+    }
+
+    .ice-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(99, 102, 241, 0.35));
+      border-color: var(--accent-ice);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+    }
+
+    .ice-btn.primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #031527;
+      font-weight: 700;
+    }
+
+    .ice-btn.primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+    }
+
+    .ice-btn.danger {
+      border-color: rgba(251, 113, 133, 0.4);
+      color: #fecdd3;
+    }
+
+    .ice-btn.danger:hover {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: var(--wrong-border);
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .stat-value.green { color: #34d399; }
+    .stat-value.red { color: #fb7185; }
+    .stat-value.cyan { color: var(--accent-ice); }
+
+    .stat-icon {
+      font-size: 1.55rem;
+      opacity: 0.9;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 8px;
+      margin-bottom: 22px;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-frost);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 13px 14px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
+      border-color: var(--ice-border-bright);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Tab Sections */
+    .section-view {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toolbar inside Quiz sections */
+    .toolbar {
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-select {
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--ice-border);
+      background: rgba(8, 24, 48, 0.9);
+      color: var(--text-snow);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Two-column layout for MCQ */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-layout.list-mode {
+      grid-template-columns: 1fr;
+    }
+
+    /* Question Card */
+    .q-card {
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      position: relative;
+      transition: border-color 0.25s ease;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.14);
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-ice);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-source {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .q-text sub, .q-text sup,
+    .opt-text sub, .opt-text sup,
+    .exp-box sub, .exp-box sup,
+    .chem-table sub, .chem-table sup,
+    .theory-card sub, .theory-card sup {
+      font-size: 0.75em;
+      line-height: 0;
+    }
+
+    /* Chemistry Data Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: 12px;
+      border: 1px solid var(--ice-border);
+      background: rgba(6, 18, 38, 0.65);
+    }
+
+    .chem-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .chem-table th, .chem-table td {
+      padding: 10px 12px;
+      border: 1px solid rgba(186, 230, 253, 0.15);
+      white-space: nowrap;
+    }
+
+    .chem-table th {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-ice);
+      font-weight: 700;
+    }
+
+    .chem-table td:first-child, .chem-table th:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-frost);
+      background: rgba(14, 38, 72, 0.55);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      margin: 14px 0 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(6, 20, 42, 0.7);
+      border: 1px solid var(--ice-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Statements list inside Q26 */
+    .sub-statements {
+      background: rgba(8, 25, 50, 0.58);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+      margin: 10px 0 16px;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .sub-statements div {
+      margin-bottom: 5px;
+    }
+
+    .sub-statements div:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .options-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--ice-border);
+      background: rgba(14, 36, 68, 0.65);
+      color: var(--text-snow);
+      font-family: inherit;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--glass-hover);
+      border-color: var(--accent-ice);
+      transform: translateX(4px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: var(--accent-ice);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.25s ease;
+    }
+
+    .opt-text {
+      flex: 1;
+      line-height: 1.55;
+      padding-top: 2px;
+    }
+
+    /* Correct & Wrong States */
+    .option-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.32);
+      animation: frostPulse 0.45s ease;
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--correct);
+      border-color: #6ee7b7;
+      color: #022c22;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.28);
+      animation: iceShake 0.42s ease;
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--wrong);
+      border-color: #fda4af;
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.52;
+    }
+
+    @keyframes frostPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.022); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes iceShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(15, 35, 65, 0.85));
+      font-size: 0.94rem;
+      line-height: 1.68;
+      animation: slideReveal 0.32s ease;
+    }
+
+    .exp-box.correct-exp {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(10, 34, 48, 0.86));
+    }
+
+    .exp-box.wrong-exp {
+      border-color: rgba(251, 113, 133, 0.5);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.13), rgba(28, 22, 48, 0.86));
+    }
+
+    .exp-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .exp-box.correct-exp .exp-title { color: #6ee7b7; }
+    .exp-box.wrong-exp .exp-title { color: #fda4af; }
+
+    @keyframes slideReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-nav {
+      padding: 20px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-ice);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .q-map::-webkit-scrollbar { width: 5px; }
+    .q-map::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.3); border-radius: 99px; }
+
+    .q-dot {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--ice-border);
+      background: rgba(14, 34, 62, 0.65);
+      color: var(--text-frost);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .q-dot:hover {
+      border-color: var(--accent-ice);
+      transform: translateY(-1px);
+    }
+
+    .q-dot.current {
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.35);
+      color: #fff;
+    }
+
+    .q-dot.done-correct {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: var(--correct-border);
+      color: #6ee7b7;
+    }
+
+    .q-dot.done-wrong {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: var(--wrong-border);
+      color: #fda4af;
+    }
+
+    .focus-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(186, 230, 253, 0.14);
+    }
+
+    /* True / False Section */
+    .tf-item {
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      background: rgba(10, 28, 56, 0.58);
+      margin-bottom: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .tf-item.tf-correct {
+      border-color: var(--correct-border);
+      background: rgba(16, 185, 129, 0.10);
+    }
+
+    .tf-item.tf-wrong {
+      border-color: var(--wrong-border);
+      background: rgba(244, 63, 94, 0.10);
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tf-statement {
+      flex: 1;
+      font-size: 0.97rem;
+      line-height: 1.6;
+    }
+
+    .tf-letter {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--accent-ice);
+      margin-right: 6px;
+    }
+
+    .tf-controls {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      min-width: 78px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ice-border);
+      background: rgba(15, 42, 78, 0.8);
+      color: var(--text-snow);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--accent-ice);
+      background: rgba(56, 189, 248, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .tf-btn.chosen-correct {
+      background: var(--correct);
+      border-color: #6ee7b7;
+      color: #022c22;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
+    }
+
+    .tf-btn.chosen-wrong {
+      background: var(--wrong);
+      border-color: #fda4af;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(244, 63, 94, 0.45);
+    }
+
+    .tf-btn.reveal-right {
+      border-color: var(--correct-border);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    /* Short Answer & Essay */
+    .sa-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .ice-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--ice-border);
+      background: rgba(6, 20, 42, 0.82);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ice-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .ice-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--ice-border);
+      background: rgba(6, 20, 42, 0.78);
+      color: var(--text-snow);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .ice-textarea:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Knowledge / Theory Hub */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .theory-card {
+      padding: 22px 24px;
+    }
+
+    .theory-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .theory-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.16);
+    }
+
+    .formula-box {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.15));
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .theory-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .theory-list li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .theory-list li::before {
+      content: "❄";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-cyan);
+    }
+
+    .trap-alert {
+      margin-top: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fef3c7;
+      font-size: 0.92rem;
+    }
+
+    .series-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .series-strip {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+      padding: 8px 2px;
+    }
+
+    .series-chip {
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--ice-border);
+      background: rgba(12, 34, 64, 0.85);
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .series-chip.is-h {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: var(--accent-ice);
+    }
+
+    .series-chip.is-special {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .chip-ox {
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.3);
+      padding-bottom: 3px;
+      margin-bottom: 3px;
+    }
+
+    .chip-red {
+      font-weight: 700;
+      color: var(--accent-ice);
+      font-size: 0.88rem;
+    }
+
+    .chip-e0 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      padding: 12px 18px;
+      border-radius: 13px;
+      background: rgba(8, 25, 50, 0.94);
+      border: 1px solid var(--accent-ice);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-nav {
+        position: static;
+        order: -1;
+      }
+      .q-map {
+        grid-template-columns: repeat(9, 1fr);
+        max-height: 150px;
+      }
+      .theory-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-header {
+        padding: 18px;
+      }
+      .brand-text h1 {
+        font-size: 1.4rem;
+      }
+      .tf-row {
+        flex-direction: column;
+      }
+      .tf-controls {
+        width: 100%;
+      }
+      .tf-btn {
+        flex: 1;
+      }
+      .q-map {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="glass-panel hero-header">
+      <div class="brand-block">
+        <div class="brand-icon">❄️</div>
+        <div class="brand-text">
+          <h1>Hetcuu — Pin Điện Hóa 12</h1>
+          <p>Đề cương ôn tập Chương 5 • Phong cách Mùa Đông Băng Giá • Chọn xong giải thích ngay</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-sound" class="ice-btn active" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
+        <button id="btn-snow" class="ice-btn active" onclick="toggleSnow()">❄️ Tuyết rơi: Bật</button>
+        <button class="ice-btn danger" onclick="resetAllProgress()">🔄 Làm lại toàn bộ</button>
+      </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <section class="stats-bar">
+      <div class="glass-panel stat-card">
+        <div>
+          <div class="stat-label">Đã hoàn thành</div>
+          <div class="stat-value cyan" id="stat-done">0 / 76</div>
+        </div>
+        <div class="stat-icon">🧊</div>
+      </div>
+      <div class="glass-panel stat-card">
+        <div>
+          <div class="stat-label">Trả lời đúng</div>
+          <div class="stat-value green" id="stat-correct">0</div>
+        </div>
+        <div class="stat-icon">✨</div>
+      </div>
+      <div class="glass-panel stat-card">
+        <div>
+          <div class="stat-label">Trả lời sai</div>
+          <div class="stat-value red" id="stat-wrong">0</div>
+        </div>
+        <div class="stat-icon">💨</div>
+      </div>
+      <div class="glass-panel stat-card">
+        <div>
+          <div class="stat-label">Tỉ lệ chính xác</div>
+          <div class="stat-value" id="stat-rate">0%</div>
+        </div>
+        <div class="stat-icon">🏆</div>
+      </div>
+    </section>
+
+    <!-- MAIN TABS -->
+    <nav class="glass-panel nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="theory" onclick="switchTab('theory')">
+        📘 Kiến thức cần nhớ
+      </button>
+      <button class="nav-tab" data-tab="mcq" onclick="switchTab('mcq')">
+        🧊 Trắc nghiệm <span class="tab-badge" id="badge-mcq">46</span>
+      </button>
+      <button class="nav-tab" data-tab="tf" onclick="switchTab('tf')">
+        💎 Đúng - Sai <span class="tab-badge">7</span>
+      </button>
+      <button class="nav-tab" data-tab="essay" onclick="switchTab('essay')">
+        📝 Trả lời ngắn & Tự luận <span class="tab-badge">5</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: KIẾN THỨC CẦN NHỚ ==================== -->
+    <section id="section-theory" class="section-view active">
+      <div class="theory-grid">
+        <!-- Card 1 -->
+        <div class="glass-panel theory-card">
+          <div class="theory-title">❄️ 1. Cặp oxi hóa – khử & Thế điện cực chuẩn (E°)</div>
+          <ul class="theory-list">
+            <li><strong>Kí hiệu cặp oxi hóa – khử:</strong> Dạng oxi hóa / Dạng khử. Ví dụ: <code>M<sup>n+</sup>/M</code>, <code>Al<sup>3+</sup>/Al</code>, <code>Fe<sup>3+</sup>/Fe<sup>2+</sup></code>, <code>Cl<sub>2</sub>/2Cl<sup>-</sup></code>.</li>
+            <li><strong>Quá trình khử (nhận e):</strong> <code>M<sup>n+</sup> + ne → M</code> (chất oxi hóa bị khử).</li>
+            <li><strong>Quá trình oxi hóa (nhường e):</strong> <code>M → M<sup>n+</sup> + ne</code> (chất khử bị oxi hóa).</li>
+            <li><strong>Quy ước chuẩn:</strong> Điện cực hydrogen chuẩn có <code>E°(2H<sup>+</sup>/H<sub>2</sub>) = 0,000 V</code>.</li>
+            <li><strong>Quy luật vàng:</strong> Giá trị <code>E°</code> <strong>càng nhỏ</strong> ⇒ dạng khử có tính khử <strong>càng mạnh</strong>, dạng oxi hóa có tính oxi hóa <strong>càng yếu</strong> (và ngược lại).</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-panel theory-card">
+          <div class="theory-title">⚡ 2. Cấu tạo & Nguyên tắc Pin Galvani (Pin điện hóa)</div>
+          <ul class="theory-list">
+            <li><strong>Bản chất:</strong> Chuyển hóa trực tiếp <strong>hóa năng → điện năng</strong> từ phản ứng oxi hóa – khử <strong>tự diễn biến</strong>.</li>
+            <li><strong>Mẹo nhớ cực Âm (A–O):</strong> <strong>A</strong>node = Cực <strong>Âm</strong> = Xảy ra quá trình <strong>O</strong>xi hóa = Kim loại có <code>E°</code> nhỏ hơn (tính khử mạnh hơn) ⇒ Điện cực bị tan dần (<strong>giảm khối lượng</strong>).</li>
+            <li><strong>Mẹo nhớ cực Dương (C–K):</strong> <strong>C</strong>athode = Cực <strong>Dương</strong> = Xảy ra quá trình <strong>K</strong>hử = Kim loại có <code>E°</code> lớn hơn ⇒ Ion kim loại bám vào (<strong>tăng khối lượng</strong>).</li>
+            <li><strong>Chiều dòng electron:</strong> Đi qua dây dẫn ngoài từ <strong>Anode (–) → Cathode (+)</strong>.</li>
+            <li><strong>Cầu muối (KCl, KNO<sub>3</sub> bão hòa):</strong> Khép kín mạch và trung hòa điện tích. Mẹo nhớ: <strong>A–A</strong> (<strong>A</strong>nion về <strong>A</strong>node), <strong>C–C</strong> (<strong>C</strong>ation về <strong>C</strong>athode).</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Dãy điện hóa -->
+        <div class="glass-panel theory-card full-span">
+          <div class="theory-title">🧊 3. Dãy điện hóa chuẩn cần thuộc (Tăng dần E° & Tính oxi hóa ion từ trái → phải)</div>
+          <p style="font-size: 0.9rem; color: var(--text-frost); margin-bottom: 10px;">
+            Mẹo đọc nhanh: <em><strong>Li</strong>ên <strong>K</strong>hi <strong>Ba</strong> <strong>Ca</strong> <strong>Na</strong> <strong>M</strong>ay <strong>Á</strong>o <strong>Gi</strong>áp <strong>S</strong>ắt <strong>N</strong>hớ <strong>S</strong>ang <strong>P</strong>hố <strong>H</strong>ỏi <strong>C</strong>ửa (<strong>Fe<sup>3+</sup>/Fe<sup>2+</sup></strong>) <strong>Á</strong> <strong>H</strong>àng <strong>Â</strong>u</em>
+          </p>
+          <div class="series-scroll">
+            <div class="series-strip">
+              <div class="series-chip"><div class="chip-ox">Li<sup>+</sup></div><div class="chip-red">Li</div><div class="chip-e0">-3,04</div></div>
+              <div class="series-chip"><div class="chip-ox">K<sup>+</sup></div><div class="chip-red">K</div><div class="chip-e0">-2,93</div></div>
+              <div class="series-chip"><div class="chip-ox">Ba<sup>2+</sup></div><div class="chip-red">Ba</div><div class="chip-e0">-2,91</div></div>
+              <div class="series-chip"><div class="chip-ox">Ca<sup>2+</sup></div><div class="chip-red">Ca</div><div class="chip-e0">-2,87</div></div>
+              <div class="series-chip"><div class="chip-ox">Na<sup>+</sup></div><div class="chip-red">Na</div><div class="chip-e0">-2,71</div></div>
+              <div class="series-chip"><div class="chip-ox">Mg<sup>2+</sup></div><div class="chip-red">Mg</div><div class="chip-e0">-2,36</div></div>
+              <div class="series-chip"><div class="chip-ox">Al<sup>3+</sup></div><div class="chip-red">Al</div><div class="chip-e0">-1,68</div></div>
+              <div class="series-chip"><div class="chip-ox">Zn<sup>2+</sup></div><div class="chip-red">Zn</div><div class="chip-e0">-0,76</div></div>
+              <div class="series-chip"><div class="chip-ox">Fe<sup>2+</sup></div><div class="chip-red">Fe</div><div class="chip-e0">-0,44</div></div>
+              <div class="series-chip"><div class="chip-ox">Ni<sup>2+</sup></div><div class="chip-red">Ni</div><div class="chip-e0">-0,26</div></div>
+              <div class="series-chip"><div class="chip-ox">Sn<sup>2+</sup></div><div class="chip-red">Sn</div><div class="chip-e0">-0,14</div></div>
+              <div class="series-chip"><div class="chip-ox">Pb<sup>2+</sup></div><div class="chip-red">Pb</div><div class="chip-e0">-0,13</div></div>
+              <div class="series-chip is-h"><div class="chip-ox">2H<sup>+</sup></div><div class="chip-red">H<sub>2</sub></div><div class="chip-e0">0,00</div></div>
+              <div class="series-chip"><div class="chip-ox">Cu<sup>2+</sup></div><div class="chip-red">Cu</div><div class="chip-e0">+0,34</div></div>
+              <div class="series-chip is-special"><div class="chip-ox">Fe<sup>3+</sup></div><div class="chip-red">Fe<sup>2+</sup></div><div class="chip-e0">+0,77</div></div>
+              <div class="series-chip"><div class="chip-ox">Ag<sup>+</sup></div><div class="chip-red">Ag</div><div class="chip-e0">+0,80</div></div>
+              <div class="series-chip"><div class="chip-ox">Hg<sup>2+</sup></div><div class="chip-red">Hg</div><div class="chip-e0">+0,85</div></div>
+              <div class="series-chip"><div class="chip-ox">Au<sup>3+</sup></div><div class="chip-red">Au</div><div class="chip-e0">+1,52</div></div>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+            👉 <strong>Dãy Halogen (E° giảm dần):</strong> F<sub>2</sub>/2F<sup>-</sup> (+2,87V) &gt; Cl<sub>2</sub>/2Cl<sup>-</sup> (+1,36V) &gt; Br<sub>2</sub>/2Br<sup>-</sup> (+1,09V) &gt; I<sub>2</sub>/2I<sup>-</sup> (+0,62V) ⇒ Tính khử ion halide tăng: <strong>F<sup>-</sup> &lt; Cl<sup>-</sup> &lt; Br<sup>-</sup> &lt; I<sup>-</sup></strong>.
+          </p>
+        </div>
+
+        <!-- Card 4: Công thức tính -->
+        <div class="glass-panel theory-card">
+          <div class="theory-title">📐 4. Công thức tính Sức điện động chuẩn (E°<sub>pin</sub>)</div>
+          <div class="formula-box">
+            E°<sub>pin</sub> = E°<sub>cathode (+)</sub> − E°<sub>anode (−)</sub> = E°<sub>lớn</sub> − E°<sub>nhỏ</sub> &gt; 0
+          </div>
+          <ul class="theory-list">
+            <li><strong>Tìm E° của 1 điện cực khi biết E°<sub>pin</sub>:</strong>
+              <br>• <code>E°<sub>cathode</sub> = E°<sub>pin</sub> + E°<sub>anode</sub></code>
+              <br>• <code>E°<sub>anode</sub> = E°<sub>cathode</sub> − E°<sub>pin</sub></code>
+            </li>
+            <li><strong>Ghép pin (khi E°<sub>A</sub> &lt; E°<sub>B</sub> &lt; E°<sub>C</sub>):</strong>
+              <br><code>E°<sub>pin(A–C)</sub> = E°<sub>pin(A–B)</sub> + E°<sub>pin(B–C)</sub></code>
+              <br>Ví dụ đề cương: <code>E°(Zn–Pb) = E°(Zn–Cu) − E°(Pb–Cu) = 1,1 − 0,47 = 0,63 V</code>.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 5: Các bẫy kinh điển -->
+        <div class="glass-panel theory-card">
+          <div class="theory-title">⚠️ 5. 5 "Cái Bẫy" cực hay gặp trong đề kiểm tra</div>
+          <div class="trap-alert">
+            <strong>Bẫy 1 (Na, K, Ca, Ba vào dung dịch muối):</strong> Không tạo ra kim loại Cu hay Fe! Vì chúng phản ứng với H<sub>2</sub>O trước tạo OH<sup>-</sup> rồi tạo kết tủa hydroxide (ví dụ Cu(OH)<sub>2</sub>).
+          </div>
+          <div class="trap-alert">
+            <strong>Bẫy 2 (Khử Fe<sup>3+</sup> dừng ở Fe<sup>2+</sup>):</strong> Dùng <strong>Cu dư</strong> (hoặc Fe dư). Không dùng Mg dư vì Mg dư khử tiếp Fe<sup>2+</sup> thành Fe!
+          </div>
+          <div class="trap-alert">
+            <strong>Bẫy 3 (Pin quả chanh Zn–Cu):</strong> Trong chanh có acid (ion H<sup>+</sup>), không có ion Cu<sup>2+</sup>! Nên ở cực dương (Cu) xảy ra: <code>2H<sup>+</sup> + 2e → H<sub>2</sub></code>.
+          </div>
+          <div class="trap-alert">
+            <strong>Bẫy 4 (Khối lượng cực Zn–Cu):</strong> Số mol phản ứng là 1:1 nhưng <code>M<sub>Zn</sub> = 65 ≠ M<sub>Cu</sub> = 64</code> ⇒ khối lượng cực Zn giảm <strong>không bằng</strong> khối lượng cực Cu tăng!
+          </div>
+          <div class="trap-alert">
+            <strong>Bẫy 5 (Cầu muối & Sức điện động):</strong> Cation luôn tiến về cực dương (Cathode), Anion về cực âm (Anode). Sức điện động chuẩn là hiệu thế điện cực chuẩn (hoặc hiệu điện thế lớn nhất mạch hở), không chỉ nói chung chung là "hiệu điện thế giữa hai điện cực".
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TRẮC NGHIỆM ==================== -->
+    <section id="section-mcq" class="section-view">
+      <div class="glass-panel toolbar">
+        <div class="toolbar-group">
+          <select id="mcq-filter" class="filter-select" onchange="applyMcqFilter()">
+            <option value="all">📚 Tất cả câu trắc nghiệm (46 câu)</option>
+            <option value="set1">📄 Đề cương Phần 1 (38 câu)</option>
+            <option value="set2">📄 Đề cương Phần 2 - 12A12 (8 câu)</option>
+            <option value="unanswered">⏳ Chỉ câu chưa làm</option>
+            <option value="wrong">❌ Chỉ câu đã làm sai</option>
+          </select>
+          <button id="btn-view-mode" class="ice-btn" onclick="toggleMcqViewMode()">📋 Chế độ: Từng câu</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="ice-btn" onclick="shuffleMcqQuestions()">🔀 Xáo trộn câu hỏi</button>
+          <button class="ice-btn" onclick="shuffleMcqOptions()">🎲 Xáo trộn đáp án A/B/C/D</button>
+          <button class="ice-btn danger" onclick="resetMcqOrderAndState()">↺ Khôi phục gốc</button>
+        </div>
+      </div>
+
+      <div id="mcq-layout" class="quiz-layout">
+        <div id="mcq-content"></div>
+
+        <aside id="mcq-sidebar" class="glass-panel sidebar-nav">
+          <div class="sidebar-title">
+            <span>🗺️ Bản đồ câu hỏi</span>
+            <span id="mcq-progress-text" style="font-family:'JetBrains Mono',monospace; font-size:0.84rem;">0/46</span>
+          </div>
+          <div class="progress-track">
+            <div id="mcq-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="mcq-map" class="q-map"></div>
+          <div style="margin-top:14px; font-size:0.78rem; color:var(--text-muted); display:flex; gap:10px; flex-wrap:wrap;">
+            <span>🟩 Đúng</span>
+            <span>🟥 Sai</span>
+            <span>🟦 Đang xem</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ĐÚNG - SAI ==================== -->
+    <section id="section-tf" class="section-view">
+      <div class="glass-panel toolbar">
+        <div class="toolbar-group">
+          <span style="font-weight:700; color:var(--accent-ice);">💎 Phần Câu hỏi Đúng – Sai (7 câu × 4 ý = 28 ý)</span>
+        </div>
+        <div class="toolbar-group">
+          <button class="ice-btn" onclick="shuffleTfQuestions()">🔀 Xáo trộn câu</button>
+          <button class="ice-btn" onclick="shuffleTfStatements()">🎲 Xáo trộn các ý a/b/c/d</button>
+          <button class="ice-btn danger" onclick="resetTfSection()">🔄 Làm lại phần này</button>
+        </div>
+      </div>
+      <div id="tf-container"></div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẢ LỜI NGẮN & TỰ LUẬN ==================== -->
+    <section id="section-essay" class="section-view">
+      <div class="glass-panel toolbar">
+        <div class="toolbar-group">
+          <span style="font-weight:700; color:var(--accent-ice);">📝 Trả lời ngắn (Đề cương gốc) & Tự luận trọng tâm</span>
+        </div>
+        <div class="toolbar-group">
+          <button class="ice-btn" onclick="revealAllEssays()">👁️ Hiện tất cả lời giải</button>
+          <button class="ice-btn danger" onclick="resetEssaySection()">🔄 Làm lại phần này</button>
+        </div>
+      </div>
+      <div id="essay-container"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ============================================================
+       1. HỆ THỐNG ÂM THANH BĂNG GIÁ (WEB AUDIO API - OFFLINE 100%)
+    ============================================================ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6 (Chuông băng trong trẻo)
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.065 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.065 + 0.36);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.065);
+        osc.stop(now + idx * 0.065 + 0.38);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [233.08, 174.61]; // Bb3 -> F3 trầm ấm báo sai
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        osc.frequency.linearRampToValueAtTime(freq * 0.92, now + idx * 0.12 + 0.16);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.12 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.24);
+      });
+    }
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(600, now + 0.04);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.classList.toggle('active', soundEnabled);
+      btn.textContent = soundEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+      if (soundEnabled) playClickSound();
+    }
+
+    /* ============================================================
+       2. HIỆU ỨNG BÔNG TUYẾT RƠI (HTML5 CANVAS) & SPARKLE
+    ============================================================ */
+    let snowEnabled = true;
+    const canvas = document.getElementById('snow-canvas');
+    const ctx2d = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(130, Math.floor((canvas.width * canvas.height) / 12000));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1.1,
+        vy: Math.random() * 1.05 + 0.45,
+        vx: (Math.random() - 0.5) * 0.45,
+        angle: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.55 + 0.3,
+        isCrystal: Math.random() > 0.84
+      }));
+    }
+
+    function drawSnow() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.angle += 0.015;
+          f.x += Math.sin(f.angle) * 0.55 + f.vx;
+
+          if (f.y > canvas.height + 10) {
+            f.y = -10;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 10) f.x = -10;
+          if (f.x < -10) f.x = canvas.width + 10;
+
+          ctx2d.save();
+          ctx2d.globalAlpha = f.opacity;
+          if (f.isCrystal) {
+            ctx2d.strokeStyle = '#bae6fd';
+            ctx2d.lineWidth = 1;
+            ctx2d.translate(f.x, f.y);
+            ctx2d.rotate(f.angle);
+            const s = f.r * 1.8;
+            for (let i = 0; i < 3; i++) {
+              ctx2d.beginPath();
+              ctx2d.moveTo(-s, 0);
+              ctx2d.lineTo(s, 0);
+              ctx2d.stroke();
+              ctx2d.rotate(Math.PI / 3);
+            }
+          } else {
+            ctx2d.fillStyle = '#e0f2fe';
+            ctx2d.beginPath();
+            ctx2d.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx2d.fill();
+          }
+          ctx2d.restore();
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      const btn = document.getElementById('btn-snow');
+      btn.classList.toggle('active', snowEnabled);
+      btn.textContent = snowEnabled ? '❄️ Tuyết rơi: Bật' : '❄️ Tuyết rơi: Tắt';
+      playClickSound();
+    }
+
+    function spawnIceSparkles(el) {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const icons = ['❄️', '✨', '💎', '✦'];
+      for (let i = 0; i < 10; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'sparkle-particle';
+        sp.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+        const dist = 36 + Math.random() * 44;
+        sp.style.left = `${cx}px`;
+        sp.style.top = `${cy}px`;
+        sp.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 880);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* ============================================================
+       3. HÌNH VẼ SVG MINH HỌA PIN ĐIỆN HÓA TỪ ĐỀ CƯƠNG
+    ============================================================ */
+    function svgPinZnCu(voltText, showElectronArrow = false, saltLabel = 'Cầu muối KNO₃') {
+      return `
+      <div class="diagram-box">
+        <svg viewBox="0 0 420 215" width="390" height="200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Dây dẫn -->
+          <path d="M 105 95 L 105 32 L 180 32" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+          <path d="M 240 32 L 315 32 L 315 95" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+          ${showElectronArrow ? `
+            <polygon points="154,26 166,32 154,38" fill="#38bdf8"/>
+            <text x="132" y="21" fill="#bae6fd" font-size="12" font-weight="700">e⁻ →</text>
+            <polygon points="274,26 286,32 274,38" fill="#38bdf8"/>
+          ` : ''}
+          <!-- Vôn kế -->
+          <rect x="176" y="14" width="68" height="36" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="2"/>
+          <text x="210" y="37" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">${voltText}</text>
+          <!-- Cốc trái ZnSO4 -->
+          <rect x="55" y="115" width="110" height="82" rx="8" fill="rgba(186,230,253,0.14)" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="57" y="142" width="106" height="53" rx="6" fill="rgba(148,163,184,0.22)"/>
+          <!-- Thanh Zn -->
+          <rect x="94" y="88" width="22" height="90" rx="3" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="64" y="102" fill="#e0f2fe" font-size="12" font-weight="700">Zn (-)</text>
+          <text x="110" y="211" text-anchor="middle" fill="#bae6fd" font-size="12">dd ZnSO₄ 1M (Anode)</text>
+          <!-- Cốc phải CuSO4 -->
+          <rect x="255" y="115" width="110" height="82" rx="8" fill="rgba(186,230,253,0.14)" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="257" y="142" width="106" height="53" rx="6" fill="rgba(56,189,248,0.34)"/>
+          <!-- Thanh Cu -->
+          <rect x="304" y="88" width="22" height="90" rx="3" fill="#ea580c" stroke="#fdba74" stroke-width="1.5"/>
+          <text x="331" y="102" fill="#fdba74" font-size="12" font-weight="700">Cu (+)</text>
+          <text x="310" y="211" text-anchor="middle" fill="#bae6fd" font-size="12">dd CuSO₄ 1M (Cathode)</text>
+          <!-- Cầu muối -->
+          <path d="M 142 162 L 142 96 Q 142 78 160 78 L 260 78 Q 278 78 278 96 L 278 162" fill="none" stroke="#e0f2fe" stroke-width="12" stroke-linecap="round" opacity="0.72"/>
+          <path d="M 142 162 L 142 96 Q 142 78 160 78 L 260 78 Q 278 78 278 96 L 278 162" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="210" y="70" text-anchor="middle" fill="#f0f9ff" font-size="11.5" font-weight="600">${saltLabel}</text>
+        </svg>
+        <div class="diagram-caption">Sơ đồ minh họa pin Galvani Zn – Cu (ở 25°C)</div>
+      </div>`;
+    }
+
+    function svgPinZnAg() {
+      return `
+      <div class="diagram-box">
+        <svg viewBox="0 0 420 215" width="390" height="200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 105 95 L 105 32 L 175 32" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+          <path d="M 245 32 L 315 32 L 315 95" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+          <rect x="172" y="14" width="76" height="36" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="2"/>
+          <text x="210" y="37" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">1,56 V</text>
+          <text x="157" y="26" fill="#34d399" font-size="14" font-weight="800">+</text>
+          <text x="256" y="26" fill="#fb7185" font-size="16" font-weight="800">−</text>
+          <!-- Cốc trái AgNO3 -->
+          <rect x="55" y="115" width="110" height="82" rx="8" fill="rgba(186,230,253,0.14)" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="57" y="142" width="106" height="53" rx="6" fill="rgba(226,232,240,0.22)"/>
+          <rect x="94" y="88" width="22" height="90" rx="3" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="56" y="102" fill="#f8fafc" font-size="11.5" font-weight="700">Thanh bạc</text>
+          <text x="110" y="211" text-anchor="middle" fill="#bae6fd" font-size="12">AgNO₃ 1M</text>
+          <!-- Cốc phải ZnSO4 -->
+          <rect x="255" y="115" width="110" height="82" rx="8" fill="rgba(186,230,253,0.14)" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="257" y="142" width="106" height="53" rx="6" fill="rgba(148,163,184,0.25)"/>
+          <rect x="304" y="88" width="22" height="90" rx="3" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="330" y="102" fill="#cbd5e1" font-size="11.5" font-weight="700">Thanh kẽm</text>
+          <text x="310" y="211" text-anchor="middle" fill="#bae6fd" font-size="12">ZnSO₄ 1M</text>
+          <!-- Cầu muối -->
+          <path d="M 142 162 L 142 96 Q 142 78 160 78 L 260 78 Q 278 78 278 96 L 278 162" fill="none" stroke="#e0f2fe" stroke-width="12" stroke-linecap="round" opacity="0.72"/>
+          <text x="210" y="70" text-anchor="middle" fill="#f0f9ff" font-size="11.5" font-weight="600">Cầu muối</text>
+        </svg>
+        <div class="diagram-caption">Sơ đồ đo sức điện động chuẩn của pin điện hóa Zn – Ag (vôn kế chỉ 1,56 V)</div>
+      </div>`;
+    }
+
+    function svgLemonBattery() {
+      return `
+      <div class="diagram-box">
+        <svg viewBox="0 0 360 175" width="330" height="160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 135 76 L 135 32 L 154 32" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+          <path d="M 206 32 L 225 32 L 225 76" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+          <circle cx="180" cy="32" r="22" fill="#082f49" stroke="#38bdf8" stroke-width="2"/>
+          <text x="180" y="37" text-anchor="middle" fill="#34d399" font-size="15" font-weight="800">V</text>
+          <!-- Quả chanh -->
+          <ellipse cx="180" cy="122" rx="88" ry="44" fill="rgba(250, 204, 21, 0.28)" stroke="#facc15" stroke-width="2.2"/>
+          <text x="180" y="138" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="600">Dung dịch acid chanh (H⁺)</text>
+          <!-- Lá Zn -->
+          <rect x="128" y="68" width="14" height="54" rx="2" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.3"/>
+          <text x="95" y="84" fill="#e2e8f0" font-size="12" font-weight="700">Zn (−)</text>
+          <!-- Lá Cu -->
+          <rect x="218" y="68" width="14" height="54" rx="2" fill="#ea580c" stroke="#fdba74" stroke-width="1.3"/>
+          <text x="238" y="84" fill="#fdba74" font-size="12" font-weight="700">Cu (+)</text>
+        </svg>
+        <div class="diagram-caption">Pin quả chanh: lá Zn (−) và lá Cu (+) cắm vào quả chanh nối vôn kế</div>
+      </div>`;
+    }
+
+    function makeTable(headers, rows) {
+      let html = `<div class="table-wrap"><table class="chem-table"><thead><tr>`;
+      headers.forEach(h => { html += `<th>${h}</th>`; });
+      html += `</tr></thead><tbody>`;
+      rows.forEach(r => {
+        html += `<tr>`;
+        r.forEach(cell => { html += `<td>${cell}</td>`; });
+        html += `</tr>`;
+      });
+      html += `</tbody></table></div>`;
+      return html;
+    }
+
+    /* ============================================================
+       4. DỮ LIỆU ĐỀ CƯƠNG CHÍNH XÁC 100% (46 TN + 7 Đ/S + 5 TLN/TL)
+    ============================================================ */
+    const MCQ_DATA_ORIGIN = [
+      // ====== BỘ 1: BÀI TẬP CHƯƠNG 5 - PIN ĐIỆN ======
+      {
+        id: 'm1', set: 'set1', label: 'Đề 1 - Câu 1',
+        q: 'Mối liên hệ giữa dạng oxi hoá và dạng khử của kim loại M được biểu diễn ở dạng quá trình khử là',
+        opts: [
+          'M → M<sup>n+</sup> + ne.',
+          'M<sup>n+</sup> + ne → M.',
+          'M<sup>n+</sup> → M + ne.',
+          'M + ne → M<sup>n+</sup>.'
+        ],
+        ans: 1,
+        exp: '<strong>Quá trình khử</strong> là quá trình <strong>nhận electron</strong> (dạng oxi hóa + ne → dạng khử): <strong>M<sup>n+</sup> + ne → M</strong>. (Còn M → M<sup>n+</sup> + ne là quá trình oxi hóa).'
+      },
+      {
+        id: 'm2', set: 'set1', label: 'Đề 1 - Câu 2',
+        q: '"Cặp oxi hoá – khử của kim loại M được kí hiệu là M<sup>n+</sup>/M. Trong đó nguyên tử kim loại (M) đóng vai trò chất ...(1)... và ion kim loại (M<sup>n+</sup>) đóng vai trò chất ...(2)...". Nội dung phù hợp điền vào các ô trống (1), (2) lần lượt là',
+        opts: [
+          'trung hoà điện, oxi hoá.',
+          'oxi hoá, khử.',
+          'khử, trung hoà điện.',
+          'khử, oxi hoá.'
+        ],
+        ans: 3,
+        exp: 'Nguyên tử kim loại M dễ nhường electron nên đóng vai trò <strong>chất khử (1)</strong>; ion kim loại M<sup>n+</sup> có khả năng nhận electron nên đóng vai trò <strong>chất oxi hóa (2)</strong>.'
+      },
+      {
+        id: 'm3', set: 'set1', label: 'Đề 1 - Câu 3',
+        q: 'Kí hiệu cặp oxi hoá – khử ứng với quá trình khử: Al<sup>3+</sup> + 3e → Al là',
+        opts: ['Al/Al<sup>3+</sup>.', 'Fe<sup>2+</sup>/Fe.', 'Al<sup>3+</sup>/Al.', 'Fe<sup>3+</sup>/Fe.'],
+        ans: 2,
+        exp: 'Theo quy ước, cặp oxi hóa – khử viết dưới dạng <strong>Dạng oxi hóa / Dạng khử</strong>. Trong phản ứng trên, Al<sup>3+</sup> là dạng oxi hóa và Al là dạng khử ⇒ kí hiệu là <strong>Al<sup>3+</sup>/Al</strong>.'
+      },
+      {
+        id: 'm4', set: 'set1', label: 'Đề 1 - Câu 4',
+        q: 'Kí hiệu cặp oxi hoá – khử ứng với quá trình khử: Fe<sup>3+</sup> + 1e → Fe<sup>2+</sup> là',
+        opts: ['Fe<sup>3+</sup>/Fe<sup>2+</sup>.', 'Fe<sup>2+</sup>/Fe.', 'Fe<sup>3+</sup>/Fe.', 'Fe<sup>2+</sup>/Fe<sup>3+</sup>.'],
+        ans: 0,
+        exp: 'Trong quá trình nhận electron Fe<sup>3+</sup> + 1e → Fe<sup>2+</sup>, dạng oxi hóa là Fe<sup>3+</sup> và dạng khử là Fe<sup>2+</sup> ⇒ kí hiệu là <strong>Fe<sup>3+</sup>/Fe<sup>2+</sup></strong>.'
+      },
+      {
+        id: 'm5', set: 'set1', label: 'Đề 1 - Câu 5',
+        q: 'Giá trị thế điện cực chuẩn của cặp oxi hoá – khử nào được quy ước bằng 0?',
+        opts: ['Na<sup>+</sup>/Na.', '2H<sup>+</sup>/H<sub>2</sub>.', 'Al<sup>3+</sup>/Al.', 'Cl<sub>2</sub>/2Cl<sup>-</sup>.'],
+        ans: 1,
+        exp: 'Theo quy ước quốc tế, thế điện cực chuẩn của điện cực hydrogen chuẩn <strong>2H<sup>+</sup>/H<sub>2</sub></strong> ở điều kiện chuẩn bằng <strong>0,000 V</strong>.'
+      },
+      {
+        id: 'm6', set: 'set1', label: 'Đề 1 - Câu 6',
+        q: 'Cặp oxi hoá – khử nào sau đây có giá trị thế điện cực chuẩn lớn hơn 0?',
+        opts: ['K<sup>+</sup>/K.', 'Li<sup>+</sup>/Li.', 'Ba<sup>2+</sup>/Ba.', 'Cu<sup>2+</sup>/Cu.'],
+        ans: 3,
+        exp: 'Các kim loại đứng sau H trong dãy điện hóa (Cu, Ag, Hg, Au...) có giá trị <strong>E° &gt; 0</strong>. Cụ thể E°(Cu<sup>2+</sup>/Cu) = <strong>+0,340 V</strong>. Còn K, Li, Ba đứng trước H nên có E° &lt; 0.'
+      },
+      {
+        id: 'm7', set: 'set1', label: 'Đề 1 - Câu 7',
+        q: 'Cho dãy sắp xếp các kim loại theo chiều giảm dần tính khử: Na, Mg, Al, Fe. Trong số các cặp oxi hoá – khử sau, cặp nào có giá trị thế điện cực chuẩn nhỏ nhất?',
+        opts: ['Mg<sup>2+</sup>/Mg.', 'Fe<sup>2+</sup>/Fe.', 'Na<sup>+</sup>/Na.', 'Al<sup>3+</sup>/Al.'],
+        ans: 2,
+        exp: 'Thế điện cực chuẩn <strong>E° càng nhỏ</strong> thì kim loại có <strong>tính khử càng mạnh</strong>. Vì Na có tính khử mạnh nhất trong dãy nên cặp <strong>Na<sup>+</sup>/Na</strong> có E° nhỏ nhất (−2,713 V).'
+      },
+      {
+        id: 'm8', set: 'set1', label: 'Đề 1 - Câu 8',
+        q: 'Cho thứ tự sắp xếp các cặp oxi hoá – khử trong dãy điện hoá: Mg<sup>2+</sup>/Mg, H<sub>2</sub>O/H<sub>2</sub>, OH<sup>-</sup>, 2H<sup>+</sup>/H<sub>2</sub>, Ag<sup>+</sup>/Ag. Cặp oxi hoá/khử có giá trị thế điện cực chuẩn lớn nhất trong dãy là',
+        opts: ['2H<sup>+</sup>/H<sub>2</sub>.', 'Ag<sup>+</sup>/Ag.', 'H<sub>2</sub>O/H<sub>2</sub>, OH<sup>-</sup>.', 'Mg<sup>2+</sup>/Mg.'],
+        ans: 1,
+        exp: 'Trong dãy điện hóa, các cặp oxi hóa – khử được xếp theo chiều <strong>tăng dần giá trị E°</strong> từ trái sang phải. Do đó cặp đứng cuối cùng là <strong>Ag<sup>+</sup>/Ag</strong> có E° lớn nhất (+0,799 V).'
+      },
+      {
+        id: 'm9', set: 'set1', label: 'Đề 1 - Câu 9',
+        q: 'Trong nước, thế điện cực chuẩn của kim loại M<sup>n+</sup>/M càng nhỏ thì dạng khử có tính khử ...(1)... và dạng oxi hoá có tính oxi hoá ...(2).... Các cụm từ cần điền vào (1) và (2) lần lượt là',
+        opts: [
+          'càng mạnh và càng yếu.',
+          'càng mạnh và càng mạnh.',
+          'càng yếu và càng yếu.',
+          'càng yếu và càng mạnh.'
+        ],
+        ans: 0,
+        exp: 'Quy luật cốt lõi: <strong>E° càng nhỏ</strong> ⇒ dạng khử có tính khử <strong>càng mạnh</strong> và dạng oxi hóa tương ứng có tính oxi hóa <strong>càng yếu</strong>.'
+      },
+      {
+        id: 'm10', set: 'set1', label: 'Đề 1 - Câu 10',
+        q: 'Cho các cặp oxi hoá – khử của các kim loại và thế điện cực chuẩn tương ứng:' +
+          makeTable(
+            ['Cặp oxi hoá – khử', 'Li<sup>+</sup>/Li', 'Mg<sup>2+</sup>/Mg', 'Zn<sup>2+</sup>/Zn', 'Ag<sup>+</sup>/Ag'],
+            [['Thế điện cực chuẩn (V)', '-3,040', '-2,356', '-0,762', '+0,799']]
+          ) + 'Trong số các kim loại trên, kim loại có tính khử mạnh nhất là',
+        opts: ['Mg.', 'Zn.', 'Ag.', 'Li.'],
+        ans: 3,
+        exp: 'Kim loại có tính khử mạnh nhất ứng với cặp có <strong>E° nhỏ nhất</strong>. Vì E°(Li<sup>+</sup>/Li) = −3,040 V nhỏ nhất trong bảng nên <strong>Li</strong> có tính khử mạnh nhất.'
+      },
+      {
+        id: 'm11', set: 'set1', label: 'Đề 1 - Câu 11',
+        q: 'Cho các cặp oxi hoá – khử của các halogen và thế điện cực chuẩn tương ứng:' +
+          makeTable(
+            ['Cặp oxi hoá – khử', 'F<sub>2</sub>/2F<sup>-</sup>', 'Cl<sub>2</sub>/2Cl<sup>-</sup>', 'Br<sub>2</sub>/2Br<sup>-</sup>', 'I<sub>2</sub>/2I<sup>-</sup>'],
+            [['Thế điện cực chuẩn (V)', '+2,87', '+1,358', '+1,087', '+0,621']]
+          ) + 'Dãy sắp xếp các ion halide theo thứ tự giảm dần tính khử là',
+        opts: [
+          'F<sup>-</sup>, Cl<sup>-</sup>, Br<sup>-</sup>, I<sup>-</sup>.',
+          'Cl<sup>-</sup>, F<sup>-</sup>, Br<sup>-</sup>, I<sup>-</sup>.',
+          'I<sup>-</sup>, Br<sup>-</sup>, Cl<sup>-</sup>, F<sup>-</sup>.',
+          'Br<sup>-</sup>, I<sup>-</sup>, F<sup>-</sup>, Cl<sup>-</sup>.'
+        ],
+        ans: 2,
+        exp: 'Ion halide là <strong>dạng khử</strong>. E° càng nhỏ thì dạng khử có tính khử càng mạnh. Vì E° tăng dần: +0,621 &lt; +1,087 &lt; +1,358 &lt; +2,87 nên tính khử giảm dần: <strong>I<sup>-</sup> &gt; Br<sup>-</sup> &gt; Cl<sup>-</sup> &gt; F<sup>-</sup></strong>.'
+      },
+      {
+        id: 'm12', set: 'set1', label: 'Đề 1 - Câu 12',
+        q: 'Trong số các kim loại: Na, Mg, Zn, Ag, kim loại nào có tính khử mạnh nhất ở đkc?',
+        opts: ['Mg.', 'Zn.', 'Na.', 'Ag.'],
+        ans: 2,
+        exp: 'Theo dãy điện hóa (tính khử giảm dần): <strong>Na &gt; Mg &gt; Zn &gt; Ag</strong>. Vậy kim loại có tính khử mạnh nhất là <strong>Na</strong>.'
+      },
+      {
+        id: 'm13', set: 'set1', label: 'Đề 1 - Câu 13',
+        q: 'Trong số các kim loại: Ba, Pb, Ag, Cu, kim loại nào có tính khử yếu nhất ở đkc?',
+        opts: ['Cu.', 'Ba.', 'Pb.', 'Ag.'],
+        ans: 3,
+        exp: 'Thứ tự tính khử giảm dần: Ba &gt; Pb &gt; Cu &gt; <strong>Ag</strong>. Do đó <strong>Ag</strong> có tính khử yếu nhất.'
+      },
+      {
+        id: 'm14', set: 'set1', label: 'Đề 1 - Câu 14',
+        q: 'Dãy gồm các kim loại được sắp xếp theo chiều tính khử tăng dần từ trái sang phải ở điều kiện chuẩn là',
+        opts: ['Cu, Zn, Al, Mg.', 'Mg, Cu, Zn, Al.', 'Cu, Mg, Zn, Al.', 'Al, Zn, Mg, Cu.'],
+        ans: 0,
+        exp: 'Tính khử giảm dần là Mg &gt; Al &gt; Zn &gt; Cu. Vậy xếp theo chiều <strong>tính khử tăng dần</strong> từ trái sang phải là: <strong>Cu, Zn, Al, Mg</strong>.'
+      },
+      {
+        id: 'm15', set: 'set1', label: 'Đề 1 - Câu 15',
+        q: 'Dãy cation kim loại được xếp theo chiều tăng dần tính oxi hoá từ trái sang phải ở đkc là',
+        opts: [
+          'Cu<sup>2+</sup>, Mg<sup>2+</sup>, Fe<sup>2+</sup>.',
+          'Fe<sup>2+</sup>, Cu<sup>2+</sup>, Mg<sup>2+</sup>.',
+          'Mg<sup>2+</sup>, Cu<sup>2+</sup>, Fe<sup>2+</sup>.',
+          'Mg<sup>2+</sup>, Fe<sup>2+</sup>, Cu<sup>2+</sup>.'
+        ],
+        ans: 3,
+        exp: 'Chiều từ trái sang phải trong dãy điện hóa là chiều tăng dần tính oxi hóa của ion kim loại: <strong>Mg<sup>2+</sup> (−2,36V) &lt; Fe<sup>2+</sup> (−0,44V) &lt; Cu<sup>2+</sup> (+0,34V)</strong>.'
+      },
+      {
+        id: 'm16', set: 'set1', label: 'Đề 1 - Câu 16',
+        q: 'Cho các ion: Zn<sup>2+</sup>, Sn<sup>2+</sup>, Ni<sup>2+</sup>, Fe<sup>2+</sup>, Pb<sup>2+</sup>. Thứ tự tính oxi hoá giảm dần ở đkc là',
+        opts: [
+          'Pb<sup>2+</sup> &gt; Sn<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Zn<sup>2+</sup>.',
+          'Sn<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Zn<sup>2+</sup> &gt; Pb<sup>2+</sup> &gt; Fe<sup>2+</sup>.',
+          'Zn<sup>2+</sup> &gt; Sn<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Pb<sup>2+</sup>.',
+          'Pb<sup>2+</sup> &gt; Sn<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup>.'
+        ],
+        ans: 3,
+        exp: 'Thứ tự dãy điện hóa (tăng dần tính oxi hóa): Giáp (Zn) – Sắt (Fe) – Nhớ (Ni) – Sang (Sn) – Phố (Pb). Vậy thứ tự <strong>giảm dần</strong> tính oxi hóa là: <strong>Pb<sup>2+</sup> &gt; Sn<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup></strong>.'
+      },
+      {
+        id: 'm17', set: 'set1', label: 'Đề 1 - Câu 17',
+        q: 'Ở điều kiện chuẩn, Fe khử được ion kim loại nào sau đây trong dung dịch?',
+        opts: ['Mg<sup>2+</sup>.', 'Al<sup>3+</sup>.', 'Na<sup>+</sup>.', 'Ag<sup>+</sup>.'],
+        ans: 3,
+        exp: 'Kim loại Fe chỉ khử được ion của cặp đứng sau nó (có E° lớn hơn E°(Fe<sup>2+</sup>/Fe) = −0,44V). Chỉ có <strong>Ag<sup>+</sup></strong> (+0,80V) thỏa mãn: Fe + 2Ag<sup>+</sup> → Fe<sup>2+</sup> + 2Ag.'
+      },
+      {
+        id: 'm18', set: 'set1', label: 'Đề 1 - Câu 18',
+        q: 'Kim loại Fe có thể khử được ion nào sau đây?',
+        opts: ['Mg<sup>2+</sup>.', 'Zn<sup>2+</sup>.', 'Cu<sup>2+</sup>.', 'Al<sup>3+</sup>.'],
+        ans: 2,
+        exp: 'Do E°(Fe<sup>2+</sup>/Fe) = −0,44V &lt; E°(Cu<sup>2+</sup>/Cu) = +0,34V nên Fe khử được <strong>Cu<sup>2+</sup></strong>: Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu.'
+      },
+      {
+        id: 'm19', set: 'set1', label: 'Đề 1 - Câu 19',
+        q: 'Ở điều kiện chuẩn, kim loại nào sau đây khử được ion H<sup>+</sup> thành H<sub>2</sub>?',
+        opts: ['Mg.', 'Cu.', 'Hg.', 'Au.'],
+        ans: 0,
+        exp: 'Kim loại đứng trước H (có E° &lt; 0 V) mới khử được H<sup>+</sup> thành H<sub>2</sub>. Trong 4 đáp án chỉ có <strong>Mg</strong> (−2,356 V) đứng trước H; còn Cu, Hg, Au đều đứng sau H.'
+      },
+      {
+        id: 'm20', set: 'set1', label: 'Đề 1 - Câu 20',
+        q: 'Cho thế điện cực chuẩn của các cặp oxi hoá – khử: Fe<sup>2+</sup>/Fe, Na<sup>+</sup>/Na, Ag<sup>+</sup>/Ag, Mg<sup>2+</sup>/Mg, Cu<sup>2+</sup>/Cu lần lượt là −0,44V, −2,713V, +0,799V, −2,353V, +0,340V. Ở điều kiện chuẩn, kim loại Cu khử được ion kim loại nào sau đây?',
+        opts: ['Na<sup>+</sup>.', 'Mg<sup>2+</sup>.', 'Ag<sup>+</sup>.', 'Fe<sup>2+</sup>.'],
+        ans: 2,
+        exp: 'Cu khử được ion của cặp có thế điện cực chuẩn lớn hơn +0,340V. Chỉ có cặp <strong>Ag<sup>+</sup>/Ag (+0,799V)</strong> lớn hơn ⇒ Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag.'
+      },
+      {
+        id: 'm21', set: 'set1', label: 'Đề 1 - Câu 21',
+        q: 'Thứ tự một số cặp oxi hoá – khử trong dãy điện hoá: Mg<sup>2+</sup>/Mg; Fe<sup>2+</sup>/Fe; Cu<sup>2+</sup>/Cu; Fe<sup>3+</sup>/Fe<sup>2+</sup>; Ag<sup>+</sup>/Ag. Dãy chỉ gồm các chất, ion tác dụng được với ion Fe<sup>3+</sup> trong dung dịch là',
+        opts: [
+          'Fe, Cu, Ag<sup>+</sup>.',
+          'Mg, Fe<sup>2+</sup>, Ag.',
+          'Mg, Cu, Cu<sup>2+</sup>.',
+          'Mg, Fe, Cu.'
+        ],
+        ans: 3,
+        exp: 'Áp dụng quy tắc α: Ion Fe<sup>3+</sup> tác dụng được với các chất khử đứng trước cặp Fe<sup>3+</sup>/Fe<sup>2+</sup> trong dãy điện hóa, đó là <strong>Mg, Fe, Cu</strong>. (Không tác dụng với Ag, Ag<sup>+</sup>, Cu<sup>2+</sup>, Fe<sup>2+</sup>).'
+      },
+      {
+        id: 'm22', set: 'set1', label: 'Đề 1 - Câu 22',
+        q: 'Để khử ion Fe<sup>3+</sup> trong dung dịch thành ion Fe<sup>2+</sup> có thể dùng một lượng dư kim loại nào?',
+        opts: ['Ba.', 'Cu.', 'Ag.', 'Mg.'],
+        ans: 1,
+        exp: 'Dùng <strong>Cu dư</strong>: Cu + 2Fe<sup>3+</sup> → Cu<sup>2+</sup> + 2Fe<sup>2+</sup>. Vì Cu đứng sau Fe<sup>2+</sup>/Fe nên Cu dư không khử tiếp Fe<sup>2+</sup> về Fe.<br>• Loại Mg vì Mg dư khử luôn Fe<sup>2+</sup> → Fe.<br>• Loại Ba vì Ba tác dụng H<sub>2</sub>O tạo kết tủa Fe(OH)<sub>3</sub>.<br>• Loại Ag vì không phản ứng.'
+      },
+      {
+        id: 'm23', set: 'set1', label: 'Đề 1 - Câu 23',
+        q: 'Phản ứng nào sau đây chứng tỏ Fe<sup>2+</sup> có tính khử yếu hơn so với Cu?',
+        opts: [
+          'Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu.',
+          '2Fe<sup>3+</sup> + Cu → 2Fe<sup>2+</sup> + Cu<sup>2+</sup>.',
+          'Fe<sup>2+</sup> + Cu → Cu<sup>2+</sup> + Fe.',
+          'Cu<sup>2+</sup> + 2Fe<sup>2+</sup> → 2Fe<sup>3+</sup> + Cu.'
+        ],
+        ans: 1,
+        exp: 'Phản ứng tự diễn biến đi theo chiều tạo chất khử yếu hơn: <strong>Chất oxh mạnh + Chất khử mạnh → Chất khử yếu + Chất oxh yếu</strong>. Trong phản ứng <strong>2Fe<sup>3+</sup> + Cu → 2Fe<sup>2+</sup> + Cu<sup>2+</sup></strong>, Cu là chất khử mạnh hơn và tạo ra chất khử yếu hơn là Fe<sup>2+</sup>.'
+      },
+      {
+        id: 'm24', set: 'set1', label: 'Đề 1 - Câu 24',
+        q: 'Cho phản ứng hoá học: Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag. Phát biểu nào sau đây về phản ứng trên là <strong>đúng</strong>?',
+        opts: [
+          'Ag<sup>+</sup> khử Cu thành Cu<sup>2+</sup>.',
+          'Cu<sup>2+</sup> có tính oxi hoá mạnh hơn Ag<sup>+</sup>.',
+          'Cu có tính khử yếu hơn Ag.',
+          'Cu là chất khử, Ag<sup>+</sup> là chất oxi hoá.'
+        ],
+        ans: 3,
+        exp: 'Cu nhường 2e lên Cu<sup>2+</sup> ⇒ <strong>Cu là chất khử</strong>. Ag<sup>+</sup> nhận 1e xuống Ag ⇒ <strong>Ag<sup>+</sup> là chất oxi hóa</strong>. (Ag<sup>+</sup> oxi hóa Cu chứ không phải khử Cu).'
+      },
+      {
+        id: 'm25', set: 'set1', label: 'Đề 1 - Câu 25',
+        q: 'Hai kim loại X, Y và các dung dịch muối clorua của chúng có phản ứng hóa học sau:<br><div class="sub-statements"><div>X + 2YCl<sub>3</sub> → XCl<sub>2</sub> + 2YCl<sub>2</sub></div><div>Y + XCl<sub>2</sub> → YCl<sub>2</sub> + X</div></div>Phát biểu <strong>đúng</strong> là',
+        opts: [
+          'Ion Y<sup>2+</sup> có tính oxi hóa mạnh hơn ion X<sup>2+</sup>.',
+          'Kim loại X khử được ion Y<sup>2+</sup>.',
+          'Kim loại X có tính khử mạnh hơn kim loại Y.',
+          'Ion Y<sup>3+</sup> có tính oxi hóa mạnh hơn ion X<sup>2+</sup>.'
+        ],
+        ans: 3,
+        exp: 'Từ phản ứng (1): X + 2Y<sup>3+</sup> → X<sup>2+</sup> + 2Y<sup>2+</sup> ⇒ Tính oxi hóa: <strong>Y<sup>3+</sup> &gt; X<sup>2+</sup></strong> (cặp X<sup>2+</sup>/X đứng trước Y<sup>3+</sup>/Y<sup>2+</sup>).<br>Từ phản ứng (2): Y + X<sup>2+</sup> → Y<sup>2+</sup> + X ⇒ Tính khử Y &gt; X và tính oxi hóa X<sup>2+</sup> &gt; Y<sup>2+</sup> (ví dụ thực tế: X là Cu, Y là Fe). Vậy phát biểu đúng là <strong>Ion Y<sup>3+</sup> có tính oxi hóa mạnh hơn ion X<sup>2+</sup></strong>.'
+      },
+      {
+        id: 'm26', set: 'set1', label: 'Đề 1 - Câu 26',
+        q: 'Xét các cặp oxi hoá – khử sau:' +
+          makeTable(
+            ['Cặp oxi hoá – khử', 'Mg<sup>2+</sup>/Mg', 'Al<sup>3+</sup>/Al', 'Fe<sup>2+</sup>/Fe', '2H<sup>+</sup>/H<sub>2</sub>', 'Cu<sup>2+</sup>/Cu', 'Ag<sup>+</sup>/Ag'],
+            [['Thế điện cực chuẩn (V)', '-2,356', '-1,676', '-0,44', '0,000', '+0,340', '+0,799']]
+          ) +
+          'Có các nhận định sau:<div class="sub-statements">' +
+          '<div>a) Kim loại có tính khử mạnh nhất là Al.</div>' +
+          '<div>b) Ion kim loại có tính oxi hóa mạnh nhất là Ag<sup>+</sup>.</div>' +
+          '<div>c) Có tất cả 3 kim loại có thể khử ion Ag<sup>+</sup> thành Ag ở điều kiện chuẩn.</div>' +
+          '<div>d) Có 2 kim loại có thể khử ion H<sup>+</sup> thành H<sub>2</sub> ở điều kiện chuẩn.</div>' +
+          '</div>Số nhận định đúng là',
+        opts: ['1.', '3.', '4.', '2.'],
+        ans: 0,
+        exp: 'Xét từng nhận định:<br>• a) <strong>Sai</strong> — Mg có E° nhỏ nhất (−2,356V) mới là kim loại có tính khử mạnh nhất.<br>• b) <strong>Đúng</strong> — Ag<sup>+</sup> có E° lớn nhất (+0,799V) nên tính oxi hóa mạnh nhất.<br>• c) <strong>Sai</strong> — Có <strong>4 kim loại</strong> khử được Ag<sup>+</sup>: Mg, Al, Fe, Cu.<br>• d) <strong>Sai</strong> — Có <strong>3 kim loại</strong> (E° &lt; 0) khử được H<sup>+</sup>: Mg, Al, Fe.<br>⇒ Chỉ có <strong>1</strong> nhận định đúng.'
+      },
+      {
+        id: 'm27', set: 'set1', label: 'Đề 1 - Câu 27',
+        q: 'Cho các cặp oxi hóa – khử của các kim loại và thế điện cực chuẩn tương ứng:' +
+          makeTable(
+            ['Cặp oxi hóa – khử', 'Mg<sup>2+</sup>/Mg', 'Zn<sup>2+</sup>/Zn', 'Cu<sup>2+</sup>/Cu', 'Ag<sup>+</sup>/Ag', 'Hg<sup>2+</sup>/Hg'],
+            [['Thế điện cực chuẩn (V)', '-2,37', '-0,76', '0,34', '0,80', '0,85']]
+          ) + 'E°<sub>pin</sub> = 3,22 V là sức điện động chuẩn của pin nào sau đây?',
+        opts: ['Mg – Hg.', 'Zn – Hg.', 'Mg – Cu.', 'Zn – Ag.'],
+        ans: 0,
+        exp: 'Áp dụng E°<sub>pin</sub> = E°<sub>lớn</sub> − E°<sub>nhỏ</sub>:<br>• Pin <strong>Mg – Hg</strong>: 0,85 − (−2,37) = <strong>3,22 V</strong> (Đúng!).<br>• Pin Zn – Hg: 0,85 − (−0,76) = 1,61 V.<br>• Pin Mg – Cu: 0,34 − (−2,37) = 2,71 V.<br>• Pin Zn – Ag: 0,80 − (−0,76) = 1,56 V.'
+      },
+      {
+        id: 'm28', set: 'set1', label: 'Đề 1 - Câu 28',
+        q: 'Cho biết E°(Pb<sup>2+</sup>/Pb) = −0,126V; E°(Ag<sup>+</sup>/Ag) = +0,799V. Phát biểu nào sau đây <strong>đúng</strong>?',
+        opts: [
+          'Sức điện động chuẩn của pin là 0,673V.',
+          'Ion Ag<sup>+</sup> có tính oxi hoá yếu hơn ion Pb<sup>2+</sup>.',
+          'Ag khử được Pb<sup>2+</sup> theo phản ứng: Pb<sup>2+</sup> + 2Ag → Pb + 2Ag<sup>+</sup>.',
+          'Tính oxi hoá của Ag<sup>+</sup> mạnh hơn tính oxi hoá của Pb<sup>2+</sup>.'
+        ],
+        ans: 3,
+        exp: 'Vì E°(Ag<sup>+</sup>/Ag) = +0,799V &gt; E°(Pb<sup>2+</sup>/Pb) = −0,126V nên <strong>tính oxi hóa của Ag<sup>+</sup> mạnh hơn Pb<sup>2+</sup></strong>.<br>• Kiểm tra sức điện động: E°<sub>pin</sub> = 0,799 − (−0,126) = 0,925 V (không phải 0,673V).'
+      },
+      {
+        id: 'm29', set: 'set1', label: 'Đề 1 - Câu 29',
+        q: 'Cho biết E°(X<sup>m+</sup>/X) &lt; E°(Y<sup>n+</sup>/Y). Phát biểu nào sau đây <strong>đúng</strong>?',
+        opts: [
+          'Tính khử của X yếu hơn tính khử của Y.',
+          'Tính khử của X mạnh hơn tính khử của Y.',
+          'Kim loại Y khử được ion X<sup>m+</sup> trong dung dịch.',
+          'Ion Y<sup>n+</sup> khử được kim loại X.'
+        ],
+        ans: 1,
+        exp: 'Cặp nào có thế điện cực chuẩn E° nhỏ hơn thì dạng khử có tính khử mạnh hơn. Vì E°(X<sup>m+</sup>/X) &lt; E°(Y<sup>n+</sup>/Y) nên <strong>tính khử của X mạnh hơn Y</strong>. (Chú ý câu D sai từ ngữ: ion Y<sup>n+</sup> <em>oxi hóa</em> được X chứ không phải <em>khử</em>).'
+      },
+      {
+        id: 'm30', set: 'set1', label: 'Đề 1 - Câu 30',
+        q: 'Cho bảng giá trị thế điện cực chuẩn của các cặp oxi hóa – khử như sau:' +
+          makeTable(
+            ['Cặp oxi hóa – khử', 'Fe<sup>2+</sup>/Fe', 'Cu<sup>2+</sup>/Cu', 'Zn<sup>2+</sup>/Zn', 'Ag<sup>+</sup>/Ag', 'Pb<sup>2+</sup>/Pb'],
+            [['Thế điện cực chuẩn (V)', '-0,44', '+0,34', '-0,76', '+0,80', '-0,13']]
+          ) + 'Dựa trên bảng thế điện cực chuẩn cho ở trên thì phản ứng nào dưới đây là <strong>sai</strong>?',
+        opts: [
+          'Zn + Fe<sup>2+</sup> → Zn<sup>2+</sup> + Fe.',
+          'Fe + 2Ag<sup>+</sup> → Fe<sup>2+</sup> + 2Ag.',
+          'Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu.',
+          'Cu + Pb<sup>2+</sup> → Pb + Cu<sup>2+</sup>.'
+        ],
+        ans: 3,
+        exp: 'So sánh cặp Pb<sup>2+</sup>/Pb (−0,13V) và Cu<sup>2+</sup>/Cu (+0,34V): Cu có E° lớn hơn nên tính khử yếu hơn Pb ⇒ Cu <strong>không thể</strong> khử được Pb<sup>2+</sup>. Vậy phản ứng sai là <strong>Cu + Pb<sup>2+</sup> → Pb + Cu<sup>2+</sup></strong>.'
+      },
+      {
+        id: 'm32', set: 'set1', label: 'Đề 1 - Câu 32',
+        q: 'Phát biểu nào sau đây là <strong>đúng</strong> khi nói về pin Galvani?',
+        opts: [
+          'Anode là điện cực dương.',
+          'Cathode là điện cực âm.',
+          'Ở điện cực âm xảy ra quá trình oxi hóa.',
+          'Dòng electron di chuyển từ cathode sang anode.'
+        ],
+        ans: 2,
+        exp: 'Nhớ mẹo <strong>A–O</strong>: <strong>A</strong>node = Cực <strong>Âm</strong> = Xảy ra quá trình <strong>O</strong>xi hóa. Còn cathode là cực dương (xảy ra sự khử), electron đi từ anode → cathode.'
+      },
+      {
+        id: 'm33', set: 'set1', label: 'Đề 1 - Câu 33',
+        q: 'Trong pin điện hoá, quá trình khử',
+        opts: [
+          'xảy ra ở cực âm.',
+          'xảy ra ở cực dương.',
+          'xảy ra ở cực âm và cực dương.',
+          'không xảy ra ở cả cực âm và cực dương.'
+        ],
+        ans: 1,
+        exp: 'Nhớ mẹo <strong>C–K</strong>: <strong>C</strong>athode = <strong>C</strong>ực dương = Xảy ra quá trình <strong>K</strong>hử.'
+      },
+      {
+        id: 'm34', set: 'set1', label: 'Đề 1 - Câu 34',
+        q: 'Phản ứng xảy ra trong pin Galvani Zn – Cu là: Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s). Quá trình xảy ra tại anode (hay cực âm) của pin là',
+        opts: [
+          'Cu<sup>2+</sup>(aq) + 2e → Cu(s).',
+          'Cu(s) → Cu<sup>2+</sup>(aq) + 2e.',
+          'Zn<sup>2+</sup>(aq) + 2e → Zn.',
+          'Zn(s) → Zn<sup>2+</sup>(aq) + 2e.'
+        ],
+        ans: 3,
+        exp: 'Tại <strong>anode (cực âm)</strong> luôn xảy ra quá trình <strong>oxi hóa</strong> kim loại mạnh hơn (Zn): <strong>Zn(s) → Zn<sup>2+</sup>(aq) + 2e</strong>.'
+      },
+      {
+        id: 'm35', set: 'set1', label: 'Đề 1 - Câu 35',
+        q: 'Trong quá trình hoạt động của pin điện Zn – Cu, dòng electron di chuyển từ',
+        opts: [
+          'cực kẽm sang cực đồng.',
+          'cực bên phải sang cực bên trái.',
+          'cathode sang anode.',
+          'cực dương sang cực âm.'
+        ],
+        ans: 0,
+        exp: 'Trong pin Zn – Cu, Zn là anode (−) nhường electron, Cu là cathode (+) nhận electron. Do đó dòng electron đi theo dây dẫn từ <strong>cực kẽm sang cực đồng</strong>.'
+      },
+      {
+        id: 'm36', set: 'set1', label: 'Đề 1 - Câu 36',
+        q: 'Trong quá trình hoạt động của pin điện Cu – Ag,',
+        opts: [
+          'nồng độ Ag<sup>+</sup> tăng lên.',
+          'điện cực Cu là cathode.',
+          'điện cực đồng bị giảm khối lượng.',
+          'điện cực Ag là anode.'
+        ],
+        ans: 2,
+        exp: 'Vì E°(Cu<sup>2+</sup>/Cu) = +0,34V &lt; E°(Ag<sup>+</sup>/Ag) = +0,80V nên:<br>• Cu là <strong>anode (−)</strong>: Cu → Cu<sup>2+</sup> + 2e ⇒ thanh đồng tan dần, <strong>giảm khối lượng</strong>.<br>• Ag là cathode (+): Ag<sup>+</sup> + 1e → Ag ⇒ nồng độ Ag<sup>+</sup> giảm, thanh Ag tăng khối lượng.'
+      },
+      {
+        id: 'm37', set: 'set1', label: 'Đề 1 - Câu 37',
+        q: 'Phản ứng xảy ra trong pin điện hoá Sn – Cu như sau: Sn + Cu<sup>2+</sup> → Sn<sup>2+</sup> + Cu. Trong quá trình hoạt động của pin điện hoá, nhận định nào sau đây là <strong>đúng</strong>?',
+        opts: [
+          'Khối lượng của điện cực Sn tăng.',
+          'Nồng độ Sn<sup>2+</sup> trong dung dịch tăng.',
+          'Khối lượng của điện cực Cu giảm.',
+          'Nồng độ Cu<sup>2+</sup> trong dung dịch tăng.'
+        ],
+        ans: 1,
+        exp: 'Theo phản ứng Sn + Cu<sup>2+</sup> → Sn<sup>2+</sup> + Cu: Sn bị tan thành Sn<sup>2+</sup> nên khối lượng cực Sn giảm và <strong>nồng độ Sn<sup>2+</sup> trong dung dịch tăng</strong>. Đồng thời Cu<sup>2+</sup> giảm và cực Cu tăng khối lượng.'
+      },
+      {
+        id: 'm38', set: 'set1', label: 'Đề 1 - Câu 38',
+        q: 'Cho pin Galvani Zn–Cu có cấu tạo như hình, ở 25°C. Đóng kín mạch bằng cầu muối chứa dung dịch bão hoà KNO<sub>3</sub>. Biết E°(Zn<sup>2+</sup>/Zn) = −0,762V. Phát biểu nào sau đây <strong>đúng</strong>?' +
+          svgPinZnCu('1,10 V', false, 'Cầu muối KNO₃'),
+        opts: [
+          'Tại điện cực dương, cathode xảy ra quá trình: Zn → Zn<sup>2+</sup> + 2e.',
+          'Khi pin hoạt động các electron theo dây dẫn di chuyển từ thanh Zn sang thanh Cu.',
+          'Nếu thay Zn bằng Fe thì sức điện động chuẩn của pin không thay đổi.',
+          'Ứng với pin Galvani này, thế điện cực chuẩn E°(Cu<sup>2+</sup>/Cu) = +1,86V.'
+        ],
+        ans: 1,
+        exp: '• <strong>Đúng:</strong> Zn là anode (−), Cu là cathode (+) nên electron theo dây dẫn đi từ <strong>thanh Zn sang thanh Cu</strong>.<br>• Câu A sai vì ở cathode (+) xảy ra sự khử Cu<sup>2+</sup> + 2e → Cu.<br>• Câu C sai vì E°(Fe<sup>2+</sup>/Fe) ≠ E°(Zn<sup>2+</sup>/Zn) nên sức điện động thay đổi.<br>• Câu D sai vì E°(Cu<sup>2+</sup>/Cu) = 1,10 + (−0,762) = +0,338 V (chứ không phải +1,86V).'
+      },
+      {
+        id: 'm39', set: 'set1', label: 'Đề 1 - Câu 39',
+        q: 'Để khám phá khoa học, một học sinh chế tạo ra một pin quả chanh gồm một lá Cu và một lá Zn ghim vào một quả chanh và nối với vôn kế như hình dưới. Vôn kế quay đồng nghĩa với sự xuất hiện dòng điện.' +
+          svgLemonBattery() + 'Bán phản ứng nào sau đây xảy ra ở <strong>cực dương</strong>?',
+        opts: [
+          'Cu(s) → Cu<sup>2+</sup>(aq) + 2e.',
+          'Zn(s) → Zn<sup>2+</sup>(aq) + 2e.',
+          '2H<sup>+</sup>(aq) + 2e → H<sub>2</sub>(g).',
+          'Cu<sup>2+</sup>(aq) + 2e → Cu(s).'
+        ],
+        ans: 2,
+        exp: '<strong>Cẩn thận bẫy kinh điển!</strong> Trong quả chanh có nước cốt acid (ion <strong>H<sup>+</sup></strong>) chứ <em>không</em> có ion Cu<sup>2+</sup>. Ở cực âm (Zn): Zn → Zn<sup>2+</sup> + 2e. Electron sang cực dương (Cu) sẽ khử ion H<sup>+</sup> của acid: <strong>2H<sup>+</sup>(aq) + 2e → H<sub>2</sub>(g)</strong>.'
+      },
+
+      // ====== BỘ 2: 12A12 - ÔN TẬP CHƯƠNG 5: PIN ĐIỆN - TIẾP THEO ======
+      {
+        id: 'm40', set: 'set2', label: 'Đề 2 - Câu 1',
+        q: 'Cho các cặp oxi hóa – khử của kim loại và thế điện cực chuẩn tương ứng:' +
+          makeTable(
+            ['Cặp oxi hóa – khử', 'Na<sup>+</sup>/Na', 'Ca<sup>2+</sup>/Ca', 'Ni<sup>2+</sup>/Ni', 'Au<sup>3+</sup>/Au'],
+            [['Thế điện cực chuẩn, V', '-2,713', '-2,84', '-0,257', '+1,52']]
+          ) + 'Có bao nhiêu kim loại trên tác dụng được với dung dịch HCl ở điều kiện chuẩn, giải phóng khí H<sub>2</sub>?',
+        opts: ['3.', '2.', '1.', '4.'],
+        ans: 0,
+        exp: 'Kim loại có thế điện cực chuẩn <strong>E° &lt; 0 V</strong> tác dụng được với dung dịch HCl giải phóng khí H<sub>2</sub>. Trong bảng có <strong>3 kim loại</strong>: <strong>Na (−2,713V), Ca (−2,84V), Ni (−0,257V)</strong>. (Au có E° = +1,52V &gt; 0 nên không phản ứng).'
+      },
+      {
+        id: 'm41', set: 'set2', label: 'Đề 2 - Câu 2',
+        q: 'Cho biết sức điện động chuẩn của pin Cu–Ag là 0,459 V; thế điện cực chuẩn của các cặp Cu<sup>2+</sup>/Cu là +0,340 V; Fe<sup>2+</sup>/Fe là −0,440 V. Sức điện động chuẩn của pin Fe–Ag là',
+        opts: ['0,581 V.', '1,239 V.', '0,262 V.', '1,658 V.'],
+        ans: 1,
+        exp: '• Bước 1: Từ pin Cu–Ag: E°(Ag<sup>+</sup>/Ag) − E°(Cu<sup>2+</sup>/Cu) = 0,459 ⇒ E°(Ag<sup>+</sup>/Ag) = 0,459 + 0,340 = <strong>+0,799 V</strong>.<br>• Bước 2: Pin Fe–Ag: E°<sub>pin(Fe–Ag)</sub> = E°(Ag<sup>+</sup>/Ag) − E°(Fe<sup>2+</sup>/Fe) = 0,799 − (−0,440) = <strong>1,239 V</strong>.'
+      },
+      {
+        id: 'm42', set: 'set2', label: 'Đề 2 - Câu 3',
+        q: 'Cho biết giá trị thế điện cực chuẩn của các cặp oxi hoá – khử sau:' +
+          makeTable(
+            ['Cặp oxi hoá – khử', 'Mg<sup>2+</sup>/Mg', 'Al<sup>3+</sup>/Al', 'Zn<sup>2+</sup>/Zn', 'Fe<sup>2+</sup>/Fe', 'Cu<sup>2+</sup>/Cu', 'Fe<sup>3+</sup>/Fe<sup>2+</sup>'],
+            [['E°<sub>oxh/kh</sub> (V)', '-2,356', '-1,676', '-0,763', '-0,440', '0,340', '0,771']]
+          ) + 'Trong các ion trên, có bao nhiêu ion oxi hóa được kim loại Fe tạo Fe<sup>2+</sup>?',
+        opts: ['3.', '2.', '1.', '4.'],
+        ans: 1,
+        exp: 'Ion oxi hóa được Fe thành Fe<sup>2+</sup> phải thuộc cặp có <strong>E° &gt; E°(Fe<sup>2+</sup>/Fe) = −0,440 V</strong>. Trong bảng có <strong>2 ion</strong>: <strong>Cu<sup>2+</sup> (+0,340V)</strong> và <strong>Fe<sup>3+</sup> (+0,771V)</strong>:<br>• Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu<br>• Fe + 2Fe<sup>3+</sup> → 3Fe<sup>2+</sup>'
+      },
+      {
+        id: 'm43', set: 'set2', label: 'Đề 2 - Câu 4',
+        q: 'Cho biết các giá trị thế điện cực chuẩn của các cặp oxi hóa – khử sau:' +
+          makeTable(
+            ['Cặp oxi hóa – khử', 'Li<sup>+</sup>/Li', 'Na<sup>+</sup>/Na', 'Mg<sup>2+</sup>/Mg', 'Zn<sup>2+</sup>/Zn', 'Fe<sup>2+</sup>/Fe', 'Ni<sup>2+</sup>/Ni'],
+            [['E°<sub>oxh/kh</sub> (V)', '-3,04', '-2,713', '-2,356', '-0,763', '-0,440', '-0,257']]
+          ) + 'Trong các kim loại: Li, Na, Mg, Fe, Ni, có bao nhiêu kim loại có tính khử mạnh hơn Zn?',
+        opts: ['3.', '2.', '1.', '4.'],
+        ans: 0,
+        exp: 'Kim loại có tính khử mạnh hơn Zn phải có <strong>E° &lt; −0,763 V</strong>. Có <strong>3 kim loại</strong>: <strong>Li (−3,04), Na (−2,713), Mg (−2,356)</strong>.'
+      },
+      {
+        id: 'm44', set: 'set2', label: 'Đề 2 - Câu 5',
+        q: 'Cho thế điện cực chuẩn của một số kim loại như sau:' +
+          makeTable(
+            ['Cặp oxi hóa – khử', 'Mg<sup>2+</sup>/Mg', 'Zn<sup>2+</sup>/Zn', 'Pb<sup>2+</sup>/Pb', 'Cu<sup>2+</sup>/Cu', 'Hg<sup>2+</sup>/Hg'],
+            [['E°<sub>oxh/kh</sub> (V)', '-2,356', '-0,763', '-0,126', '0,340', '0,854']]
+          ) + 'Kết luận nào sau đây <strong>không đúng</strong>?',
+        opts: [
+          'Sức điện động chuẩn của pin Mg–Zn nhỏ hơn sức điện động chuẩn của pin Zn–Hg.',
+          'Sức điện động chuẩn của pin Mg–Pb lớn hơn sức điện động chuẩn pin Mg–Zn.',
+          'Sức điện động chuẩn của pin Pb–Hg nhỏ hơn sức điện động chuẩn pin Mg–Zn.',
+          'Sức điện động chuẩn của pin Mg–Cu nhỏ hơn sức điện động chuẩn pin Zn–Pb.'
+        ],
+        ans: 3,
+        exp: 'Tính từng sức điện động chuẩn:<br>• E°(Mg–Zn) = −0,763 − (−2,356) = 1,593 V<br>• E°(Zn–Hg) = 0,854 − (−0,763) = 1,617 V ⇒ A đúng (1,593 &lt; 1,617)<br>• E°(Mg–Pb) = −0,126 − (−2,356) = 2,230 V ⇒ B đúng (2,230 &gt; 1,593)<br>• E°(Pb–Hg) = 0,854 − (−0,126) = 0,980 V ⇒ C đúng (0,980 &lt; 1,593)<br>• E°(Mg–Cu) = 0,340 − (−2,356) = <strong>2,696 V</strong> &gt; E°(Zn–Pb) = <strong>0,637 V</strong> ⇒ <strong>Kết luận D KHÔNG ĐÚNG</strong>!'
+      },
+      {
+        id: 'm45', set: 'set2', label: 'Đề 2 - Câu 6',
+        q: 'Ở 25°C, thiết lập và đo sức điện động một pin điện hóa như sơ đồ sau:' +
+          svgPinZnAg() +
+          'Cho biết: E°(Zn<sup>2+</sup>/Zn) = −0,76 V. Thế điện cực chuẩn của điện cực bạc là',
+        opts: ['+2,32 V.', '+0,80 V.', '−2,32 V.', '−0,80 V.'],
+        ans: 1,
+        exp: 'Từ sơ đồ: Thanh bạc là cực dương (+), thanh kẽm là cực âm (−), E°<sub>pin</sub> = 1,56 V.<br>Áp dụng: E°<sub>pin</sub> = E°(Ag<sup>+</sup>/Ag) − E°(Zn<sup>2+</sup>/Zn)<br>⇒ E°(Ag<sup>+</sup>/Ag) = 1,56 + (−0,76) = <strong>+0,80 V</strong>.'
+      },
+      {
+        id: 'm46', set: 'set2', label: 'Đề 2 - Câu 7',
+        q: 'Cho các phản ứng xảy ra như sau:<div class="sub-statements"><div>(1) AgNO<sub>3</sub> + Fe(NO<sub>3</sub>)<sub>2</sub> → Fe(NO<sub>3</sub>)<sub>3</sub> + Ag</div><div>(2) Mn + 2HCl → MnCl<sub>2</sub> + H<sub>2</sub></div></div>Dãy các ion được sắp xếp theo chiều tăng dần tính oxi hoá là',
+        opts: [
+          'Mn<sup>2+</sup>, H<sup>+</sup>, Fe<sup>3+</sup>, Ag<sup>+</sup>.',
+          'Ag<sup>+</sup>, Fe<sup>3+</sup>, H<sup>+</sup>, Mn<sup>2+</sup>.',
+          'Ag<sup>+</sup>, Mn<sup>2+</sup>, H<sup>+</sup>, Fe<sup>3+</sup>.',
+          'Mn<sup>2+</sup>, H<sup>+</sup>, Ag<sup>+</sup>, Fe<sup>3+</sup>.'
+        ],
+        ans: 0,
+        exp: '• Từ (1): Ag<sup>+</sup> + Fe<sup>2+</sup> → Fe<sup>3+</sup> + Ag ⇒ Tính oxh: <strong>Ag<sup>+</sup> &gt; Fe<sup>3+</sup></strong>.<br>• Từ (2): Mn + 2H<sup>+</sup> → Mn<sup>2+</sup> + H<sub>2</sub> ⇒ Tính oxh: <strong>H<sup>+</sup> &gt; Mn<sup>2+</sup></strong>.<br>• Mà cặp Fe<sup>3+</sup>/Fe<sup>2+</sup> (+0,77V) đứng sau 2H<sup>+</sup>/H<sub>2</sub> (0V) ⇒ Chiều tăng dần tính oxi hóa: <strong>Mn<sup>2+</sup> &lt; H<sup>+</sup> &lt; Fe<sup>3+</sup> &lt; Ag<sup>+</sup></strong>.'
+      },
+      {
+        id: 'm47', set: 'set2', label: 'Đề 2 - Câu 8',
+        q: 'Cho các cặp oxi hóa – khử của các kim loại và thế điện cực chuẩn tương ứng:' +
+          makeTable(
+            ['Cặp oxi hóa – khử', 'Mg<sup>2+</sup>/Mg', 'Zn<sup>2+</sup>/Zn', 'Cu<sup>2+</sup>/Cu', 'Ag<sup>+</sup>/Ag', 'Hg<sup>2+</sup>/Hg'],
+            [['Thế điện cực chuẩn (V)', '−2,37', '−0,76', '0,34', '0,80', '0,85']]
+          ) + 'E°<sub>pin</sub> = 3,22 (V) là sức điện động chuẩn của pin điện hóa nào sau đây?',
+        opts: ['Mg – Hg.', 'Zn – Hg.', 'Mg – Cu.', 'Zn – Ag.'],
+        ans: 0,
+        exp: 'E°<sub>pin(Mg–Hg)</sub> = E°(Hg<sup>2+</sup>/Hg) − E°(Mg<sup>2+</sup>/Mg) = 0,85 − (−2,37) = <strong>3,22 V</strong>.'
+      }
+    ];
+
+    const TF_DATA_ORIGIN = [
+      {
+        id: 'tf1',
+        title: 'Câu 1 (Đúng – Sai)',
+        prompt: 'Cho biết giá trị thế điện cực chuẩn của một số cặp oxi hóa – khử như sau:<br><strong>E°(Zn<sup>2+</sup>/Zn) = −0,76V; E°(Pb<sup>2+</sup>/Pb) = −0,13V; E°(Cu<sup>2+</sup>/Cu) = +0,34V.</strong>',
+        items: [
+          {
+            id: 'tf1a',
+            text: 'Trộn dung dịch lead(II) nitrate với dung dịch copper(II) nitrate thì không xảy ra phản ứng.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Hai dung dịch muối Pb(NO<sub>3</sub>)<sub>2</sub> và Cu(NO<sub>3</sub>)<sub>2</sub> có cùng gốc anion NO<sub>3</sub><sup>-</sup>, không tạo kết tủa, khí hay phản ứng oxi hóa – khử nên không phản ứng.'
+          },
+          {
+            id: 'tf1b',
+            text: 'Nhúng một lá kẽm trong dung dịch copper(II) nitrate xảy ra phản ứng tạo zinc nitrate và kim loại đồng.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Vì E°(Zn<sup>2+</sup>/Zn) = −0,76V &lt; E°(Cu<sup>2+</sup>/Cu) = +0,34V nên Zn đẩy được Cu: Zn + Cu(NO<sub>3</sub>)<sub>2</sub> → Zn(NO<sub>3</sub>)<sub>2</sub> + Cu.'
+          },
+          {
+            id: 'tf1c',
+            text: 'Nhúng một lá đồng trong dung dịch lead(II) nitrate xảy ra phản ứng tạo copper(II) nitrate và kim loại chì.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Do E°(Cu<sup>2+</sup>/Cu) = +0,34V &gt; E°(Pb<sup>2+</sup>/Pb) = −0,13V nên Cu yếu hơn Pb, không khử được Pb<sup>2+</sup> trong dung dịch.'
+          },
+          {
+            id: 'tf1d',
+            text: 'Tính oxi hóa của Cu<sup>2+</sup> &gt; Pb<sup>2+</sup>, Pb<sup>2+</sup> có thể oxi hóa Cu tạo ra Cu<sup>2+</sup> và Pb.',
+            ans: false,
+            exp: '<strong>SAI (Coi chừng bẫy!).</strong> Vế đầu đúng (tính oxi hóa Cu<sup>2+</sup> &gt; Pb<sup>2+</sup>), nhưng chính vì Cu<sup>2+</sup> mạnh hơn Pb<sup>2+</sup> nên <strong>Pb<sup>2+</sup> KHÔNG thể oxi hóa được Cu</strong>! (Phải là Cu<sup>2+</sup> oxi hóa Pb mới đúng).'
+          }
+        ]
+      },
+      {
+        id: 'tf2',
+        title: 'Câu 2 (Đúng – Sai)',
+        prompt: 'Có các phát biểu sau về pin Galvani:',
+        items: [
+          {
+            id: 'tf2a',
+            text: 'Phản ứng hóa học xảy ra trong pin Galvani là phản ứng tự diễn biến.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Pin Galvani hoạt động nhờ phản ứng oxi hóa – khử tự diễn biến để sinh ra dòng điện.'
+          },
+          {
+            id: 'tf2b',
+            text: 'Trong pin Galvani, điện cực âm là nơi xảy ra quá trình khử.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Điện cực âm (anode) là nơi xảy ra <strong>quá trình oxi hóa</strong> (A–O). Quá trình khử xảy ra ở cực dương (cathode).'
+          },
+          {
+            id: 'tf2c',
+            text: 'Sức điện động của pin Galvani là hiệu điện thế giữa hai điện cực.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Theo định nghĩa chuẩn, sức điện động của pin là hiệu thế điện cực giữa cực dương và cực âm (tương ứng với <em>hiệu điện thế lớn nhất ở mạch hở</em>, không phải hiệu điện thế bất kỳ khi có dòng chạy qua).'
+          },
+          {
+            id: 'tf2d',
+            text: 'Pin Galvani tạo ra dòng điện từ quá trình vật lí.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Pin Galvani tạo ra dòng điện từ <strong>quá trình hóa học</strong> (chuyển hóa hóa năng của phản ứng oxi hóa – khử thành điện năng).'
+          }
+        ]
+      },
+      {
+        id: 'tf3',
+        title: 'Câu 3 (Đúng – Sai)',
+        prompt: 'Thế điện cực chuẩn của cặp <strong>Au<sup>3+</sup>/Au bằng +1,52V</strong>. Đây là giá trị tương đối lớn đối với cặp oxi hóa – khử của kim loại. Chứng tỏ rằng:',
+        items: [
+          {
+            id: 'tf3a',
+            text: 'Au là kim loại có tính khử mạnh.',
+            ans: false,
+            exp: '<strong>SAI.</strong> E° càng lớn thì kim loại có tính khử <strong>càng yếu</strong>. Vàng (Au) là kim loại có tính khử rất yếu.'
+          },
+          {
+            id: 'tf3b',
+            text: 'Au không phản ứng với các acid loãng như HCl, H<sub>2</sub>SO<sub>4</sub>.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Vì E°(Au<sup>3+</sup>/Au) = +1,52V &gt; 0V = E°(2H<sup>+</sup>/H<sub>2</sub>) nên Au không khử được H<sup>+</sup> trong HCl hay H<sub>2</sub>SO<sub>4</sub> loãng.'
+          },
+          {
+            id: 'tf3c',
+            text: 'Ion Au<sup>3+</sup> có tính oxi hóa yếu hơn các ion kim loại như Fe<sup>2+</sup>, Al<sup>3+</sup>.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Vì E°(Au<sup>3+</sup>/Au) = +1,52V lớn hơn rất nhiều so với Fe<sup>2+</sup>/Fe (−0,44V) và Al<sup>3+</sup>/Al (−1,68V) nên ion Au<sup>3+</sup> có tính oxi hóa <strong>mạnh hơn</strong> nhiều.'
+          },
+          {
+            id: 'tf3d',
+            text: 'Ion Au<sup>3+</sup> có tính oxi hóa mạnh nên được sử dụng để mạ vàng cho các vật liệu khác, tạo ra lớp phủ vàng đẹp và bền.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Ion Au<sup>3+</sup> rất dễ bị khử thành kim loại Au bám đều trên bề mặt vật liệu, đồng thời Au rất trơ nên tạo lớp mạ đẹp và bền.'
+          }
+        ]
+      },
+      {
+        id: 'tf4',
+        title: 'Câu 4 (Đúng – Sai)',
+        prompt: 'Cho giá trị thế điện cực chuẩn: <strong>E°(Na<sup>+</sup>/Na) = −2,713 V; E°(Cu<sup>2+</sup>/Cu) = +0,34 V.</strong>',
+        items: [
+          {
+            id: 'tf4a',
+            text: 'Tính khử của kim loại Na mạnh hơn tính khử của kim loại Cu.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Vì E°(Na<sup>+</sup>/Na) = −2,713V &lt; E°(Cu<sup>2+</sup>/Cu) = +0,34V nên tính khử Na &gt; Cu.'
+          },
+          {
+            id: 'tf4b',
+            text: 'Tính oxi hoá của ion Cu<sup>2+</sup> mạnh hơn tính oxi hoá của ion Na<sup>+</sup>.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> E° càng lớn thì tính oxi hóa của cation càng mạnh ⇒ tính oxi hóa Cu<sup>2+</sup> &gt; Na<sup>+</sup>.'
+          },
+          {
+            id: 'tf4c',
+            text: 'Trong dung dịch, kim loại Na khử được ion Cu<sup>2+</sup> thành kim loại Cu.',
+            ans: false,
+            exp: '<strong>SAI (Bẫy kim loại kiềm!).</strong> Khi cho Na vào dung dịch muối Cu<sup>2+</sup>, Na phản ứng mãnh liệt với <strong>H<sub>2</sub>O</strong> trước: 2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>, sau đó tạo kết tủa xanh Cu(OH)<sub>2</sub>, <strong>không tạo ra kim loại Cu</strong>.'
+          },
+          {
+            id: 'tf4d',
+            text: 'Trong dung dịch, kim loại Cu khử được ion Na<sup>+</sup> thành kim loại Na.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Tính khử của Cu yếu hơn Na rất nhiều nên Cu không thể khử được ion Na<sup>+</sup>.'
+          }
+        ]
+      },
+      {
+        id: 'tf5',
+        title: 'Câu 5 (Đúng – Sai)',
+        prompt: 'Cho cấu tạo của pin Galvani Zn–Cu như sau:' +
+          svgPinZnCu('V', true, 'Cầu muối KCl') +
+          'Biết rằng thể tích của các dung dịch đều là 0,50 L và nồng độ chất tan trong dung dịch là 1,00 M. Cho biết: <strong>E°(Cu<sup>2+</sup>/Cu) = +0,340V và E°(Zn<sup>2+</sup>/Zn) = −0,763V.</strong>',
+        items: [
+          {
+            id: 'tf5a',
+            text: 'Sức điện động chuẩn của pin là 0,423V.',
+            ans: false,
+            exp: '<strong>SAI.</strong> E°<sub>pin</sub> = E°(Cu<sup>2+</sup>/Cu) − E°(Zn<sup>2+</sup>/Zn) = 0,340 − (−0,763) = <strong>1,103 V</strong> (chú ý dấu trừ với số âm thành cộng!).'
+          },
+          {
+            id: 'tf5b',
+            text: 'Nếu cầu muối chứa KCl thì khi pin hoạt động ion Cl<sup>-</sup> sẽ di chuyển về cathode.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Nhớ mẹo <strong>A–A</strong>: Anion Cl<sup>-</sup> luôn di chuyển về phía <strong>anode</strong> (bình ZnSO<sub>4</sub>) để trung hòa điện tích dương Zn<sup>2+</sup> mới sinh ra.'
+          },
+          {
+            id: 'tf5c',
+            text: 'Thanh kẽm (Zn) là cực âm (anode) và thanh đồng (Cu) là cực dương (cathode).',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Vì E°(Zn<sup>2+</sup>/Zn) &lt; E°(Cu<sup>2+</sup>/Cu) nên Zn là cực âm (anode) và Cu là cực dương (cathode).'
+          },
+          {
+            id: 'tf5d',
+            text: 'Khối lượng điện cực zinc (Zn) giảm đúng bằng khối lượng điện cực copper (Cu) tăng.',
+            ans: false,
+            exp: '<strong>SAI (Bẫy khối lượng mol!).</strong> Phản ứng Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu có tỉ lệ mol 1:1 (n<sub>Zn tan</sub> = n<sub>Cu bám</sub> = x mol). Tuy nhiên M<sub>Zn</sub> = 65 ≠ M<sub>Cu</sub> = 64 nên m<sub>Zn giảm</sub> (65x) &gt; m<sub>Cu tăng</sub> (64x).'
+          }
+        ]
+      },
+      {
+        id: 'tf6',
+        title: 'Câu 6 (Đúng – Sai)',
+        prompt: 'Ở 25°C, nhúng một thanh Zn vào cốc đựng dung dịch ZnSO<sub>4</sub> 1M, nhúng một thanh Cu vào cốc đựng dung dịch CuSO<sub>4</sub> 1M. Nối thanh Zn và thanh Cu bằng dây dẫn, lắp một vôn kế để đo hiệu điện thế. Đóng kín mạch bằng cầu muối chứa dung dịch bão hoà KNO<sub>3</sub>. Cho biết: <strong>E°(Zn<sup>2+</sup>/Zn) = −0,762 V</strong> (vôn kế chỉ <strong>1,102 V</strong>).' +
+          svgPinZnCu('1,102 V', false, 'Cầu muối KNO₃'),
+        items: [
+          {
+            id: 'tf6a',
+            text: 'Tại cathode xảy ra quá trình oxi hoá: Cu → Cu<sup>2+</sup> + 2e.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Tại cathode (cực dương) xảy ra <strong>quá trình khử</strong>: Cu<sup>2+</sup> + 2e → Cu.'
+          },
+          {
+            id: 'tf6b',
+            text: 'Khi pin hoạt động các electron theo dây dẫn di chuyển từ thanh Zn sang thanh Cu.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Electron luôn chạy qua mạch ngoài từ anode (thanh Zn) sang cathode (thanh Cu).'
+          },
+          {
+            id: 'tf6c',
+            text: 'Thế điện cực chuẩn của Cu<sup>2+</sup>/Cu là 1,774 V.',
+            ans: false,
+            exp: '<strong>SAI.</strong> E°(Cu<sup>2+</sup>/Cu) = E°<sub>pin</sub> + E°(Zn<sup>2+</sup>/Zn) = 1,102 + (−0,762) = <strong>+0,340 V</strong> (hoặc kể cả lấy số in lỗi trên đề −0,672 thì 1,102 − 0,672 = +0,430 V, không phải 1,774V).'
+          },
+          {
+            id: 'tf6d',
+            text: 'Trong quá trình pin hoạt động, cation di chuyển từ bình đựng ZnSO<sub>4</sub> qua cầu muối sang bình đựng dung dịch CuSO<sub>4</sub>, anion di chuyển từ bình đựng CuSO<sub>4</sub> qua cầu muối sang bình đựng ZnSO<sub>4</sub>.',
+            ans: true,
+            exp: '<strong>ĐÚNG (Lưu ý sửa lại lỗi trên giấy!).</strong> Khi pin hoạt động: bên bình ZnSO<sub>4</sub> (anode) dư điện tích dương (Zn<sup>2+</sup>), bên bình CuSO<sub>4</sub> (cathode) dư điện tích âm (SO<sub>4</sub><sup>2-</sup>). Để trung hòa điện tích, chiều chuyển dời của <strong>cation luôn hướng từ Anode → Cathode</strong> (từ bình ZnSO<sub>4</sub> sang bình CuSO<sub>4</sub>) và <strong>anion luôn hướng từ Cathode → Anode</strong> (từ bình CuSO<sub>4</sub> sang bình ZnSO<sub>4</sub>).'
+          }
+        ]
+      },
+      {
+        id: 'tf7',
+        title: 'Câu 7 (Đúng – Sai)',
+        prompt: 'Xét quá trình hoạt động của một pin điện hoá <strong>Cu–Ag</strong>. Cho thế điện cực chuẩn của các cặp <strong>Cu<sup>2+</sup>/Cu và Ag<sup>+</sup>/Ag lần lượt là +0,34V và +0,799V.</strong>',
+        items: [
+          {
+            id: 'tf7a',
+            text: 'Giá trị suất điện động chuẩn của pin điện hoá trên là 0,459V.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> E°<sub>pin(Cu–Ag)</sub> = E°(Ag<sup>+</sup>/Ag) − E°(Cu<sup>2+</sup>/Cu) = 0,799 − 0,34 = <strong>0,459 V</strong>.'
+          },
+          {
+            id: 'tf7b',
+            text: 'Ở anode xảy ra quá trình oxi hoá Cu, ở cathode xảy ra quá trình khử Ag<sup>+</sup>.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Cu có E° nhỏ hơn nên làm anode (bị oxi hóa: Cu → Cu<sup>2+</sup> + 2e); Ag làm cathode (ion Ag<sup>+</sup> bị khử: Ag<sup>+</sup> + 1e → Ag).'
+          },
+          {
+            id: 'tf7c',
+            text: 'Điện cực Cu tăng khối lượng, điện cực Ag giảm khối lượng.',
+            ans: false,
+            exp: '<strong>SAI.</strong> Ngược lại! Điện cực Cu bị tan ra thành Cu<sup>2+</sup> nên <strong>giảm khối lượng</strong>; còn Ag sinh ra bám lên điện cực bạc nên điện cực Ag <strong>tăng khối lượng</strong>.'
+          },
+          {
+            id: 'tf7d',
+            text: 'Phản ứng hoá học xảy ra trong pin: Cu + 2Ag<sup>+</sup> ⇌ Cu<sup>2+</sup> + 2Ag.',
+            ans: true,
+            exp: '<strong>ĐÚNG.</strong> Phương trình ion thu gọn biểu diễn quá trình điện hóa trong pin Cu–Ag là Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag (khi pin đạt cân bằng hóa học thì biểu diễn thuận nghịch ⇌).'
+          }
+        ]
+      }
+    ];
+
+    const ESSAY_DATA = [
+      {
+        id: 'e1',
+        type: 'short',
+        tag: 'Trả lời ngắn • Đề cương gốc (Trang 4)',
+        q: '<strong>Câu 1:</strong> Cho biết các giá trị thế điện cực chuẩn của các cặp oxi hoá – khử sau:' +
+          makeTable(
+            ['Cặp oxi hoá – khử', 'Li<sup>+</sup>/Li', 'Na<sup>+</sup>/Na', 'Mg<sup>2+</sup>/Mg', 'Zn<sup>2+</sup>/Zn', 'Fe<sup>2+</sup>/Fe', 'Ni<sup>2+</sup>/Ni'],
+            [['E°<sub>oxh/kh</sub> (V)', '-3,04', '-2,713', '-2,356', '-0,763', '-0,44', '-0,257']]
+          ) + 'Trong các kim loại Li, Na, Mg, Fe, Ni, có bao nhiêu kim loại có tính khử mạnh hơn Zn?',
+        accepted: ['3'],
+        placeholder: 'Nhập đáp số (ví dụ: 3)',
+        solution: '<strong>Đáp số: 3</strong><br>• Quy tắc: Kim loại có tính khử mạnh hơn Zn thì thế điện cực chuẩn phải <strong>nhỏ hơn</strong> E°(Zn<sup>2+</sup>/Zn) = −0,763 V.<br>• Đối chiếu bảng: <strong>Li (−3,04V), Na (−2,713V), Mg (−2,356V)</strong> đều nhỏ hơn −0,763 V.<br>• Còn Fe (−0,44V) và Ni (−0,257V) lớn hơn −0,763 V nên tính khử yếu hơn Zn.<br>⇒ Có <strong>3</strong> kim loại.'
+      },
+      {
+        id: 'e2',
+        type: 'short',
+        tag: 'Trả lời ngắn • Đề cương gốc (Trang 4)',
+        q: '<strong>Câu 2:</strong> Cho pin điện hóa Pb–Cu có E°<sub>pin(Pb–Cu)</sub> = 0,47V; pin Zn–Cu có E°<sub>pin(Zn–Cu)</sub> = 1,1V. Sức điện động chuẩn của pin Zn–Pb là bao nhiêu volt?',
+        accepted: ['0,63', '0.63'],
+        placeholder: 'Nhập đáp số (ví dụ: 0,63)',
+        solution: '<strong>Đáp số: 0,63 V</strong><br>• Pin Pb–Cu: E°<sub>pin(Pb–Cu)</sub> = E°(Cu<sup>2+</sup>/Cu) − E°(Pb<sup>2+</sup>/Pb) = 0,47 V &nbsp; (1)<br>• Pin Zn–Cu: E°<sub>pin(Zn–Cu)</sub> = E°(Cu<sup>2+</sup>/Cu) − E°(Zn<sup>2+</sup>/Zn) = 1,10 V &nbsp; (2)<br>• Lấy (2) − (1), vế theo vế ta được:<br>&nbsp;&nbsp;E°(Pb<sup>2+</sup>/Pb) − E°(Zn<sup>2+</sup>/Zn) = 1,10 − 0,47 = <strong>0,63 V</strong>.<br>⇒ Vậy E°<sub>pin(Zn–Pb)</sub> = <strong>0,63 V</strong>.'
+      },
+      {
+        id: 'e3',
+        type: 'essay',
+        tag: 'Tự luận trọng tâm • Rút từ đề cương',
+        q: '<strong>Câu 3 (Tự luận):</strong> Thiết lập một pin điện hóa tạo bởi hai cặp oxi hóa – khử là Cu<sup>2+</sup>/Cu (+0,340 V) và Ag<sup>+</sup>/Ag (+0,799 V) ở điều kiện chuẩn, dùng cầu muối chứa KNO<sub>3</sub> bão hòa.<br>a) Xác định cực âm (anode), cực dương (cathode) và chiều chuyển dịch của dòng electron ở mạch ngoài.<br>b) Viết bán phản ứng ở mỗi điện cực và phản ứng tổng quát xảy ra trong pin.<br>c) Cho biết chiều di chuyển của các ion K<sup>+</sup>, NO<sub>3</sub><sup>-</sup> trong cầu muối và sự thay đổi khối lượng hai điện cực.<br>d) Tính sức điện động chuẩn của pin.',
+        solution: '<strong>Lời giải chuẩn trình bày bài kiểm tra:</strong><br>' +
+          '<strong>a) Xác định điện cực & chiều electron:</strong><br>' +
+          '• Do E°(Cu<sup>2+</sup>/Cu) = +0,340V &lt; E°(Ag<sup>+</sup>/Ag) = +0,799V nên:<br>' +
+          '&nbsp;&nbsp;– Cực âm (Anode): Thanh đồng (Cu).<br>' +
+          '&nbsp;&nbsp;– Cực dương (Cathode): Thanh bạc (Ag).<br>' +
+          '• Chiều dòng electron ở dây dẫn mạch ngoài: Từ <strong>anode (thanh Cu) → cathode (thanh Ag)</strong>.<br><br>' +
+          '<strong>b) Các phương trình điện cực và phản ứng tổng quát:</strong><br>' +
+          '• Tại Anode (−) — quá trình oxi hóa: <code>Cu(s) → Cu<sup>2+</sup>(aq) + 2e</code><br>' +
+          '• Tại Cathode (+) — quá trình khử: <code>Ag<sup>+</sup>(aq) + 1e → Ag(s)</code> (×2)<br>' +
+          '• Phản ứng tổng quát trong pin: <code>Cu(s) + 2Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2Ag(s)</code><br><br>' +
+          '<strong>c) Cầu muối & Khối lượng điện cực:</strong><br>' +
+          '• Trong cầu muối: Ion K<sup>+</sup> (cation) di chuyển về bình AgNO<sub>3</sub> (cathode); ion NO<sub>3</sub><sup>-</sup> (anion) di chuyển về bình Cu(NO<sub>3</sub>)<sub>2</sub> (anode).<br>' +
+          '• Khối lượng điện cực Cu <strong>giảm dần</strong> (do bị tan), khối lượng điện cực Ag <strong>tăng dần</strong> (do Ag sinh ra bám vào).<br><br>' +
+          '<strong>d) Sức điện động chuẩn:</strong><br>' +
+          '• E°<sub>pin(Cu–Ag)</sub> = E°(Ag<sup>+</sup>/Ag) − E°(Cu<sup>2+</sup>/Cu) = 0,799 − 0,340 = <strong>0,459 V</strong>.'
+      },
+      {
+        id: 'e4',
+        type: 'essay',
+        tag: 'Tự luận trọng tâm • Rút từ đề cương',
+        q: '<strong>Câu 4 (Tự luận giải thích hiện tượng):</strong><br>a) Tại sao để khử hoàn toàn ion Fe<sup>3+</sup> trong dung dịch thành Fe<sup>2+</sup> người ta dùng Cu dư mà không dùng Mg dư hoặc Na?<br>b) Trong pin Galvani Zn–Cu, giải thích vì sao khối lượng thanh kẽm giảm lại không bằng khối lượng thanh đồng tăng lên?',
+        solution: '<strong>Lời giải chi tiết:</strong><br>' +
+          '<strong>a) Khử Fe<sup>3+</sup> thành Fe<sup>2+</sup>:</strong><br>' +
+          '• Dãy điện hóa: Na<sup>+</sup>/Na &lt; Mg<sup>2+</sup>/Mg &lt; Fe<sup>2+</sup>/Fe &lt; Cu<sup>2+</sup>/Cu &lt; Fe<sup>3+</sup>/Fe<sup>2+</sup>.<br>' +
+          '• Dùng <strong>Cu dư</strong>: Xảy ra <code>Cu + 2Fe<sup>3+</sup> → Cu<sup>2+</sup> + 2Fe<sup>2+</sup></code> và dừng lại ở Fe<sup>2+</sup> vì Cu đứng sau Fe<sup>2+</sup>/Fe nên không khử được Fe<sup>2+</sup>.<br>' +
+          '• Không dùng <strong>Mg dư</strong>: Vì Mg khử Fe<sup>3+</sup> → Fe<sup>2+</sup>, sau đó Mg dư tiếp tục khử Fe<sup>2+</sup> → Fe.<br>' +
+          '• Không dùng <strong>Na</strong>: Vì Na phản ứng với H<sub>2</sub>O trước tạo NaOH, rồi kết tủa toàn bộ thành Fe(OH)<sub>3</sub>.<br><br>' +
+          '<strong>b) So sánh khối lượng thay đổi ở pin Zn–Cu:</strong><br>' +
+          '• Phản ứng: <code>Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu</code>.<br>' +
+          '• Nếu có <em>x</em> mol Zn bị oxi hóa tan ra (làm cực Zn giảm <strong>65x</strong> gam) thì đồng thời có đúng <em>x</em> mol Cu sinh ra bám vào cực đồng (làm cực Cu tăng <strong>64x</strong> gam).<br>' +
+          '• Do <code>M<sub>Zn</sub> = 65 g/mol ≠ M<sub>Cu</sub> = 64 g/mol</code> nên khối lượng cực Zn giảm (65x) <strong>lớn hơn</strong> khối lượng cực Cu tăng (64x).'
+      },
+      {
+        id: 'e5',
+        type: 'essay',
+        tag: 'Tự luận thực tế • Pin quả chanh',
+        q: '<strong>Câu 5 (Tự luận vận dụng):</strong> Khi cắm một lá Zn và một lá Cu vào quả chanh rồi nối với bóng đèn LED nhỏ thì đèn phát sáng. Hãy giải thích vai trò của quả chanh, xác định hai cực của pin và viết các bán phản ứng xảy ra tại mỗi cực.',
+        solution: '<strong>Lời giải chi tiết:</strong><br>' +
+          '• <strong>Vai trò quả chanh:</strong> Nước cốt chanh chứa citric acid (dung dịch chất điện li chứa ion <strong>H<sup>+</sup></strong>) đóng vai trò môi trường điện li dẫn điện giữa hai điện cực.<br>' +
+          '• <strong>Xác định điện cực:</strong> Vì Zn có tính khử mạnh hơn Cu (E° nhỏ hơn) nên:<br>' +
+          '&nbsp;&nbsp;– <strong>Anode (cực âm):</strong> Lá kẽm (Zn). Xảy ra quá trình oxi hóa: <code>Zn(s) → Zn<sup>2+</sup>(aq) + 2e</code>.<br>' +
+          '&nbsp;&nbsp;– <strong>Cathode (cực dương):</strong> Lá đồng (Cu). Electron từ lá Zn chạy qua dây dẫn sang lá Cu và khử ion H<sup>+</sup> trong quả chanh thành khí hydrogen: <code>2H<sup>+</sup>(aq) + 2e → H<sub>2</sub>(g)</code>.<br>' +
+          '• <strong>Phản ứng tổng quát:</strong> <code>Zn(s) + 2H<sup>+</sup>(aq) → Zn<sup>2+</sup>(aq) + H<sub>2</sub>(g)</code>.'
+      }
+    ];
+
+    /* ============================================================
+       5. TRẠNG THÁI ỨNG DỤNG (STATE) & HÀM XÁO TRỘN
+    ============================================================ */
+    let mcqList = [];
+    let mcqAnswers = {}; // { qId: { selectedOptId, isCorrect } }
+    let mcqFilter = 'all';
+    let mcqViewMode = 'focus'; // 'focus' hoặc 'list'
+    let mcqCurrentIdx = 0;
+
+    let tfList = [];
+    let tfAnswers = {}; // { itemId: { chosenBool, isCorrect } }
+
+    let essayState = {}; // { eId: { checked, isCorrect, revealed, userVal } }
+
+    function cloneMcqOrigin() {
+      return MCQ_DATA_ORIGIN.map(q => ({
+        ...q,
+        options: q.opts.map((text, idx) => ({
+          oid: `${q.id}_o${idx}`,
+          text,
+          isCorrect: idx === q.ans
+        }))
+      }));
+    }
+
+    function cloneTfOrigin() {
+      return TF_DATA_ORIGIN.map(q => ({
+        ...q,
+        items: q.items.map(it => ({ ...it }))
+      }));
+    }
+
+    function fisherYates(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ============================================================
+       6. CHUYỂN TAB & THỐNG KÊ TỔNG
+    ============================================================ */
+    function switchTab(tabName) {
+      playClickSound();
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.section-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `section-${tabName}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGlobalStats() {
+      const totalItems = MCQ_DATA_ORIGIN.length + 28 + 2; // 46 TN + 28 ý Đ/S + 2 TLN = 76 điểm tự chấm
+      let done = 0, correct = 0, wrong = 0;
+
+      Object.values(mcqAnswers).forEach(a => {
+        done++;
+        if (a.isCorrect) correct++; else wrong++;
+      });
+      Object.values(tfAnswers).forEach(a => {
+        done++;
+        if (a.isCorrect) correct++; else wrong++;
+      });
+      ['e1', 'e2'].forEach(eid => {
+        if (essayState[eid] && essayState[eid].checked) {
+          done++;
+          if (essayState[eid].isCorrect) correct++; else wrong++;
+        }
+      });
+
+      const rate = done === 0 ? 0 : Math.round((correct / done) * 100);
+      document.getElementById('stat-done').textContent = `${done} / ${totalItems}`;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-rate').textContent = `${rate}%`;
+
+      // Update MCQ sidebar progress
+      const mcqDoneCount = Object.keys(mcqAnswers).length;
+      const pct = Math.round((mcqDoneCount / MCQ_DATA_ORIGIN.length) * 100);
+      const progTxt = document.getElementById('mcq-progress-text');
+      const progFill = document.getElementById('mcq-progress-fill');
+      if (progTxt) progTxt.textContent = `${mcqDoneCount}/${MCQ_DATA_ORIGIN.length}`;
+      if (progFill) progFill.style.width = `${pct}%`;
+    }
+
+    /* ============================================================
+       7. RENDER & TƯƠNG TÁC PHẦN TRẮC NGHIỆM (MCQ)
+    ============================================================ */
+    function getFilteredMcq() {
+      return mcqList.filter(q => {
+        if (mcqFilter === 'set1') return q.set === 'set1';
+        if (mcqFilter === 'set2') return q.set === 'set2';
+        if (mcqFilter === 'unanswered') return !mcqAnswers[q.id];
+        if (mcqFilter === 'wrong') return mcqAnswers[q.id] && !mcqAnswers[q.id].isCorrect;
+        return true;
+      });
+    }
+
+    function renderMcqCard(q, displayIndex, totalInFilter) {
+      const state = mcqAnswers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+      const hasLongOpt = q.options.some(o => o.text.replace(/<[^>]+>/g, '').length > 42);
+      const correctOpt = q.options.find(o => o.isCorrect);
+      const correctLetter = letters[q.options.indexOf(correctOpt)];
+
+      let optionsHtml = `<div class="options-grid ${hasLongOpt ? 'single-col' : ''}">`;
+      q.options.forEach((opt, idx) => {
+        let cls = 'option-btn';
+        if (state) {
+          if (opt.isCorrect) cls += ' is-correct';
+          else if (opt.oid === state.selectedOptId && !opt.isCorrect) cls += ' is-wrong';
+          else cls += ' dimmed';
+        }
+        optionsHtml += `
+          <button class="${cls}" ${state ? 'disabled' : ''} onclick="selectMcqOption('${q.id}', '${opt.oid}', this)">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span class="opt-text">${opt.text}</span>
+          </button>`;
+      });
+      optionsHtml += `</div>`;
+
+      let expHtml = '';
+      if (state) {
+        const expClass = state.isCorrect ? 'correct-exp' : 'wrong-exp';
+        const title = state.isCorrect
+          ? `✨ Chính xác! Đáp án ${correctLetter} — Giải thích chi tiết:`
+          : `❄️ Chưa đúng rồi! Đáp án đúng là ${correctLetter} — Vì sao chọn ${correctLetter}?`;
+        expHtml = `
+          <div class="exp-box ${expClass}">
+            <div class="exp-title">${title}</div>
+            <div>${q.exp}</div>
+          </div>`;
+      }
+
+      let navFooter = '';
+      if (mcqViewMode === 'focus') {
+        navFooter = `
+          <div class="focus-footer">
+            <button class="ice-btn" onclick="stepMcq(-1)" ${displayIndex === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>← Câu trước</button>
+            <span style="font-size:0.86rem; color:var(--text-frost); font-weight:600;">Câu ${displayIndex + 1} / ${totalInFilter}</span>
+            <button class="ice-btn primary" onclick="stepMcq(1)" ${displayIndex >= totalInFilter - 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>Câu tiếp theo →</button>
+          </div>`;
+      }
+
+      return `
+        <article class="glass-panel q-card" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-tag">🧊 Câu ${displayIndex + 1}</span>
+            <span class="q-source">Nguồn: ${q.label}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${optionsHtml}
+          ${expHtml}
+          ${navFooter}
+        </article>`;
+    }
+
+    function renderMcq() {
+      const filtered = getFilteredMcq();
+      const content = document.getElementById('mcq-content');
+      const layout = document.getElementById('mcq-layout');
+      const sidebar = document.getElementById('mcq-sidebar');
+      const mapEl = document.getElementById('mcq-map');
+
+      layout.classList.toggle('list-mode', mcqViewMode === 'list');
+      sidebar.style.display = mcqViewMode === 'list' ? 'none' : 'block';
+
+      if (filtered.length === 0) {
+        content.innerHTML = `
+          <div class="glass-panel q-card" style="text-align:center; padding:42px 24px;">
+            <div style="font-size:2.4rem; margin-bottom:10px;">☃️</div>
+            <h3 style="margin-bottom:8px;">Không có câu hỏi nào trong bộ lọc này!</h3>
+            <p style="color:var(--text-frost); margin-bottom:16px;">Tuyệt vời hoặc bạn hãy đổi lại bộ lọc sang "Tất cả câu trắc nghiệm".</p>
+            <button class="ice-btn primary" onclick="document.getElementById('mcq-filter').value='all'; applyMcqFilter();">Xem tất cả 46 câu</button>
+          </div>`;
+        mapEl.innerHTML = '';
+        return;
+      }
+
+      if (mcqCurrentIdx >= filtered.length) mcqCurrentIdx = filtered.length - 1;
+      if (mcqCurrentIdx < 0) mcqCurrentIdx = 0;
+
+      if (mcqViewMode === 'focus') {
+        content.innerHTML = renderMcqCard(filtered[mcqCurrentIdx], mcqCurrentIdx, filtered.length);
+      } else {
+        content.innerHTML = filtered.map((q, idx) => renderMcqCard(q, idx, filtered.length)).join('');
+      }
+
+      // Render Question Map
+      mapEl.innerHTML = filtered.map((q, idx) => {
+        const st = mcqAnswers[q.id];
+        let cls = 'q-dot';
+        if (idx === mcqCurrentIdx && mcqViewMode === 'focus') cls += ' current';
+        if (st) cls += st.isCorrect ? ' done-correct' : ' done-wrong';
+        return `<button class="${cls}" onclick="jumpMcq(${idx})" title="${q.label}">${idx + 1}</button>`;
+      }).join('');
+
+      updateGlobalStats();
+    }
+
+    function selectMcqOption(qId, optId, btnEl) {
+      if (mcqAnswers[qId]) return;
+      const q = mcqList.find(item => item.id === qId);
+      const opt = q.options.find(o => o.oid === optId);
+      const isCorrect = !!opt.isCorrect;
+
+      mcqAnswers[qId] = { selectedOptId: optId, isCorrect };
+      if (isCorrect) {
+        playCorrectSound();
+        spawnIceSparkles(btnEl);
+      } else {
+        playWrongSound();
+      }
+      renderMcq();
+    }
+
+    function stepMcq(delta) {
+      playClickSound();
+      mcqCurrentIdx += delta;
+      renderMcq();
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function jumpMcq(idx) {
+      playClickSound();
+      mcqCurrentIdx = idx;
+      renderMcq();
+    }
+
+    function applyMcqFilter() {
+      playClickSound();
+      mcqFilter = document.getElementById('mcq-filter').value;
+      mcqCurrentIdx = 0;
+      renderMcq();
+    }
+
+    function toggleMcqViewMode() {
+      playClickSound();
+      mcqViewMode = mcqViewMode === 'focus' ? 'list' : 'focus';
+      const btn = document.getElementById('btn-view-mode');
+      btn.textContent = mcqViewMode === 'focus' ? '📋 Chế độ: Từng câu' : '📜 Chế độ: Danh sách';
+      renderMcq();
+    }
+
+    function shuffleMcqQuestions() {
+      playClickSound();
+      mcqList = fisherYates(mcqList);
+      mcqCurrentIdx = 0;
+      renderMcq();
+      showToast('🔀 Đã xáo trộn thứ tự các câu hỏi trắc nghiệm!');
+    }
+
+    function shuffleMcqOptions() {
+      playClickSound();
+      mcqList = mcqList.map(q => ({
+        ...q,
+        options: fisherYates(q.options)
+      }));
+      renderMcq();
+      showToast('🎲 Đã xáo trộn vị trí các đáp án A / B / C / D!');
+    }
+
+    function resetMcqOrderAndState() {
+      playClickSound();
+      mcqList = cloneMcqOrigin();
+      mcqAnswers = {};
+      mcqFilter = 'all';
+      document.getElementById('mcq-filter').value = 'all';
+      mcqCurrentIdx = 0;
+      renderMcq();
+      showToast('↺ Đã khôi phục đề cương gốc và làm mới kết quả trắc nghiệm!');
+    }
+
+    /* ============================================================
+       8. RENDER & TƯƠNG TÁC PHẦN ĐÚNG - SAI (TF)
+    ============================================================ */
+    function renderTf() {
+      const container = document.getElementById('tf-container');
+      const labels = ['a', 'b', 'c', 'd'];
+
+      container.innerHTML = tfList.map((q, qIdx) => {
+        const itemsHtml = q.items.map((it, idx) => {
+          const st = tfAnswers[it.id];
+          let itemCls = 'tf-item';
+          if (st) itemCls += st.isCorrect ? ' tf-correct' : ' tf-wrong';
+
+          let trueBtnCls = 'tf-btn';
+          let falseBtnCls = 'tf-btn';
+          if (st) {
+            if (st.chosenBool === true) trueBtnCls += st.isCorrect ? ' chosen-correct' : ' chosen-wrong';
+            else if (it.ans === true) trueBtnCls += ' reveal-right';
+
+            if (st.chosenBool === false) falseBtnCls += st.isCorrect ? ' chosen-correct' : ' chosen-wrong';
+            else if (it.ans === false) falseBtnCls += ' reveal-right';
+          }
+
+          let expHtml = '';
+          if (st) {
+            expHtml = `
+              <div class="exp-box ${st.isCorrect ? 'correct-exp' : 'wrong-exp'}" style="margin-top:12px; padding:12px 14px;">
+                <div class="exp-title">${st.isCorrect ? '✨ Chính xác!' : '❄️ Sai rồi!'} Giải thích:</div>
+                <div>${it.exp}</div>
+              </div>`;
+          }
+
+          return `
+            <div class="${itemCls}">
+              <div class="tf-row">
+                <div class="tf-statement"><span class="tf-letter">${labels[idx]})</span>${it.text}</div>
+                <div class="tf-controls">
+                  <button class="${trueBtnCls}" ${st ? 'disabled' : ''} onclick="selectTf('${it.id}', true, this)">Đúng</button>
+                  <button class="${falseBtnCls}" ${st ? 'disabled' : ''} onclick="selectTf('${it.id}', false, this)">Sai</button>
+                </div>
+              </div>
+              ${expHtml}
+            </div>`;
+        }).join('');
+
+        return `
+          <article class="glass-panel q-card">
+            <div class="q-header">
+              <span class="q-tag">💎 ${q.title}</span>
+              <span class="q-source">Phần Đúng – Sai đề cương</span>
+            </div>
+            <div class="q-text">${q.prompt}</div>
+            ${itemsHtml}
+          </article>`;
+      }).join('');
+
+      updateGlobalStats();
+    }
+
+    function selectTf(itemId, chosenBool, btnEl) {
+      if (tfAnswers[itemId]) return;
+      let targetItem = null;
+      for (const q of tfList) {
+        const found = q.items.find(i => i.id === itemId);
+        if (found) { targetItem = found; break; }
+      }
+      if (!targetItem) return;
+      const isCorrect = (chosenBool === targetItem.ans);
+      tfAnswers[itemId] = { chosenBool, isCorrect };
+
+      if (isCorrect) {
+        playCorrectSound();
+        spawnIceSparkles(btnEl);
+      } else {
+        playWrongSound();
+      }
+      renderTf();
+    }
+
+    function shuffleTfQuestions() {
+      playClickSound();
+      tfList = fisherYates(tfList);
+      renderTf();
+      showToast('🔀 Đã xáo trộn thứ tự các câu Đúng – Sai!');
+    }
+
+    function shuffleTfStatements() {
+      playClickSound();
+      tfList = tfList.map(q => ({
+        ...q,
+        items: fisherYates(q.items)
+      }));
+      renderTf();
+      showToast('🎲 Đã xáo trộn thứ tự các ý a, b, c, d!');
+    }
+
+    function resetTfSection() {
+      playClickSound();
+      tfList = cloneTfOrigin();
+      tfAnswers = {};
+      renderTf();
+      showToast('🔄 Đã làm mới phần Đúng – Sai!');
+    }
+
+    /* ============================================================
+       9. RENDER & TƯƠNG TÁC PHẦN TRẢ LỜI NGẮN & TỰ LUẬN
+    ============================================================ */
+    function renderEssays() {
+      const container = document.getElementById('essay-container');
+      container.innerHTML = ESSAY_DATA.map(e => {
+        const st = essayState[e.id] || {};
+        if (e.type === 'short') {
+          let expHtml = '';
+          if (st.checked || st.revealed) {
+            const cls = st.checked ? (st.isCorrect ? 'correct-exp' : 'wrong-exp') : '';
+            const title = st.checked
+              ? (st.isCorrect ? '✨ Tuyệt vời! Kết quả hoàn toàn chính xác:' : '❄️ Chưa khớp đáp số! Xem cách tính chuẩn:')
+              : '💡 Lời giải chi tiết:';
+            expHtml = `
+              <div class="exp-box ${cls}">
+                <div class="exp-title">${title}</div>
+                <div>${e.solution}</div>
+              </div>`;
+          }
+          return `
+            <article class="glass-panel q-card">
+              <div class="q-header">
+                <span class="q-tag">🔢 ${e.tag}</span>
+              </div>
+              <div class="q-text">${e.q}</div>
+              <div class="sa-input-row">
+                <input id="input-${e.id}" class="ice-input" type="text" placeholder="${e.placeholder}" value="${st.userVal || ''}" onkeydown="if(event.key==='Enter') checkShortAnswer('${e.id}')"/>
+                <button class="ice-btn primary" onclick="checkShortAnswer('${e.id}', this)">✔ Kiểm tra đáp án</button>
+                <button class="ice-btn" onclick="revealEssay('${e.id}')">👁️ Xem lời giải</button>
+              </div>
+              ${expHtml}
+            </article>`;
+        } else {
+          return `
+            <article class="glass-panel q-card">
+              <div class="q-header">
+                <span class="q-tag">✍️ ${e.tag}</span>
+              </div>
+              <div class="q-text">${e.q}</div>
+              <textarea id="area-${e.id}" class="ice-textarea" placeholder="Gõ nháp ý chính hoặc các phương trình phản ứng tại đây trước khi đối chiếu đáp án..." oninput="saveEssayNote('${e.id}', this.value)">${st.userVal || ''}</textarea>
+              <div style="margin-top:12px;">
+                <button class="ice-btn primary" onclick="revealEssay('${e.id}')">${st.revealed ? '🙈 Ẩn lời giải' : '❄️ Xem lời giải chi tiết'}</button>
+              </div>
+              ${st.revealed ? `
+                <div class="exp-box correct-exp">
+                  <div class="exp-title">📘 Đáp án & Hướng dẫn trình bày chuẩn:</div>
+                  <div>${e.solution}</div>
+                </div>` : ''}
+            </article>`;
+        }
+      }).join('');
+      updateGlobalStats();
+    }
+
+    function checkShortAnswer(eId, btnEl) {
+      const e = ESSAY_DATA.find(x => x.id === eId);
+      const inp = document.getElementById(`input-${eId}`);
+      const raw = (inp.value || '').trim().replace(/\s+/g, '').replace(/v$/i, '');
+      if (!raw) {
+        showToast('❄️ Hãy nhập đáp số trước khi kiểm tra nhé!');
+        return;
+      }
+      const isCorrect = e.accepted.includes(raw);
+      essayState[eId] = { checked: true, isCorrect, revealed: true, userVal: inp.value };
+      if (isCorrect) {
+        playCorrectSound();
+        spawnIceSparkles(btnEl || inp);
+      } else {
+        playWrongSound();
+      }
+      renderEssays();
+    }
+
+    function revealEssay(eId) {
+      playClickSound();
+      const prev = essayState[eId] || {};
+      const el = document.getElementById(`input-${eId}`) || document.getElementById(`area-${eId}`);
+      essayState[eId] = { ...prev, revealed: !prev.revealed, userVal: el ? el.value : (prev.userVal || '') };
+      renderEssays();
+    }
+
+    function saveEssayNote(eId, val) {
+      essayState[eId] = { ...(essayState[eId] || {}), userVal: val };
+    }
+
+    function revealAllEssays() {
+      playClickSound();
+      ESSAY_DATA.forEach(e => {
+        essayState[e.id] = { ...(essayState[e.id] || {}), revealed: true };
+      });
+      renderEssays();
+      showToast('👁️ Đã mở toàn bộ lời giải phần Trả lời ngắn & Tự luận!');
+    }
+
+    function resetEssaySection() {
+      playClickSound();
+      essayState = {};
+      renderEssays();
+      showToast('🔄 Đã làm mới phần Trả lời ngắn & Tự luận!');
+    }
+
+    function resetAllProgress() {
+      playClickSound();
+      mcqList = cloneMcqOrigin();
+      mcqAnswers = {};
+      mcqFilter = 'all';
+      document.getElementById('mcq-filter').value = 'all';
+      mcqCurrentIdx = 0;
+
+      tfList = cloneTfOrigin();
+      tfAnswers = {};
+
+      essayState = {};
+
+      renderMcq();
+      renderTf();
+      renderEssays();
+      showToast('❄️ Đã làm mới toàn bộ đề cương! Sẵn sàng ôn lại vòng mới!');
+    }
+
+    /* ============================================================
+       10. KHỞI TẠO BAN ĐẦU
+    ============================================================ */
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+    drawSnow();
+
+    mcqList = cloneMcqOrigin();
+    tfList = cloneTfOrigin();
+    renderMcq();
+    renderTf();
+    renderEssays();
+  </script>
+</body>
+</html>
